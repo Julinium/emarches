@@ -1,8 +1,5 @@
 from django.core.management.base import BaseCommand
 
-# from base.models import Tender, Lot, Category
-
-
 class Command(BaseCommand):
     help = "Insert basic Notification instances to database"
 

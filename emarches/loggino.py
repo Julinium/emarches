@@ -8,7 +8,8 @@ from django.conf import settings
 import geoip2.database
 from user_agents import parse
 
-from base.helper import get_client_ip
+from base.helper import get_client_ip 
+from scraper.helper import humanUA
 
 
 HOME_DIR = settings.BASE_DIR
@@ -83,7 +84,8 @@ class JsonFormatter(logging.Formatter):
 
             ua = request.META.get("HTTP_USER_AGENT", "-")
             pua = parse(ua)
-            log_data["device"] = str(pua)
+            # log_data["device"] = str(pua)
+            log_data["device"] = humanUA(ua)
             log_data["ua"] = ua
 
             log_data["referer"] = request.META.get("HTTP_REFERER", "-")

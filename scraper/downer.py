@@ -153,17 +153,18 @@ def getDCE(tender):
         headino = {"User-Agent": DEFAULT_UA}
     else :
         rua = helper.getUa()
-        rua_label = "Random"
-        try:
-            start_delimiter = "Mozilla/5.0 ("
-            end_delimiter = "; "
-            start_index = rua.index(start_delimiter) + len(start_delimiter)
-            end_index = rua.index(end_delimiter, start_index)
-            rua_label = rua[start_index:end_index]
-        except ValueError as ve:
-            helper.printMessage('ERROR', 'd.getDCE', f'Error trimming UA: {str(ve)}')
+        # rua_label = "Random"
+        # try:
+        #     start_delimiter = "Mozilla/5.0 ("
+        #     end_delimiter = "; "
+        #     start_index = rua.index(start_delimiter) + len(start_delimiter)
+        #     end_index = rua.index(end_delimiter, start_index)
+        #     rua_label = rua[start_index:end_index]
+        # except ValueError as ve:
+        #     helper.printMessage('ERROR', 'd.getDCE', f'Error trimming UA: {str(ve)}')
 
-        helper.printMessage('DEBUG', 'd.getDCE', f'Using random UA: {rua_label}.')
+        # helper.printMessage('DEBUG', 'd.getDCE', f'Using random UA: {rua_label}.')
+        helper.printMessage('DEBUG', 'd.getDCE', f'Selected UA: {helper.humanUA(rua)}.')
         headino = {"User-Agent":  rua}
 
     http_session = requests.Session()
@@ -347,17 +348,18 @@ def getExtraFiles(tender=None, extra_files=[]):
         headino = {"User-Agent": DEFAULT_UA}
     else :
         rua = helper.getUa()
-        rua_label = "Random"
-        try:
-            start_delimiter = "Mozilla/5.0 ("
-            end_delimiter = "; "
-            start_index = rua.index(start_delimiter) + len(start_delimiter)
-            end_index = rua.index(end_delimiter, start_index)
-            rua_label = rua[start_index:end_index]
-        except ValueError as ve:
-            helper.printMessage('ERROR', 'd.getExtraFile', f'Error trimming UA: {str(ve)}')
+        # rua_label = "Random"
+        # try:
+        #     start_delimiter = "Mozilla/5.0 ("
+        #     end_delimiter = "; "
+        #     start_index = rua.index(start_delimiter) + len(start_delimiter)
+        #     end_index = rua.index(end_delimiter, start_index)
+        #     rua_label = rua[start_index:end_index]
+        # except ValueError as ve:
+        #     helper.printMessage('ERROR', 'd.getExtraFile', f'Error trimming UA: {str(ve)}')
 
-        helper.printMessage('DEBUG', 'd.getExtraFile', f'Using random UA: {rua_label}.')
+        # helper.printMessage('DEBUG', 'd.getExtraFile', f'Using random UA: {rua_label}.')
+        helper.printMessage('DEBUG', 'd.getExtraFile', f'Selected UA: {helper.humanUA(rua)}.')
         headino = {"User-Agent":  rua}
 
     http_session = requests.Session()

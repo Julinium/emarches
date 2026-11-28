@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 13:13+0100\n"
+"POT-Creation-Date: 2026-11-22 22:57+0100\n"
 "PO-Revision-Date: 2026-09-27 23:31+0100\n"
 "Last-Translator: Amina Bouhou <a.bouhou@emarches.com>\n"
 "Language-Team: FR <a.bouhou@emarches.com>\n"
@@ -269,7 +269,7 @@ msgstr "Contenu caché"
 msgid "Log in to view"
 msgstr "S'identifier pour voir"
 
-#: base/views.py:78 bdc/views.py:355 bdc/views.py:407 bdc/views.py:425
+#: base/views.py:79 bdc/views.py:355 bdc/views.py:407 bdc/views.py:425
 #: bdc/views.py:447 bdc/views.py:474 bdc/views.py:477 bdc/views.py:616
 #: bdc/views.py:619 bdc/views.py:640 bdc/views.py:647 bidding/views.py:76
 #: bidding/views.py:131 bidding/views.py:195 bidding/views.py:2088
@@ -283,7 +283,7 @@ msgstr "S'identifier pour voir"
 msgid "Not found"
 msgstr "Introuvable"
 
-#: base/views.py:83 base/views.py:87 bdc/views.py:60 bdc/views.py:279
+#: base/views.py:84 base/views.py:88 bdc/views.py:60 bdc/views.py:279
 #: bdc/views.py:345 bdc/views.py:394 bdc/views.py:434 bdc/views.py:487
 #: bdc/views.py:613 bdc/views.py:644 bdc/views.py:668 bidding/views.py:68
 #: bidding/views.py:88 bidding/views.py:123 bidding/views.py:143
@@ -306,7 +306,7 @@ msgstr "Introuvable"
 msgid "Permission denied"
 msgstr "Permission refusée"
 
-#: base/views.py:92 bidding/views.py:2131 bidding/views.py:2186
+#: base/views.py:93 bidding/views.py:2131 bidding/views.py:2186
 #: nas/views.py:497 nas/views.py:541
 msgid "File not found"
 msgstr "Fichier introuvable"
@@ -688,7 +688,7 @@ msgstr "Fichier des conditions"
 #: templates/bidding/snippets/tasks/task-item.html:15
 #: templates/bidding/snippets/tasks/task-item.html:36
 #: templates/crm/snippets/customers/customer-item.html:109
-#: templates/crm/snippets/customers/customer-search-form.html:48
+#: templates/crm/snippets/customers/customer-search-form.html:59
 msgid "Status"
 msgstr "Statut"
 
@@ -1013,7 +1013,7 @@ msgstr "Dépense supprimée avec succès"
 msgid "Expense creator is not an active team member"
 msgstr "Le créateur de la dépense n'est pas un membre actif de l'équipe"
 
-#: crm/views.py:318
+#: crm/views.py:293
 msgid "Organic"
 msgstr "Organique"
 
@@ -1167,7 +1167,7 @@ msgid "Trial"
 msgstr "Essai"
 
 #: flows/models.py:205
-#: templates/crm/snippets/customers/customer-search-form.html:51
+#: templates/crm/snippets/customers/customer-search-form.html:62
 msgid "Active"
 msgstr "Activé"
 
@@ -1211,6 +1211,7 @@ msgstr "Autre"
 
 #: flows/models.py:334 nas/choices.py:49 nas/choices.py:55 nas/choices.py:65
 #: templates/bidding/expenses-list.html:48 templates/bidding/tasks-list.html:82
+#: templates/crm/snippets/customers/customer-search-form.html:52
 msgid "Pending"
 msgstr "En attente"
 
@@ -2033,6 +2034,7 @@ msgid "Alternative options"
 msgstr "Options alternatives"
 
 #: templates/account/confirm_email_verification_code.html:5
+#: templates/crm/snippets/customers/customer-search-form.html:48
 msgid "Email Verification"
 msgstr "Vérification de l'adresse e-mail"
 
@@ -2048,10 +2050,11 @@ msgstr "Utiliser une autre adresse e-mail"
 #: templates/account/login.html:9 templates/account/login.html:31
 #: templates/account/request_login_code.html:5
 #: templates/authy/snippets/menu-user.html:84
-#: templates/base/snippets/menu-user.html:100 templates/mfa/authenticate.html:6
-#: templates/mfa/authenticate.html:24 templates/openid/login.html:5
-#: templates/openid/login.html:9 templates/openid/login.html:20
-#: templates/socialaccount/login.html:6
+#: templates/base/snippets/menu-user.html:100
+#: templates/base/snippets/user-notice.html:18
+#: templates/mfa/authenticate.html:6 templates/mfa/authenticate.html:24
+#: templates/openid/login.html:5 templates/openid/login.html:9
+#: templates/openid/login.html:20 templates/socialaccount/login.html:6
 #: templates/socialaccount/login_redirect.html:5
 msgid "Sign In"
 msgstr "Se connecter"
@@ -2095,6 +2098,7 @@ msgstr "Les adresses e-mail suivantes sont associées à votre compte :"
 
 #: templates/account/email.html:25
 #: templates/crm/snippets/customers/customer-item.html:50
+#: templates/crm/snippets/customers/customer-search-form.html:51
 msgid "Verified"
 msgstr "Vérifiée"
 
@@ -3498,9 +3502,13 @@ msgstr "X"
 msgid "All rights reserved."
 msgstr "Tous droits réservés."
 
+#: templates/base/includes/knee.html:8 templates/base/snippets/wip-text.html:5
+msgid "Errors and omissions excepted"
+msgstr "Sauf erreur ou omission"
+
 #: templates/base/snippets/digests/last-30-days.html:5
 msgid "New Tenders"
-msgstr "Nouvel appel d'offres"
+msgstr "Nouveaux appels d'offres"
 
 #: templates/base/snippets/digests/last-30-days.html:7
 msgid "Opening minutes"
@@ -3536,7 +3544,6 @@ msgid "Administration"
 msgstr "Administration"
 
 #: templates/base/snippets/menu-user.html:27
-#: templates/bdc/snippets/bdcs/menu-sort.html:45
 #: templates/nas/snippets/menu-account.html:20
 msgid "Preferences"
 msgstr "Préférences"
@@ -3601,7 +3608,7 @@ msgstr "Si vous aviez un compte sur l'ancien site, ça devrait marcher ici"
 msgid "Feel free to contact us if you have any issues"
 msgstr "N'hésitez pas à nous contacter si vous rencontrez des difficultés"
 
-#: templates/base/snippets/user-notice.html:24
+#: templates/base/snippets/user-notice.html:25
 #: templates/base/snippets/wip-banner.html:21
 msgid "Dismiss notice"
 msgstr "Ignorer"
@@ -3639,11 +3646,11 @@ msgstr ""
 msgid "Portal troubles"
 msgstr "Portail en troubles"
 
-#: templates/base/snippets/wip-pmmp-down.html:15
+#: templates/base/snippets/wip-pmmp-down.html:13
 msgid "The official portal has recently experienced down times"
 msgstr "Le portail officiel a récemment connu des perturbations"
 
-#: templates/base/snippets/wip-pmmp-down.html:16
+#: templates/base/snippets/wip-pmmp-down.html:14
 msgid "Data on our website may not be updated as soon as usual"
 msgstr "La mise à jour des informations sur notre site peut être affectée"
 
@@ -3880,7 +3887,8 @@ msgstr "Bons de commande favoris"
 #: templates/bidding/expenses-list.html:25
 #: templates/bidding/expenses-list.html:28 templates/bidding/tasks-list.html:25
 #: templates/bidding/tasks-list.html:28 templates/bidding/tenders-list.html:25
-#: templates/crm/customer_list.html:26 templates/insights/bidders-list.html:34
+#: templates/crm/customer_details.html:26 templates/crm/customer_list.html:26
+#: templates/insights/bidders-list.html:34
 #: templates/portal/clients-list.html:26 templates/portal/domains-list.html:24
 #: templates/portal/snippets/tenders/tender-legend.html:56
 #: templates/portal/tender-favorite-list.html:22
@@ -3890,7 +3898,8 @@ msgstr "Les résultats sont filtrés"
 
 #: templates/bdc/bdc-favorite-list.html:31 templates/bdc/bdc-list.html:30
 #: templates/bdc/clients-list.html:31 templates/bidding/contracts-list.html:31
-#: templates/crm/customer_list.html:33 templates/insights/bidders-list.html:41
+#: templates/crm/customer_details.html:33 templates/crm/customer_list.html:33
+#: templates/insights/bidders-list.html:41
 #: templates/nas/companies/companies-list.html:22
 #: templates/portal/clients-list.html:33 templates/portal/domains-list.html:31
 #: templates/portal/tender-favorite-list.html:29
@@ -3900,7 +3909,8 @@ msgstr "Éléments trouvés"
 
 #: templates/bdc/bdc-favorite-list.html:33 templates/bdc/bdc-list.html:32
 #: templates/bdc/clients-list.html:33 templates/bidding/contracts-list.html:33
-#: templates/bidding/tenders-list.html:35 templates/crm/customer_list.html:35
+#: templates/bidding/tenders-list.html:35
+#: templates/crm/customer_details.html:35 templates/crm/customer_list.html:35
 #: templates/insights/bidders-list.html:43
 #: templates/nas/companies/companies-list.html:24
 #: templates/portal/clients-list.html:35 templates/portal/domains-list.html:33
@@ -4109,9 +4119,10 @@ msgstr "Champ de recherche"
 #: templates/bdc/snippets/bdcs/search-form.html:37
 #: templates/crm/snippets/customers/customer-search-form.html:38
 #: templates/crm/snippets/customers/customer-search-form.html:50
-#: templates/crm/snippets/customers/customer-search-form.html:62
-#: templates/crm/snippets/customers/customer-search-form.html:74
-#: templates/crm/snippets/customers/customer-search-form.html:91
+#: templates/crm/snippets/customers/customer-search-form.html:61
+#: templates/crm/snippets/customers/customer-search-form.html:73
+#: templates/crm/snippets/customers/customer-search-form.html:85
+#: templates/crm/snippets/customers/customer-search-form.html:102
 #: templates/portal/snippets/tenders/search-form.html:38
 #: templates/portal/snippets/tenders/search-form.html:206
 #: templates/portal/snippets/tenders/search-form.html:217
@@ -4206,7 +4217,7 @@ msgstr "Aucun résultat"
 #: templates/bidding/snippets/expenses/expense-search-form.html:82
 #: templates/bidding/snippets/tasks/task-search-form.html:87
 #: templates/bidding/snippets/tenders/tender-search-form.html:41
-#: templates/crm/snippets/customers/customer-search-form.html:111
+#: templates/crm/snippets/customers/customer-search-form.html:122
 #: templates/insights/snippets/bidders/bidder-search-form.html:92
 #: templates/portal/snippets/clients/client-search-form.html:45
 #: templates/portal/snippets/domains/domain-search-form.html:45
@@ -4226,7 +4237,7 @@ msgstr "Avancé"
 #: templates/bidding/snippets/expenses/expense-search-form.html:87
 #: templates/bidding/snippets/tasks/task-search-form.html:92
 #: templates/bidding/snippets/tenders/tender-search-form.html:46
-#: templates/crm/snippets/customers/customer-search-form.html:116
+#: templates/crm/snippets/customers/customer-search-form.html:127
 #: templates/insights/snippets/bidders/bidder-search-form.html:97
 #: templates/nas/user-settings-edit.html:287
 #: templates/portal/snippets/clients/client-search-form.html:50
@@ -4899,7 +4910,7 @@ msgstr "Rejoint le"
 #: templates/bidding/snippets/members/member-item.html:47
 #: templates/crm/snippets/customers/customer-item.html:97
 #: templates/crm/snippets/customers/customer-menu-sort.html:24
-#: templates/crm/snippets/customers/customer-search-form.html:89
+#: templates/crm/snippets/customers/customer-search-form.html:100
 msgid "Last login"
 msgstr "Dernière connexion"
 
@@ -4928,7 +4939,7 @@ msgid "Member is disabled"
 msgstr "Le membre est désactivé"
 
 #: templates/bidding/snippets/members/member-item.html:130
-#: templates/crm/snippets/customers/customer-search-form.html:52
+#: templates/crm/snippets/customers/customer-search-form.html:63
 msgid "Disabled"
 msgstr "Désactivé"
 
@@ -5192,12 +5203,18 @@ msgstr "Appels d'offres soumissionnés"
 msgid "Tenders found"
 msgstr "Appels d'offres trouvés"
 
-#: templates/crm/customer_list.html:5 templates/crm/customer_list.html:14
+#: templates/crm/customer_details.html:5 templates/crm/customer_list.html:5
+#: templates/crm/customer_list.html:14
 msgid "User Management"
 msgstr "Gestion utilisateurs"
 
-#: templates/crm/customer_list.html:74
-#: templates/crm/snippets/customers/customer-search-form.html:60
+#: templates/crm/customer_details.html:14
+#: templates/nas/profile/snippets/user-details.html:7
+msgid "User Details"
+msgstr "Détails de l'utilisateur"
+
+#: templates/crm/customer_details.html:74 templates/crm/customer_list.html:74
+#: templates/crm/snippets/customers/customer-search-form.html:71
 msgid "Origin"
 msgstr "Origine"
 
@@ -5220,7 +5237,7 @@ msgid "Last name"
 msgstr "Nom"
 
 #: templates/crm/snippets/customers/customer-item.html:93
-#: templates/crm/snippets/customers/customer-search-form.html:72
+#: templates/crm/snippets/customers/customer-search-form.html:83
 msgid "Date Joined"
 msgstr "Date d'enreg."
 
@@ -6318,10 +6335,6 @@ msgstr "Aucune notification trouvée"
 #: templates/nas/profile/snippets/team.html:17
 msgid "Create My Team"
 msgstr "Créer mon équipe"
-
-#: templates/nas/profile/snippets/user-details.html:7
-msgid "User Details"
-msgstr "Détails de l'utilisateur"
 
 #: templates/nas/profile/snippets/user-details.html:23
 msgid "Full Name"

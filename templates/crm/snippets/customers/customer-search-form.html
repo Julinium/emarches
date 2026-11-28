@@ -45,6 +45,17 @@
 
                         <div class="col-12 col-md-6">
                             <div class="input-group mb-3">
+                                <span class="input-group-text"><span class="small text-muted"><i class="bi bi-"></i>{% trans "Email Verification" %}</span></span>
+                                <select class="form-select" name="is_verified" aria-label="is_verified">
+                                    <option value="">-- {% trans 'Any' %} --</option>
+                                    <option value="true" {% if query_dict.is_verified == 'true' %}selected{% endif %}>{% trans "Verified" %}</option>
+                                    <option value="false" {% if query_dict.is_verified == 'false' %}selected{% endif %}>{% trans "Pending" %}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="input-group mb-3">
                                 <span class="input-group-text"><span class="small text-muted"><i class="bi bi-"></i>{% trans "Status" %}</span></span>
                                 <select class="form-select" name="is_active" aria-label="is_active">
                                     <option value="">-- {% trans 'Any' %} --</option>

@@ -1,6 +1,6 @@
 import logging
 from urllib.parse import urlencode
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from zoneinfo import ZoneInfo
 
 from django.contrib.auth import get_user_model
@@ -18,7 +18,7 @@ from allauth.account.models import EmailAddress
 
 from base.texter import normalize_text
 from flows.models import Subscription, Cycle
-from bidding.models import TeamMember
+# from bidding.models import TeamMember
 
 User = get_user_model()
 
@@ -36,7 +36,7 @@ def customer_list_view(request):
     def get_req_params(req):
         allowed_keys = [
             'q', 'origin', 'staff', 'page', 'sort',
-            'is_active', 'origin', 'joined', 'logged',
+            'is_active', 'is_verified', 'origin', 'joined', 'logged',
             ]
 
         query_dict = {
@@ -45,10 +45,6 @@ def customer_list_view(request):
         
         if not 'sort' in query_dict:
             query_dict['sort'] = ORDERING_FIELD
-        
-        # dates_set = set(['ddlnn', 'ddlnx', 'publn', 'publx', 'delin', 'delix'])
-        # if dates_set.isdisjoint(query_dict):
-        #     query_dict['ddlnn'] = datetime.now(RABAT_TZ).strftime("%Y-%m-%d")
 
         query_string = {
             k: v for k, v in req.GET.items() if k in allowed_keys and v != '' and k != 'page'
@@ -192,11 +188,11 @@ def customer_list_view(request):
                     customers = customers.filter(is_staff=False, is_superuser=False)
                     filtered = True
 
-        if 'verified' in params:
-            verified_filter = params.get('verified')
-            if verified_filter in ['true', 'false']:
+        if 'is_verified' in params:
+            verified_filter = params.get('is_verified')
+            if verified_filter in ['true', 'false', '0', '1']:
                 ff += 1
-                customers = customers.filter(is_verified=(verified_filter == 'true'))
+                customers = customers.filter(is_verified=(verified_filter == ('true' or '1')))
 
         return customers.distinct(), ff
 
@@ -210,24 +206,6 @@ def customer_list_view(request):
         return context
   
     query_dict, query_string, query_unsorted = get_req_params(request)
-
-    # active_cycles_prefetch = Prefetch(
-    #     'cycles',
-    #     queryset=Cycle.objects.filter(date_start__lte=now, date_end__gte=now),
-    #     to_attr='active_cycles_list'
-    # )
-    # active_subscriptions_prefetch = Prefetch(
-    #     'team__subscriptions',  # Default related name for Subscription.team ForeignKey
-    #     queryset=Subscription.objects.filter(
-    #         cycles__date_start__lte=now,
-    #         cycles__date_end__gte=now
-    #     ).select_related('plan').prefetch_related(active_cycles_prefetch),
-    #     to_attr='active_subscriptions_list'
-    # )
-    # team_memberships_prefetch = Prefetch(
-    #     'memberships',
-    #     queryset=TeamMember.objects.select_related('team').prefetch_related(active_subscriptions_prefetch)
-    # )
 
     verified_subquery = EmailAddress.objects.filter(user=OuterRef('pk'), verified=True, primary=True)
     social_subquery = SocialAccount.objects.filter(user=OuterRef('pk')).values('provider')[:1]
@@ -249,31 +227,28 @@ def customer_list_view(request):
     plan_subquery = active_sub.values('plan__translations__name')[:1]    
 
     all_customers = User.objects.annotate(
-        social_provider=Subquery(social_subquery),
-        origin=Case(
-            When(social_provider__isnull=False, then='social_provider'),
-            default=Value('organic'),
-            output_field=CharField(),
-        ),
-        is_verified=Exists(verified_subquery),
-        has_active_subscription=Exists(active_cycles),
-        sub_status=Subquery(status_subquery),
-        sub_plan=Subquery(plan_subquery),
-    ).prefetch_related(
-        # 'emailaddress_set',
-        'memberships__team',
-    ).select_related(
-        'profile',
-    )
-    #############################
-    fields = [
-        'username', 'primary_email', 'first_name', 'last_name', 
-        'origin', 'date_joined', 'last_login',
-        'phone', 'whatsapp', 'about', 'avatar',
-        'active_subscription', 'active_cycle', 
-    ]
-    #############################
+            social_provider=Subquery(social_subquery),
+            origin=Case(
+                When(social_provider__isnull=False, then='social_provider'),
+                default=Value('organic'),
+                output_field=CharField(),
+            ),
+            is_verified=Exists(verified_subquery),
+            has_active_subscription=Exists(active_cycles),
+            sub_status=Subquery(status_subquery),
+            sub_plan=Subquery(plan_subquery),
+        ).prefetch_related(
+            'memberships__team',
+        ).select_related(
+            'profile',
+        )
 
+    # fields = [
+    #     'username', 'primary_email', 'first_name', 'last_name', 
+    #     'origin', 'date_joined', 'last_login',
+    #     'phone', 'whatsapp', 'about', 'avatar',
+    #     'active_subscription', 'active_cycle', 
+    # ]
    
     customers, filters = filter_customers(all_customers, query_dict)
     query_dict['filters'] = filters
@@ -329,6 +304,121 @@ def customer_list_view(request):
 
 
     return render(request, 'crm/customer_list.html', context)
+    
+
+
+@user_passes_test(lambda u: u.is_staff)
+@cache_control(no_cache=True, must_revalidate=True, no_store=True)
+def customer_history_view(request, pk=None):
+
+    customer = get_object_or_404(
+        User.objects.prefetch_related(
+            'memberships__team'
+            ), 
+        id=pk,
+        )
+
+    # now = timezone.now()
+
+
+    # query_dict, query_string, query_unsorted = get_req_params(request)
+
+    # verified_subquery = EmailAddress.objects.filter(user=OuterRef('pk'), verified=True, primary=True)
+    # social_subquery = SocialAccount.objects.filter(user=OuterRef('pk')).values('provider')[:1]
+
+    # active_cycles = Cycle.objects.filter(
+    #     subscription__team__members=OuterRef('pk'),
+    #     date_start__lte=now,
+    #     date_end__gte=now
+    # )
+
+    # active_sub = Subscription.objects.filter(
+    #     team__members=OuterRef('pk'),
+    #     cycles__date_start__lte=now,
+    #     cycles__date_end__gte=now
+    # ).select_related('plan').order_by('-created_at')
+    
+    # status_subquery = active_sub.values('status')[:1]
+
+    # plan_subquery = active_sub.values('plan__translations__name')[:1]    
+
+    # all_customers = User.objects.annotate(
+    #         social_provider=Subquery(social_subquery),
+    #         origin=Case(
+    #             When(social_provider__isnull=False, then='social_provider'),
+    #             default=Value('organic'),
+    #             output_field=CharField(),
+    #         ),
+    #         is_verified=Exists(verified_subquery),
+    #         has_active_subscription=Exists(active_cycles),
+    #         sub_status=Subquery(status_subquery),
+    #         sub_plan=Subquery(plan_subquery),
+    #     ).prefetch_related(
+    #         'memberships__team',
+    #     ).select_related(
+    #         'profile',
+    #     )
+
+    # fields = [
+    #     'username', 'primary_email', 'first_name', 'last_name', 
+    #     'origin', 'date_joined', 'last_login',
+    #     'phone', 'whatsapp', 'about', 'avatar',
+    #     'active_subscription', 'active_cycle', 
+    # ]
+   
+    # customers, filters = filter_customers(all_customers, query_dict)
+    # query_dict['filters'] = filters
+
+    # skey = query_dict.get('sort', '-j')
+
+    # ordering_map = {
+    #     'u': 'username',
+    #     '-u': '-username',
+    #     '-j': 'date_joined',
+    #     'j': '-date_joined',
+    #     '-l': 'last_login',
+    #     'l': '-last_login',
+    #     # '-t': 'plan_tier',
+    #     # 't': '-plan_tier',
+    #     # '-r': 'cycle_end',
+    #     # 'r': '-cycle_end',
+    # }
+    # case_insensitive_fields = ['username']
+
+    # sort = ordering_map.get(skey, ORDERING_FIELD)
+
+    # reverse = sort.startswith('-')
+    # field_name =sort.lstrip('-')
+    # ordering = Lower(field_name) if field_name in case_insensitive_fields else F(field_name)
+    # ordering = ordering.desc(nulls_last=True) if reverse else ordering.asc(nulls_last=True)
+    # customers = customers.order_by(ordering)
+
+    # context = define_context(request)
+
+    # paginator = Paginator(customers, ITEMS_PER_PAGE)
+    # page_number = query_dict['page'] if 'page' in query_dict else 1
+    # if '.' in str(page_number) or ',' in str(page_number): 
+    #     page_number = page_number.replace(',', '').replace('.', '')
+    # if not str(page_number).isdigit():
+    #     page_number = 1
+    # else:
+    #     if int(page_number) > paginator.num_pages: page_number = paginator.num_pages
+    # page_obj = paginator.page(page_number)
+
+    # distinct_providers = SocialAccount.objects.values_list('provider', flat=True).distinct()
+    # origin_options = [{'value': 'organic', 'label': _('Organic')}]
+    # for provider in sorted(distinct_providers):
+    #     origin_options.append({
+    #         'value': provider, 
+    #         'label': provider.replace('_', ' ').title() # e.g., 'linkedin_oauth2' -> 'Linkedin Oauth2'
+    #     })
+
+    # context['page_obj']     = page_obj
+    # context['origin_options']     = origin_options
+
+    logger_portal.info(f"Customer Details view", extra={"request": request})
+
+    return render(request, 'crm/customer_details.html', {"customer": customer})
     
 
 

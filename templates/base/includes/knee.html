@@ -1,8 +1,14 @@
-{% load static %}
+{% load static i18n %}
 
 <footer>
     <div class="text-center py-3 mt-2">
-    <hr>
+    <!-- <hr> -->
+    <div class="d-flex align-items-center my-2">
+        <hr class="flex-grow-1 me-1">
+        <span class="small fw-light text-muted">{% trans "Errors and omissions excepted" %}</span>
+        <hr class="flex-grow-1 ms-1">
+    </div>
+
     {% include 'base/includes/footer.html' %}
     </div>
     <script src="{% static 'scripts/popper.min.js' %}"></script>

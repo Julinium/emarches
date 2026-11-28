@@ -36,7 +36,7 @@ TENDER_FULL_PROGRESS_DAYS = settings.TENDER_FULL_PROGRESS_DAYS
 TENDERS_ITEMS_PER_PAGE = settings.TENDERS_ITEMS_PER_PAGE
 TENDERS_DEFAULT_RESULTS_PAST = settings.TENDERS_DEFAULT_RESULTS_PAST
 CLIENTS_ITEMS_PER_PAGE = 20
-TENDERS_ORDERING_FIELD = "ddl"
+TENDERS_ORDERING_FIELD = "pub"
 SHOW_TODAYS_EXPIRED = True
 SHOW_CANCELLED = True
 DCE_SHOW_MODAL = True
@@ -341,8 +341,8 @@ def tender_list(request):
     tenders, filters = filter_tenders(all_tenders, query_dict, request.user)
 
     key_map = {
-        "ddl": "-deadline", 
-        "-ddl": "deadline", 
+        "ddl": "deadline", 
+        "-ddl": "-deadline", 
         "est": "-estimate", 
         "-est": "estimate", 
         "gua": "-bond", 
@@ -353,11 +353,16 @@ def tender_list(request):
         "-pub": "published", 
         "vws": "-views_count", 
         "-vws": "views_count", 
-        "dnl": "-downloads_count", 
-        "-dnl": "downloads_count", 
+        "dld": "-downloads_count", 
+        "-dld": "downloads_count", 
     }
 
-    ordering = [key_map.get(query_dict["sort"], TENDERS_ORDERING_FIELD), "-created", 'id']
+    if not key_map.get(query_dict["sort"]):
+        query_dict["sort"] = TENDERS_ORDERING_FIELD
+    if not TENDERS_ORDERING_FIELD in key_map:
+        key_map['TENDERS_ORDERING_FIELD'] ='deadline'
+
+    ordering = [key_map.get(query_dict["sort"]), "-created", 'id']
 
     query_dict["filters"] = filters
 

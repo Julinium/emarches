@@ -16,21 +16,21 @@ from base.models import Category, Client
 from bdc.models import Article, Attachement, PurchaseOrder
 
 from scraper import constants as C
-from scraper.helper import getUa, printMessage, getDateTime, getAmount
+from scraper.helper import getUa, printMessage, getDateTime, getAmount, humanUA
 
 BDC_DETAILS_HOST = C.BDC_DETAILS_HOST
 LISTING_BASE_URL = C.BDC_LISTING_BASE_URL
 LISTING_PAGE_PARAM = "?page"
 RESULTS_BASE_URL = C.BDC_RESULTS_BASE_URL
 
-BDC_UPDATE_MODE = True
+BDC_UPDATE_MODE = False
 
 rabat_tz = pytz.timezone("Africa/Casablanca")
 
 
 def get_headers():
     rua = getUa()
-    printMessage('TRACE', 'b.get_headers', f"Using UA: {rua}", 2)
+    printMessage('TRACE', 'b.get_headers', f"Using UA: {humanUA(rua)}", 2)
     return {
         "User-Agent": rua,
         "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"
@@ -85,7 +85,7 @@ def get_bdc(card):
         date_time_str = f'{day_str} {month_str} {year_str} {heure_limite_text}'
         deadline = getDateTime('----' + date_time_str)
 
-        
+
     cancelled_text = card.select_one(".badge.bg-danger")
     cancelled = cancelled_text is not None
 
@@ -233,10 +233,10 @@ def next_page_link(soup):
     return soup.find("a", string=lambda x: x and ("Suivant" in x))
 
 
-def save_bdcs(since_days=1, update_mode=BDC_UPDATE_MODE):
+def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
     
-    printMessage('INFO', 'b.save_bdcs', "Started browsing running POs ...", 2)
-    printMessage('INFO', 'b.save_bdcs', f"Since days: {since_days}. Update mode: {update_mode}.")
+    printMessage('INFO', 'b.save_bdcs', f"Started browsing running POs. Update mode: { update_mode }. ...", 2)
+    # printMessage('INFO', 'b.save_bdcs', f"Since days: {since_days}. Update mode: {update_mode}.")
 
     truncater = 32
     errors_happened = False
@@ -250,9 +250,10 @@ def save_bdcs(since_days=1, update_mode=BDC_UPDATE_MODE):
     page = 1
     while True:
         url = f"{LISTING_BASE_URL}{LISTING_PAGE_PARAM}={page}"
-        assnna = datetime.now().date() - timedelta(days=since_days)
-        assnna_str = assnna.strftime('%Y-%m-%d')
-        
+        # assnna = datetime.now().date() - timedelta(days=since_days)
+        # assnna_str = assnna.strftime('%Y-%m-%d')
+        # assnna_str = ""
+
         printMessage('TRACE', 'b.save_bdcs', f"Fetching URL {url} ...", 2)
 
         params = {
@@ -261,7 +262,7 @@ def save_bdcs(since_days=1, update_mode=BDC_UPDATE_MODE):
             "search_consultation_entreprise[objet]": "",
             "search_consultation_entreprise[dateLimiteStart] ": "",
             "search_consultation_entreprise[dateLimiteEnd] ": "",
-            "search_consultation_entreprise[dateMiseEnLigneStart]": assnna_str,
+            "search_consultation_entreprise[dateMiseEnLigneStart]": "",
             "search_consultation_entreprise[dateMiseEnLigneEnd]": "",
             "search_consultation_entreprise[categorie]": "",
             "search_consultation_entreprise[naturePrestation]": "",
@@ -437,7 +438,7 @@ def save_bdcs(since_days=1, update_mode=BDC_UPDATE_MODE):
     return 0 if errors_happened == False else 1
 
 
-def save_results(since_days=1):
+def save_results(since_days=15):
     printMessage('INFO', 'b.save_results', "Started browsing POs results ...", 4)    
     assnna = datetime.now().date() - timedelta(days=since_days)
     assnna_str = assnna.strftime('%Y-%m-%d')
@@ -503,7 +504,7 @@ def save_results(since_days=1):
         i = 0
         for card in cards:
             i += 1
-            printMessage('INFO', 'b.save_results', f"Fetching item { i }/{cl} from page { page }")
+            printMessage('INFO', 'b.save_results', f"Fetching item { i }/{cl} from page { page }", 1)
             try:
                 item = get_results_bdc(card)
 

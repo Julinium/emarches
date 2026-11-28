@@ -12,39 +12,33 @@ from scraper import constants as C
 from scraper import downer, getter, helper, linker, merger
 
 
-def linkify():
+def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
     unhandled_links = list(Link.objects.filter(handled=False) | Link.objects.filter(tender__isnull=True))
     helper.printMessage('INFO', 'w.linkify', f"Found { len(unhandled_links) } leftover links.")
-    # unhandled_links = []
 
-    if not C.IMPORT_LINKS:
-        back_days = C.PORTAL_DDL_PAST_DAYS if C.REFRESH_EXISTING else 1
+    if not import_links:
+        back_days = ddl_days if refresh_existing else 1
         links_crawled = linker.getLinks(back_days)
         helper.printMessage('INFO', 'w.linkify', f"Crawled { len(links_crawled) } live links.")
         merged_links_crawled = linker.mergeLinks(links_crawled)
-        # unhandled_links += merged_links_crawled
         unhandled_links += merged_links_crawled
-        # unhandled_links = set(merged_links_crawled)
 
-    if C.REFRESH_EXISTING:
-        links_saved = linker.db2Links(C.PORTAL_DDL_PAST_DAYS) if C.REFRESH_EXISTING else []
+    if refresh_existing:
+        links_saved = linker.db2Links(ddl_days) if refresh_existing else []
         helper.printMessage('INFO', 'w.linkify', f"Found { len(links_saved) } saved links.")
         if links_saved != []:
-            # unique_saved_links = links_saved.difference(unhandled_links)
             unhandled_chronos = [l.chrono for l in unhandled_links]
             unique_saved_links = [l for l in links_saved if l.get("chrono") not in unhandled_chronos]
-            # unique_saved_links = [l for l in links_saved if not l.chrono in unhandled_links.values("chrono") ]
 
             helper.printMessage('INFO', 'w.linkify', f"Merging { len(unique_saved_links) } unique saved links ...")
             merged_links_saved = linker.mergeLinks(unique_saved_links)
-            # unhandled_links += merged_links_saved
             unhandled_links += merged_links_saved
 
     helper.printMessage('DEBUG', 'w.linkify', f"Count of links to handle: {len(unhandled_links)} ...", 1)
 
     return unhandled_links
 
-def tenderify(links=[]):
+def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=False):
     started = datetime.now()        
     saving_errors = False
     tenders_created, tenders_updated = 0 , 0
@@ -56,10 +50,10 @@ def tenderify(links=[]):
         for l in links:
             i += 1
             helper.printMessage('INFO', 'w.tenderify', f"▷▷ Getting Data for link {i:03}/{links_length:03}", 1)
-            jsono = getter.getJson(l, not C.REFRESH_EXISTING)            
+            jsono = getter.getJson(l, not refresh_existing)            
             if jsono:
                 handled += 1
-                tender, creation_mode, changes_found = merger.saveTender(jsono, l)
+                tender, creation_mode, changes_found = merger.saveTender(jsono, l, skip_dce=False, get_results=False)
                 if creation_mode == True:
                     tenders_created += 1
                     helper.printMessage('INFO', 'w.tenderify', f"◁◁ Created Tender {tender.chrono}")
@@ -104,11 +98,6 @@ def tenderify(links=[]):
                 links_handled   = links_length,
                 tenders_created = tenders_created,
                 tenders_updated = tenders_updated,
-                # tenders_discarded = 0,
-                # dce_files_downloaded = 0,
-                # extra_files_downloaded = 0,
-                # dce_files_failed = 0,
-                # extra_files_failed = 0,
                 successfull = not saving_errors,
             )
 
@@ -124,9 +113,9 @@ def tenderify(links=[]):
     
     return tenders_created, tenders_updated, saving_errors
 
-def bdcify(days_since=1, update_mode=True, get_results=True):
+def bdcify(pub_days=10, refresh_existing=False, get_results=True):
     helper.printMessage('===', 'w.bdcify', f"▶▶▶▶▶ Started Purchase orders ◀◀◀◀◀", 3, 1)
-    bonner.save_bdcs(days_since, update_mode)
+    bonner.save_bdcs(pub_days, refresh_existing)
     if get_results is True :
         bonner.save_results()
 
@@ -164,7 +153,7 @@ def dceify():
 def resultify(back_days=C.PORTAL_RES_PAST_DAYS):
 
     results_saved, results_searched = 0, 0
-    helper.printMessage('INFO', 'w.resultify', f"▶▶▶▶▶ Started handling Tenders Results ◀◀◀◀◀", 0, 0)
+    helper.printMessage('INFO', 'w.resultify', f"▶▶▶▶▶ Started handling Tenders Results ◀◀◀◀◀", 2, 0)
     assa = datetime.now().date()
     assenn = assa - timedelta(days=back_days)
 
@@ -208,21 +197,40 @@ def do_the_work():
     ##### Proudly let the magic happen
     helper.printBanner()
     helper.printMessage('INFO', 'worker', "▶▷▶▷ The unlazy worker started working ◁◀◁◀", 0, 0)
+    
+
+    # IMPORT_LINKS = False
+    # REFRESH_EXISTING = True
+    # SKIP_DCE = False
+    # GET_RESULTS = True
+    # GET_BDCS = True
+
+
     logging_level = next((key for key, val in C.LOGS_LEVELS.items() if val == C.VERBOSITY), "None")
     links_source  = 'Import' if C.IMPORT_LINKS else 'Crawl'
+    found_items  = 'Refresh' if C.REFRESH_EXISTING else 'Skip'
     files_action  = 'Skip' if C.SKIP_DCE else 'Download'
     results_action = 'Get' if C.GET_RESULTS else 'Skip'
     crawl_bdcs = 'Get' if C.GET_BDCS else 'Skip'
 
-    s = f"Arguments: \n\t\tLogging: { logging_level }, \n\t\tLinks source: { links_source }, \n\t\tFiles: { files_action  }, \n\t\tResults: { results_action  }, \n\t\tP.Orders: { crawl_bdcs  }"
-    helper.printMessage('INFO', 'worker', s, 0, 0)
+    arg_log = f"\n\t\tLogging: { logging_level }"
+    arg_fnd = f"\n\t\tFound items: { found_items }"
+    arg_src = f"\n\t\tLinks source: { links_source }"
+    arg_dce = f"\n\t\tFiles: { files_action  }"
+    arg_res = f"\n\t\tResults: { results_action  }"
+    arg_bdc = f"\n\t\tP.Orders: { crawl_bdcs  }"
+
+    # s = f"Arguments: {arg_log}, {arg_src}, {arg_fnd}, {arg_dce}, {arg_res}, {arg_bdc}"    
+    # s = f"Arguments: \n\t\tLogging: { logging_level }, \n\t\tLinks source: { links_source }, \n\t\tFiles: { files_action  }, \n\t\tResults: { results_action  }, \n\t\tP.Orders: { crawl_bdcs  }"
+
+    helper.printMessage('INFO', 'worker', f"Arguments: {arg_log}, {arg_src}, {arg_fnd}, {arg_dce}, {arg_res}, {arg_bdc}", 0, 0)
 
     ##### Collect the list of links to handle
-    links = linkify()
+    links = linkify(C.IMPORT_LINKS, C.REFRESH_EXISTING, C.PORTAL_DDL_PAST_DAYS)
     helper.printMessage('INFO', 'worker', f"◀◀◀ Finished getting {len(links)} links.", 0)
 
     ##### Get the Tenders data
-    tenders_created, tenders_updated, saving_errors = tenderify(links)
+    tenders_created, tenders_updated, saving_errors = tenderify(links, C.REFRESH_EXISTING, C.SKIP_DCE, C.GET_RESULTS)
     helper.printMessage('INFO', 'worker', f"◀◀◀ Finished saving tenders data.", 0)
 
     ##### Handle Purchase Orders

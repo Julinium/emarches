@@ -43,17 +43,7 @@ def getJson(link, skipExisting=False):
     dce_link = f'{C.SITE_INDEX}?page=entreprise.EntrepriseDownloadCompleteDce&reference={link_chrono}&orgAcronym={link_acronym}'
 
     rua = helper.getUa()
-    rua_label = "Random"
-    try:
-        start_delimiter = "Mozilla/5.0 ("
-        end_delimiter = "; "
-        start_index = rua.index(start_delimiter) + len(start_delimiter)
-        end_index = rua.index(end_delimiter, start_index)
-        rua_label = rua[start_index:end_index]
-    except ValueError as ve:
-        helper.printMessage('ERROR', 'g.getJson', f'Error trimming UA: {str(ve)}')
-    
-    helper.printMessage('DEBUG', 'g.getJson', f'Using UA: {rua_label}.')
+    helper.printMessage('DEBUG', 'g.getJson', f'Selected UA: {helper.humanUA(rua)}.')
     headino = {"User-Agent": rua }
     sessiono = requests.Session()
 
@@ -74,7 +64,7 @@ def getJson(link, skipExisting=False):
         # return None
 
     try: 
-        request_cons = sessiono.get(cons_link, headers=headino, timeout=C.REQ_TIMEOUT)  # driver.get(lots_link)
+        request_cons = sessiono.get(cons_link, headers=headino, timeout=C.REQ_TIMEOUT)
     except Exception as x:
         helper.printMessage('ERROR', 'g.getJson', f'Exception getting Tender at {str(cons_link.replace(C.SITE_INDEX, '[...]'))}: {str(x)}')
         return None
@@ -104,10 +94,6 @@ def getJson(link, skipExisting=False):
 
         repel_element  = soup.find('span', id='ctl0_CONTENU_PAGE_idEntrepriseConsultationSummary_modalitesReponse')
         cons_repec = repel_element.get_text(strip=True) if repel_element else NA_PLH
-
-        # picto_img  = soup.find('img', id='ctl0_CONTENU_PAGE_idEntrepriseConsultationSummary_pictCertificat')
-        # picto_src  = picto_img['src'].strip() if picto_img else NA_PLH
-        # cons_repec = picto_src.strip().replace('themes/images/', '').replace('.svg', '')
 
         cance_span = soup.find('img', id='ctl0_CONTENU_PAGE_idEntrepriseConsultationSummary_pictConsultationAnnulee')
         cons_cance = "Oui" if cance_span else NA_PLH
@@ -344,17 +330,7 @@ def getLots(lots_href):
     lots_link = C.SITE_INDEX + lots_href.replace("javascript:popUp('index.php", "").replace("%27,%27yes%27)", "")
 
     rua = helper.getUa()
-    rua_label = "Random"
-    try:
-        start_delimiter = "Mozilla/5.0 ("
-        end_delimiter = "; "
-        start_index = rua.index(start_delimiter) + len(start_delimiter)
-        end_index = rua.index(end_delimiter, start_index)
-        rua_label = rua[start_index:end_index]
-    except ValueError as ve:
-        helper.printMessage('WARN', 'g.getLots', f'Error trimming UA: {str(ve)}')
-    
-    helper.printMessage('DEBUG', 'g.getLots', f'Using UA: {rua_label}.')
+    helper.printMessage('DEBUG', 'g.getLots', f'Selected UA: {helper.humanUA(rua)}.')
     headino = {"User-Agent": rua }
 
     sessiono = requests.Session()
@@ -386,11 +362,6 @@ def getLots(lots_href):
 
 
     separator = soup.find('div', class_='separator')    
-
-    # @ERROR
-    # separator = soup.find('div', class_='separator')
-    #         ^^^^^^^^^
-    # AttributeError: 'NoneType' object has no attribute 'find'
 
     comments = soup.find_all(string=iscomment)
     i = 0
@@ -564,17 +535,7 @@ def getMinutes(chro='', acro=''):
     helper.printMessage('DEBUG', 'g.getMinutes', f'Made digest link for {chro}.')
 
     rua = helper.getUa()
-    rua_label = "Random"
-    try:
-        start_delimiter = "Mozilla/5.0 ("
-        end_delimiter = "; "
-        start_index = rua.index(start_delimiter) + len(start_delimiter)
-        end_index = rua.index(end_delimiter, start_index)
-        rua_label = rua[start_index:end_index]
-    except ValueError as ve:
-        helper.printMessage('ERROR', 'g.getMinutes', f'Error trimming UA: {ve}')
-    
-    helper.printMessage('DEBUG', 'g.getMinutes', f'Using UA: {rua_label}.')
+    helper.printMessage('DEBUG', 'g.getMinutes', f'Selected UA: {helper.humanUA(rua)}.')
     headino = {"User-Agent": rua}
     sessiono = requests.Session()
 

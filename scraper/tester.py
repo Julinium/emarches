@@ -11,9 +11,9 @@ django.setup()
 
 def main():
     from worker import linkify, dceify, bdcify
-    # linkify()
+    linkify()
     dceify()
-    # bdcify()
+    bdcify()
 
 
 if __name__ == '__main__':

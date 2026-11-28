@@ -22,6 +22,7 @@ logger_portal = logging.getLogger("portal")
 
 def home(request):
     logger_portal.info(f"Home page view", extra={"request": request})
+
     plans = planify()
     compared_plans, rows = comparify()
 

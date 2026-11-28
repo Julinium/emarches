@@ -191,7 +191,7 @@ def format(tender_json: dict) -> dict:
 
 
 @transaction.atomic
-def saveTender(tender_data, link=None):
+def saveTender(tender_data, link=None, skip_dce=False, get_results=False):
  
     formatted_data = format(tender_data)
     helper.printMessage('DEBUG', 'm.saveTender', f"### Saving formatted Tender data {formatted_data["chrono"]}")
@@ -274,7 +274,7 @@ def saveTender(tender_data, link=None):
     if tender_create or len(changes) > 0:
         helper.printMessage('DEBUG', 'm.saveTender', '+++ Data saved successfully.')
         if tender:
-            if not C.SKIP_DCE:
+            if not skip_dce:
                 helper.printMessage('DEBUG', 'm.saveTender', f"### Handling DCE for Tender {tender.chrono} ...")
                 handleDCE(tender)
                 if len(extra_files) > 0:
@@ -286,7 +286,7 @@ def saveTender(tender_data, link=None):
                 helper.printMessage('DEBUG', 'm.saveTender', f"~~~ Skipping DCE for Tender {tender.chrono} ...")
 
             # Handling Results
-            if C.GET_RESULTS == True:
+            if get_results == True:
                 helper.printMessage('DEBUG', 'm.saveTender', f"### Handling Results for Tender {tender.chrono} ...")
                 if tender.openings.count() == 0:
                     has_minutes = formatted_data.get('has_minutes', False)
@@ -310,15 +310,15 @@ def saveTender(tender_data, link=None):
     if link:
         related_link = Link.objects.filter(chrono=link.chrono).first()
         try:
-            helper.printMessage('DEBUG', 'm.saveTender', f"~~~ Matching link to tender on { link.chrono } ...")
+            helper.printMessage('TRACE', 'm.saveTender', f"~~~ Matching link to tender on { link.chrono } ...")
             matched = related_link.tender == tender
             if matched:
-                helper.printMessage('DEBUG', 'm.saveTender', f"--- Already matched on { link.chrono }.")
+                helper.printMessage('TRACE', 'm.saveTender', f"--- Already matched on { link.chrono }.")
             else:
                 related_link.tender = tender
                 related_link.handled = True
                 related_link.save()
-                helper.printMessage('DEBUG', 'm.saveTender', f"+++ Link and Tender liked successfully on { link.chrono }.")
+                helper.printMessage('TRACE', 'm.saveTender', f"+++ Link and Tender linked successfully on { link.chrono }.")
         except Exception as xc:
             helper.printMessage('WARN', 'm.saveTender', f"xxx Error matching on {link.chrono}.")
             traceback.print_exc()

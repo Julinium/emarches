@@ -18,6 +18,7 @@ from decimal import Decimal, InvalidOperation
 
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
+from user_agents import parse
 
 from scraper import constants as C
 
@@ -199,7 +200,7 @@ def getDriver(url=''):
     driver.execute_cdp_cmd("Network.setUserAgentOverride", {
         "userAgent": rua
     })
-    printMessage('DEBUG', 'h.getDriver', f'Selected UA: {rua}')
+    printMessage('DEBUG', 'h.getDriver', f'Selected UA: {humanUA(rua)}')
 
     try:
         driver.get(url)
@@ -333,6 +334,30 @@ def syncDir(
     return None
 
 
+def humanUA(ua_string):
+    ua = parse(ua_string)
+
+    browser = ua.browser.family
+    version = ua.browser.version_string
+
+    os = ua.os.family
+    os_version = ua.os.version_string
+
+    browser_name = f"{browser}-{version}".strip()
+
+    # Simplify operating system names
+    if os == "Mac OS X":
+        os = "macOS"
+    elif os == "Windows":
+        os = f"Windows-{os_version}".strip()
+    elif os == "Ubuntu":
+        os = "Ubuntu"
+    elif os == "Linux":
+        os = "Linux"
+
+    return f"{browser_name}@{os}"
+
+
 def get_system_info():
     hostname = socket.gethostname()
     try:
@@ -351,5 +376,4 @@ def get_system_info():
         "python_version": platform.python_version()
     }
     return info
-
 

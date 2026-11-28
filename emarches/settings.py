@@ -27,6 +27,10 @@ ALLOWED_HOSTS += [
     os.getenv("IP_ADDRESS")
 ]
 
+ALLOWED_HOSTS += [
+    "127.0.0.1" 
+]
+
 SESSION_COOKIE_DOMAIN = ".emarches.com"
 SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True

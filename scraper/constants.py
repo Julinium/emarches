@@ -18,10 +18,10 @@ SSH_HOST = os.getenv("SSH_HOST", 'emarches.com')
 
 DL_PATH_PREFIX = os.getenv("DL_PATH_PREFIX")
 
+LOGS_LEVELS = {"TRACE" : 1, "DEBUG" : 2, "INFO"  : 3, "WARN"  : 4, "ERROR" : 5, "FATAL" : 6,}
+
 VERBOSITY = 2
 BURST_LENGTH = 25
-
-LOGS_LEVELS = {"TRACE" : 1, "DEBUG" : 2, "INFO"  : 3, "WARN"  : 4, "ERROR" : 5, "FATAL" : 6,}
 
 IMPORT_LINKS = False
 REFRESH_EXISTING = True
@@ -29,25 +29,25 @@ SKIP_DCE = False
 GET_RESULTS = True
 GET_BDCS = True
 
-parser = argparse.ArgumentParser()
-parser.add_argument('--level', type=str, required=False, help='debug or trace for more verbose output.')
-parser.add_argument('--links', type=str, required=False, help='import to use already saved links.')
-parser.add_argument('--found', type=str, required=False, help='refresh to refresh existing items.')
-parser.add_argument('--dce',   type=str, required=False, help='DCE files download.')
-parser.add_argument('--results', type=str, required=False, help='Get Awarding results. Skipped if set to `ignore`, scraped otherwise.')
-parser.add_argument('--bdcs',   type=str, required=False, help='Crawl Purchase orders. Set to `get` to crawl.')
+# parser = argparse.ArgumentParser()
+# parser.add_argument('--level', type=str, required=False, help='debug or trace for more verbose output.')
+# parser.add_argument('--links', type=str, required=False, help='import to use already saved links.')
+# parser.add_argument('--found', type=str, required=False, help='refresh to refresh existing items.')
+# parser.add_argument('--dce',   type=str, required=False, help='DCE files download.')
+# parser.add_argument('--results', type=str, required=False, help='Get Awarding results. Skipped if set to `ignore`, scraped otherwise.')
+# parser.add_argument('--bdcs',   type=str, required=False, help='Crawl Purchase orders. Set to `get` to crawl.')
 
-args = parser.parse_args()
-if args.level: 
-    level = args.level.upper()
-    if level in LOGS_LEVELS:
-        VERBOSITY = LOGS_LEVELS[level]
+# args = parser.parse_args()
+# if args.level: 
+#     level = args.level.upper()
+#     if level in LOGS_LEVELS:
+#         VERBOSITY = LOGS_LEVELS[level]
 
-if args.links: IMPORT_LINKS = args.links.lower() == "import"
-if args.found: REFRESH_EXISTING = args.found.lower() == "refresh"
-if args.dce: SKIP_DCE = args.dce.lower() != "download"
-if args.results: GET_RESULTS = args.results.lower() != "ignore"
-if args.bdcs: GET_BDCS = args.bdcs.lower() == "get"
+# if args.links: IMPORT_LINKS = args.links.lower() == "import"
+# if args.found: REFRESH_EXISTING = args.found.lower() == "refresh"
+# if args.dce: SKIP_DCE = args.dce.lower() != "download"
+# if args.results: GET_RESULTS = args.results.lower() != "ignore"
+# if args.bdcs: GET_BDCS = args.bdcs.lower() == "get"
 
 
 HEADLESS_MODE = True # Set true if operating on a system without GUI.

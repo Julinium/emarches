@@ -73,7 +73,7 @@
                                     <span class="text-dark fw-normal ms-1"
                                           title="{% trans 'Origin' %}: {{ customer.origin|title }}">
                                         {% if not customer.social_provider %}
-                                            <i class="bi bi-at"></i>
+                                            <i class="bi bi-person-plus"></i>
                                         {% else %}
                                             <i class="bi bi-{{ customer.origin }}"></i>
                                         {% endif %}
@@ -106,3 +106,4 @@
     {% endif %}
 
 {% endblock content %}
+
