@@ -1,7 +1,7 @@
 
 import os
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, time, timezone, datetime
 from decimal import Decimal
 
 from django.conf import settings
@@ -114,7 +114,7 @@ class Invitation(models.Model):
 
     @property
     def expired(self):
-        if self.expiry: return is_past(self.expiry) # < datetime.now()
+        if self.expiry: return is_past(self.expiry)
         return False
 
     def save(self, *args, **kwargs):
@@ -268,8 +268,8 @@ class Bid(models.Model):
         milestones = []
         if self.lot.tender.published:
             milestones.append({
-                "date": self.lot.tender.published,          
-                "past": is_past(self.lot.tender.published), 
+                "date": self.lot.tender.published.date(),          
+                "past": is_past(self.lot.tender.published.date()), 
                 "event": _("Tender published"),
                 "bicon": "bi bi-clock",
                 })
@@ -662,18 +662,24 @@ class Income(models.Model):
         return fs
 
 
+
 def is_past(value):
-    if isinstance(value, datetime):
-        if value.tzinfo is None:
-            now = datetime.now()
-        else:
-            now = datetime.now(timezone.utc).astimezone(value.tzinfo)
-        return value < now
+
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
 
     if isinstance(value, date):
-        return value < date.today()
+        normalized = datetime.combine(value, time.min)
+        return normalized < now
     
+    if isinstance(value, datetime):
+        if value.tzinfo is not None and value.tzinfo.utcoffset(value) is not None:
+            normalized = value.astimezone(timezone.utc).replace(tzinfo=None)
+        else:
+            normalized = value.replace(tzinfo=None)
+        return normalized < now
+
     return False
+
 
 
 
