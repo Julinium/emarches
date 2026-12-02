@@ -7,10 +7,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
 
-        sfo = self.style.NOTICE("Started generating digest ...")
+        sfo = self.style.SUCCESS("Started generating digest ...")
         self.stdout.write(sfo)
         sd = save_digest_data()
-        sfo = self.style.HTTP_SUCCESS("Done generating digest.")
+        sfo = self.style.SUCCESS("Done generating digest.")
         self.stdout.write(sfo)
-        sfo = self.style.SUCCESS(f"returned data\n:{sd}")
-        self.stdout.write(sfo)
+        # sfo = self.style.HTTP_INFO(f"returned data\n:{sd}")
+        # self.stdout.write(sfo)

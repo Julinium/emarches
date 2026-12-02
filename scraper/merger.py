@@ -234,9 +234,9 @@ def saveTender(tender_data, link=None, skip_dce=False, get_results=False):
         numbers_to_delete = set(numbers_list_qs) - set(numbers_list)
 
         helper.printMessage('DEBUG', 'm.saveTender', f"### Lots: +{len(numbers_to_create)}, -{len(numbers_to_delete)}, ~{len(numbers_to_update)}")
-        helper.printMessage('TRACE', 'm.saveTender', f"### numbers_to_create: {numbers_to_create}")
-        helper.printMessage('TRACE', 'm.saveTender', f"### numbers_to_update: {numbers_to_update}")
-        helper.printMessage('TRACE', 'm.saveTender', f"### numbers_to_delete: {numbers_to_delete}")
+        helper.printMessage('TRACE', 'm.saveTender', f"### Number of lots to create: {numbers_to_create}")
+        helper.printMessage('TRACE', 'm.saveTender', f"### Number of lots to update: {numbers_to_update}")
+        helper.printMessage('TRACE', 'm.saveTender', f"### Number of lots to delete: {numbers_to_delete}")
 
         if len(numbers_to_delete) > 0:
             dll = deleteLots(list(numbers_to_delete), tender)

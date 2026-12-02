@@ -1,0 +1,37 @@
+{% load i18n %}
+{% load humanize %}
+
+<section id="market-metrics" class="my-5">
+    <div style="height: 3em;"></div>
+    <div class="">
+        <h1 class="display-6">{% translate "Our services" %}</h1>
+        <p class="lead text-body-secondary">
+            {% trans "Why should you use our services ?" %}
+        </p>
+    </div>
+
+    <div class="mt-4">
+        <div>
+            <i class="{{ bicons.winner }} me-1"></i>
+            <span class="text-uppercase">
+                {% trans 'Market intelligence' %}
+            </span>
+        </div>
+        <div class="ms-3 ms-md-5">
+            {% trans 'We know the market' %}
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <div>
+            <i class="{{ bicons.bidder }} me-1"></i>
+            <span class="text-uppercase">
+                {% trans 'Bidding management' %}
+            </span>
+        </div>
+        <div class="ms-3 ms-md-5">
+            {% trans 'Never forget a bond from the last year' %}
+        </div>
+    </div>
+
+</section>

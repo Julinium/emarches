@@ -152,11 +152,11 @@ def mergeLinks(links=[], parkour=None):
     return clinked
 
 
-def db2Links(back_days=30):
+def db2Links(back_days=1):
     helper.printMessage('INFO', 'l.db2Links', f'Getting links for saved items, deadline from { back_days } days back ...', 1)
     assa = timezone.now()
     dt_ddl_start = assa - timedelta(days=back_days)
-    saved_tenders = Tender.objects.filter(deadline__gte=dt_ddl_start)
+    saved_tenders = Tender.objects.filter(deadline__gte=dt_ddl_start).order_by('deadline')
     helper.printMessage('DEBUG', 'l.db2Links', f'Found { saved_tenders.count() } eligible saved items', 1)
     links = []
     for tender in saved_tenders:

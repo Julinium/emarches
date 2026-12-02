@@ -132,31 +132,6 @@
                                 {% endfor %}
                             </tr>
 
-                            <tr class="">
-                                <th scope="col" class="fw-normal p-2 bg-success-subtle">
-                                    {% translate "Yearly discount" %}
-                                </th>
-
-                                {% for plan in compared_plans %}
-                                    <th scope="col" class="text-center p-2 bg-success-subtle">
-                                        {% if plan.free_months %}
-                                            <div class="text-success">
-                                                <div class="fs-5">
-                                                    <span>{{ plan.yearly_discount_amount|floatformat:0 }}</span>
-                                                </div>
-                                                <div class="small">
-                                                    <span class="small fw-light">{% translate "MAD" %}/{% translate "year" %}</span>
-                                                </div>
-                                            </div>
-                                        {% else %}
-                                            <div class="small">
-                                                <span class="fw-light">-</span>
-                                            </div>
-                                        {% endif %}
-                                    </th>
-                                {% endfor %}
-                            </tr>
-
                             <tr>
                                 <th scope="col" class="fw-normal p-2">
                                     {% translate "Yearly rate" %}
@@ -182,16 +157,30 @@
 
                                 {% for plan in compared_plans %}
                                     <th scope="col" class="text-center p-2">
+                                        {% if plan.year_total_undiscounted %}
+                                            <div class="fw-light small text-danger">
+                                                <s>{{ plan.year_total_undiscounted|floatformat:2 }}</s>
+                                            </div>
+                                        {% endif %}
+                                        {% if plan.free_months %}
+                                            <div class="text-success">
+                                                <div class="fs-5">
+                                                    <span>{{ plan.yearly_discount_amount|floatformat:0 }}</span>
+                                                </div>
+                                            </div>
+                                        {% endif %}
                                         <div class="fw-light">
                                             <span>{{ plan.year_total|floatformat:2 }}</span>
+                                        </div>
+                                        <div class="small">
+                                            <span class="small fw-light">{% translate "MAD" %}/{% translate "year" %}</span>
                                         </div>
                                     </th>
                                 {% endfor %}
                             </tr>
 
                             <tr>
-                                <th scope="col" class="fw-normal p-2">
-                                    
+                                <th scope="col" class="fw-normal p-2">                                    
                                 </th>
 
                                 {% for plan in compared_plans %}

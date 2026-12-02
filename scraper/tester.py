@@ -14,6 +14,7 @@ def main():
     linkify()
     dceify()
     bdcify()
+    pass
 
 
 if __name__ == '__main__':

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 22:57+0100\n"
+"POT-Creation-Date: 2026-12-02 13:02+0100\n"
 "PO-Revision-Date: 2026-09-27 23:31+0100\n"
 "Last-Translator: Amina Bouhou <a.bouhou@emarches.com>\n"
 "Language-Team: FR <a.bouhou@emarches.com>\n"
@@ -29,7 +29,7 @@ msgstr "Titre"
 
 #: base/models.py:295 bdc/models.py:17 bidding/models.py:429
 #: bidding/models.py:538 bidding/models.py:595 bidding/models.py:629
-#: flows/models.py:186 insights/weasy.py:171 templates/bdc/bdc-details.html:82
+#: flows/models.py:190 insights/weasy.py:171 templates/bdc/bdc-details.html:82
 #: templates/bdc/snippets/bdcs/search-form.html:39
 #: templates/bidding/bid-form.html:64
 #: templates/portal/snippets/tenders/search-form.html:40
@@ -158,7 +158,7 @@ msgid "Contact fax"
 msgstr "Fax Contact"
 
 #: base/models.py:326 bdc/models.py:14 bidding/models.py:103
-#: flows/models.py:123 flows/models.py:207 flows/models.py:337
+#: flows/models.py:127 flows/models.py:211 flows/models.py:341
 #: nas/choices.py:17 nas/choices.py:39 nas/choices.py:52 nas/choices.py:58
 #: nas/choices.py:68 templates/bidding/bids-list.html:208
 #: templates/bidding/expenses-list.html:168
@@ -269,7 +269,7 @@ msgstr "Contenu caché"
 msgid "Log in to view"
 msgstr "S'identifier pour voir"
 
-#: base/views.py:79 bdc/views.py:355 bdc/views.py:407 bdc/views.py:425
+#: base/views.py:90 bdc/views.py:355 bdc/views.py:407 bdc/views.py:425
 #: bdc/views.py:447 bdc/views.py:474 bdc/views.py:477 bdc/views.py:616
 #: bdc/views.py:619 bdc/views.py:640 bdc/views.py:647 bidding/views.py:76
 #: bidding/views.py:131 bidding/views.py:195 bidding/views.py:2088
@@ -283,7 +283,7 @@ msgstr "S'identifier pour voir"
 msgid "Not found"
 msgstr "Introuvable"
 
-#: base/views.py:84 base/views.py:88 bdc/views.py:60 bdc/views.py:279
+#: base/views.py:95 base/views.py:99 bdc/views.py:60 bdc/views.py:279
 #: bdc/views.py:345 bdc/views.py:394 bdc/views.py:434 bdc/views.py:487
 #: bdc/views.py:613 bdc/views.py:644 bdc/views.py:668 bidding/views.py:68
 #: bidding/views.py:88 bidding/views.py:123 bidding/views.py:143
@@ -306,7 +306,7 @@ msgstr "Introuvable"
 msgid "Permission denied"
 msgstr "Permission refusée"
 
-#: base/views.py:93 bidding/views.py:2131 bidding/views.py:2186
+#: base/views.py:104 bidding/views.py:2131 bidding/views.py:2186
 #: nas/views.py:497 nas/views.py:541
 msgid "File not found"
 msgstr "Fichier introuvable"
@@ -358,8 +358,8 @@ msgstr "Bon de commande"
 msgid "Rank"
 msgstr "Rang"
 
-#: bdc/models.py:90 bdc/weasy.py:72 flows/models.py:127 flows/models.py:220
-#: flows/models.py:341 templates/crm/snippets/customers/customer-item.html:110
+#: bdc/models.py:90 bdc/weasy.py:72 flows/models.py:131 flows/models.py:224
+#: flows/models.py:345 templates/crm/snippets/customers/customer-item.html:110
 msgid "Number"
 msgstr "Numéro"
 
@@ -377,7 +377,7 @@ msgstr "Garanties"
 msgid "Unit of Measure"
 msgstr "Unité de mesure"
 
-#: bdc/models.py:96 bdc/weasy.py:75 flows/models.py:189
+#: bdc/models.py:96 bdc/weasy.py:75 flows/models.py:193
 #: templates/bdc/bdc-articles-pdf.html:221
 #: templates/bdc/snippets/articles/articles-details-list.html:12
 msgid "Quantity"
@@ -536,7 +536,7 @@ msgstr "Statut de l'offre"
 
 #: bidding/models.py:134 bidding/models.py:433 bidding/models.py:478
 #: bidding/models.py:552 bidding/models.py:604 bidding/models.py:643
-#: flows/models.py:188
+#: flows/models.py:192
 #: templates/bidding/snippets/contracts/contract-item.html:40
 #: templates/bidding/snippets/expenses/expense-item.html:44
 #: templates/bidding/snippets/tasks/task-item.html:58
@@ -682,7 +682,7 @@ msgid "Terms file"
 msgstr "Fichier des conditions"
 
 #: bidding/models.py:441 bidding/models.py:481 bidding/models.py:553
-#: bidding/models.py:605 bidding/models.py:644 flows/models.py:131
+#: bidding/models.py:605 bidding/models.py:644 flows/models.py:135
 #: templates/bidding/snippets/contracts/contract-item.html:9
 #: templates/bidding/snippets/expenses/expense-item.html:11
 #: templates/bidding/snippets/tasks/task-item.html:15
@@ -1017,27 +1017,27 @@ msgstr "Le créateur de la dépense n'est pas un membre actif de l'équipe"
 msgid "Organic"
 msgstr "Organique"
 
-#: emarches/settings.py:201
+#: emarches/settings.py:205
 msgid "English"
 msgstr "Anglais"
 
-#: emarches/settings.py:202
+#: emarches/settings.py:206
 msgid "French"
 msgstr "Français"
 
-#: emarches/settings.py:203
+#: emarches/settings.py:207
 msgid "Arabic"
 msgstr "Arabe"
 
-#: emarches/settings.py:204
+#: emarches/settings.py:208
 msgid "Amazigh"
 msgstr "Amazighe"
 
-#: emarches/settings.py:205
+#: emarches/settings.py:209
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: emarches/settings.py:206
+#: emarches/settings.py:210
 msgid "German"
 msgstr "Allemand"
 
@@ -1101,121 +1101,121 @@ msgstr "Équipe"
 msgid "Processing"
 msgstr "Traitement"
 
-#: flows/models.py:119 nas/choices.py:13 nas/choices.py:20 nas/choices.py:34
+#: flows/models.py:123 nas/choices.py:13 nas/choices.py:20 nas/choices.py:34
 msgid "Draft"
 msgstr "Brouillon"
 
-#: flows/models.py:120 flows/models.py:335 nas/choices.py:57
+#: flows/models.py:124 flows/models.py:339 nas/choices.py:57
 #: templates/bidding/expenses-list.html:128
 msgid "Confirmed"
 msgstr "Confirmé"
 
-#: flows/models.py:121
+#: flows/models.py:125
 msgid "Pending Payment"
 msgstr "Paiement en attente"
 
-#: flows/models.py:122
+#: flows/models.py:126
 msgid "Complete"
 msgstr "Terminé"
 
-#: flows/models.py:128 nas/models.py:208
+#: flows/models.py:132 nas/models.py:208
 msgid "Date"
 msgstr "Date"
 
-#: flows/models.py:132
+#: flows/models.py:136
 msgid "Delivery address"
 msgstr "Adresse de livraison"
 
-#: flows/models.py:133
+#: flows/models.py:137
 msgid "Billing address"
 msgstr "Adresse de facturation"
 
-#: flows/models.py:187
+#: flows/models.py:191
 msgid "Item"
 msgstr "Element"
 
-#: flows/models.py:190
+#: flows/models.py:194
 msgid "Unit"
 msgstr "Unité"
 
-#: flows/models.py:191
+#: flows/models.py:195
 msgid "Unit price"
 msgstr "Prix unitaire"
 
-#: flows/models.py:192
+#: flows/models.py:196
 msgid "Line total"
 msgstr "Total ligne"
 
-#: flows/models.py:193
+#: flows/models.py:197
 msgid "Taxes %"
 msgstr "Taxes %"
 
-#: flows/models.py:194
+#: flows/models.py:198
 msgid "Taxes amount"
 msgstr "Montant des taxes"
 
-#: flows/models.py:195
+#: flows/models.py:199
 msgid "Unit price after taxes"
 msgstr "Prix unitaire après taxes"
 
-#: flows/models.py:196
+#: flows/models.py:200
 msgid "Line total after taxes"
 msgstr "Total ligne après taxes"
 
-#: flows/models.py:204
+#: flows/models.py:208
 msgid "Trial"
 msgstr "Essai"
 
-#: flows/models.py:205
+#: flows/models.py:209
 #: templates/crm/snippets/customers/customer-search-form.html:62
 msgid "Active"
 msgstr "Activé"
 
-#: flows/models.py:206
+#: flows/models.py:210
 msgid "Suspended"
 msgstr "Suspendu"
 
-#: flows/models.py:208
+#: flows/models.py:212
 msgid "Paused"
 msgstr "En pause"
 
-#: flows/models.py:209 templates/bdc/snippets/bdcs/menu-clean.html:53
+#: flows/models.py:213 templates/bdc/snippets/bdcs/menu-clean.html:53
 #: templates/nas/snippets/expirables/expirable-item.html:16
 #: templates/portal/snippets/tenders/menu-fav-clean.html:23
 msgid "Expired"
 msgstr "Expiré"
 
-#: flows/models.py:314
+#: flows/models.py:318
 msgid "US Dollar"
 msgstr "Dollar US"
 
-#: flows/models.py:326
+#: flows/models.py:330
 msgid "Cash"
 msgstr "Cash"
 
-#: flows/models.py:327
+#: flows/models.py:331
 msgid "Bank Transfer"
 msgstr "Transfer bancaire"
 
-#: flows/models.py:328
+#: flows/models.py:332
 msgid "Wire Transfer"
 msgstr "Transfer en ligne"
 
-#: flows/models.py:329
+#: flows/models.py:333
 msgid "Check"
 msgstr "Chèque"
 
-#: flows/models.py:330
+#: flows/models.py:334
 msgid "Other"
 msgstr "Autre"
 
-#: flows/models.py:334 nas/choices.py:49 nas/choices.py:55 nas/choices.py:65
+#: flows/models.py:338 nas/choices.py:49 nas/choices.py:55 nas/choices.py:65
 #: templates/bidding/expenses-list.html:48 templates/bidding/tasks-list.html:82
 #: templates/crm/snippets/customers/customer-search-form.html:52
 msgid "Pending"
 msgstr "En attente"
 
-#: flows/models.py:336
+#: flows/models.py:340
 msgid "Failed"
 msgstr "Echoué"
 
@@ -1239,6 +1239,7 @@ msgstr "Publié"
 #: insights/weasy.py:174 nas/choices.py:81 nas/choices.py:82 nas/choices.py:96
 #: nas/choices.py:97 templates/bdc/bdc-details.html:73
 #: templates/bdc/snippets/bdcs/menu-sort.html:17
+#: templates/insights/bidders-list.html:78
 #: templates/portal/snippets/tenders/menu-sort.html:17
 #: templates/portal/tender-details.html:118
 msgid "Deadline"
@@ -1280,7 +1281,7 @@ msgstr "Montant du cautionnement"
 msgid "Financial Race"
 msgstr "Compétitions financières"
 
-#: insights/weasy.py:184 templates/base/snippets/digests/last-30-days.html:9
+#: insights/weasy.py:184
 msgid "Awarded Amount"
 msgstr "Montant attribué"
 
@@ -1807,7 +1808,7 @@ msgstr "Tentatives"
 msgid "Max retries"
 msgstr "Nombre max de tentatives"
 
-#: nas/models.py:350 nas/models.py:372 templates/bidding/contracts-list.html:98
+#: nas/models.py:350 nas/models.py:372 templates/bidding/contracts-list.html:84
 msgid "Success"
 msgstr "Succès"
 
@@ -3262,29 +3263,21 @@ msgstr ""
 "meilleures décisions."
 
 #: templates/base/base.html:11 templates/base/base.html:18
-#, fuzzy
-#| msgid "About eMarchés"
 msgid "eMarchés"
-msgstr "À propos d’eMarchés"
+msgstr "eMarchés"
 
 #: templates/base/base.html:16 templates/base/base.html:18
 #: templates/base/base.html:19
-#, fuzzy
-#| msgid "Your Procurement Intelligence Platform"
 msgid "Morocco public procurement intelligence platform"
-msgstr "Votre plateforme d’intelligence des marchés publics"
+msgstr "Plateforme d’intelligence des marchés publics"
 
 #: templates/base/base.html:17
-#, fuzzy
-#| msgid ""
-#| "PMMP Morocco Public Procurement Market Purchase Order Tenders Offers Free "
-#| "Listing Files Download"
 msgid ""
 "PMMP Morocco Public Procurement Market Purchase Order Tenders Offers Free "
 "Listing Files Download e-Marchés eMarchés eMarches.com"
 msgstr ""
-"PMMP Maroc Marché public Bon de commande Appels d'offres Offres Liste "
-"gratuite Téléchargement de fichiers"
+"PMMP Maroc Marché public Bon de commande Appels Offres Liste gratuit "
+"Téléchargement  fichiers"
 
 #: templates/base/errors/400.html:4
 msgid "Bad Request"
@@ -3417,15 +3410,22 @@ msgstr ""
 "public marocain. Grâce à notre expertise et notre engagement, nous aidons "
 "les entreprises à réussir."
 
-#: templates/base/home.html:21
-msgid "running tenders"
-msgstr "appels d'offres en cours"
+#: templates/base/home.html:22 templates/base/snippets/digests/market.html:26
+#: templates/base/snippets/digests/market.html:52
+#: templates/base/snippets/digests/market.html:78
+#: templates/base/snippets/digests/market.html:104
+#: templates/flows/snippets/plans-table-modal.html:37
+#: templates/flows/snippets/plans-table-modal.html:129
+#: templates/flows/snippets/plans-table-modal.html:146
+#: templates/flows/snippets/plans-table-modal.html:176
+msgid "MAD"
+msgstr "DH"
 
-#: templates/base/home.html:23
+#: templates/base/home.html:24
 msgid "at stake"
 msgstr "en jeu"
 
-#: templates/base/home.html:27 templates/bidding/contract-details.html:102
+#: templates/base/home.html:32 templates/bidding/contract-details.html:102
 #: templates/insights/bidder-details.html:25
 #: templates/insights/bidder-pdf.html:63 templates/insights/bidder-pdf.html:128
 #: templates/insights/bidder-pdf.html:132
@@ -3434,7 +3434,8 @@ msgstr "en jeu"
 msgid "Tenders"
 msgstr "Appels d'offres"
 
-#: templates/base/home.html:28 templates/bidding/snippets/menu-bidding.html:15
+#: templates/base/home.html:34 templates/base/snippets/digests/market.html:37
+#: templates/bidding/snippets/menu-bidding.html:15
 msgid "Concurrents"
 msgstr "Concurrents"
 
@@ -3506,25 +3507,44 @@ msgstr "Tous droits réservés."
 msgid "Errors and omissions excepted"
 msgstr "Sauf erreur ou omission"
 
-#: templates/base/snippets/digests/last-30-days.html:5
-msgid "New Tenders"
-msgstr "Nouveaux appels d'offres"
+#: templates/base/snippets/digests/market.html:7
+msgid "Market digest"
+msgstr "Aperçu sur le marché"
 
-#: templates/base/snippets/digests/last-30-days.html:7
-msgid "Opening minutes"
-msgstr "PV d'ouverture"
+#: templates/base/snippets/digests/market.html:9
+msgid ""
+"Updated visibility into public procurement dynamics. Where is the money?"
+msgstr "Visibilité à jour sur la dynamique du marché public. Où est l'argent ?"
 
-#: templates/base/snippets/digests/last-30-days.html:11
-#: templates/bidding/contract-details.html:30
-#: templates/bidding/contract-details.html:44
-#: templates/bidding/contracts-list.html:64
-#: templates/bidding/contracts-list.html:81
-#: templates/insights/bidders-list.html:71
-#: templates/insights/bidders-list.html:90
-#: templates/insights/snippets/bidders/bidder-menu-sort.html:46
-#: templates/insights/snippets/bidders/bidder-search-form.html:76
-msgid "Success rate"
-msgstr "Taux de réussite"
+#: templates/base/snippets/digests/market.html:19
+#, python-format
+msgid "%(latest_days)s days Top winners"
+msgstr "Top gagnant (%(latest_days)s jours)"
+
+#: templates/base/snippets/digests/market.html:47
+msgid "Top Locations"
+msgstr "Top Lieux"
+
+#: templates/base/snippets/digests/market.html:63
+#: templates/bdc/snippets/menu-bdc.html:71
+#: templates/portal/snippets/menu-tenders.html:78
+msgid "Locations"
+msgstr "Lieux"
+
+#: templates/base/snippets/digests/market.html:73
+msgid "Top Clients"
+msgstr "Top Acheteurs publics"
+
+#: templates/base/snippets/digests/market.html:89
+#: templates/bdc/snippets/menu-bdc.html:64
+#: templates/insights/bidder-details.html:186
+#: templates/portal/snippets/menu-tenders.html:71
+msgid "Clients"
+msgstr "Acheteurs publics"
+
+#: templates/base/snippets/digests/market.html:99
+msgid "By categories"
+msgstr "Par catégories"
 
 #: templates/base/snippets/empty-list.html:10
 msgid "Nothing to show here !"
@@ -4300,17 +4320,6 @@ msgstr "Fournitures"
 msgid "Works"
 msgstr "Travaux"
 
-#: templates/bdc/snippets/menu-bdc.html:64
-#: templates/insights/bidder-details.html:186
-#: templates/portal/snippets/menu-tenders.html:71
-msgid "Clients"
-msgstr "Acheteurs publics"
-
-#: templates/bdc/snippets/menu-bdc.html:71
-#: templates/portal/snippets/menu-tenders.html:78
-msgid "Locations"
-msgstr "Lieux"
-
 #: templates/bidding/bid-details.html:6 templates/bidding/bid-details.html:16
 #: templates/bidding/snippets/bids/bid-item.html:203
 #: templates/bidding/snippets/bonds/bond-item.html:97
@@ -4549,6 +4558,16 @@ msgstr "Détails du concurrent"
 msgid "Won offers"
 msgstr "Offres remportées"
 
+#: templates/bidding/contract-details.html:30
+#: templates/bidding/contract-details.html:44
+#: templates/bidding/contracts-list.html:67
+#: templates/insights/bidders-list.html:70
+#: templates/insights/bidders-list.html:89
+#: templates/insights/snippets/bidders/bidder-menu-sort.html:46
+#: templates/insights/snippets/bidders/bidder-search-form.html:76
+msgid "Success rate"
+msgstr "Taux de réussite"
+
 #: templates/bidding/contract-details.html:60
 #: templates/bidding/contract-details.html:65
 msgid "Wins range"
@@ -4660,7 +4679,7 @@ msgstr "Domaines"
 #: templates/bidding/contract-details.html:498
 #: templates/bidding/contract-details.html:536
 #: templates/bidding/contract-details.html:574
-#: templates/bidding/contracts-list.html:94
+#: templates/bidding/contracts-list.html:80
 #: templates/bidding/snippets/members/member-item.html:165
 #: templates/bidding/snippets/members/member-item.html:167
 #: templates/bidding/snippets/menu-bidding.html:24
@@ -4700,7 +4719,7 @@ msgstr "Agréments"
 msgid "Concurrents list"
 msgstr "Liste des concurrents"
 
-#: templates/bidding/contracts-list.html:96
+#: templates/bidding/contracts-list.html:82
 msgid "Wins"
 msgstr "Gains"
 
@@ -5219,20 +5238,14 @@ msgid "Origin"
 msgstr "Origine"
 
 #: templates/crm/snippets/customers/customer-item.html:45
-#, fuzzy
-#| msgid "Email Addresses"
 msgid "Email addresses"
 msgstr "Adresses e-mail"
 
 #: templates/crm/snippets/customers/customer-item.html:67
-#, fuzzy
-#| msgid "First Name"
 msgid "First name"
 msgstr "Prénom"
 
 #: templates/crm/snippets/customers/customer-item.html:71
-#, fuzzy
-#| msgid "Last Name"
 msgid "Last name"
 msgstr "Nom"
 
@@ -5242,16 +5255,12 @@ msgid "Date Joined"
 msgstr "Date d'enreg."
 
 #: templates/crm/snippets/customers/customer-item.html:112
-#, fuzzy
-#| msgid "Contract"
 msgid "Contracted"
-msgstr "Contrat"
+msgstr "Contraté"
 
 #: templates/crm/snippets/customers/customer-item.html:113
-#, fuzzy
-#| msgid "Comment"
 msgid "Commitment"
-msgstr "Commentaire"
+msgstr "Engagement"
 
 #: templates/crm/snippets/customers/customer-item.html:116
 msgid "From"
@@ -5291,16 +5300,12 @@ msgid "All Tenders"
 msgstr "Tous les appels d'offres"
 
 #: templates/crm/snippets/customers/customer-menu-sort.html:36
-#, fuzzy
-#| msgid "Plans price"
 msgid "Plan tier"
-msgstr "Prix des plans"
+msgstr "Plan abonné"
 
 #: templates/crm/snippets/customers/customer-menu-sort.html:41
-#, fuzzy
-#| msgid "Tender deadline"
 msgid "Renewal deadline"
-msgstr "Date limite de l'appel d'offres"
+msgstr "Date limite de renouvellement"
 
 #: templates/crm/snippets/customers/customer-search-form.html:7
 msgid "Serach Customers"
@@ -5315,8 +5320,8 @@ msgid "Staff Role"
 msgstr "Rôle Staff"
 
 #: templates/flows/snippets/plans-digest.html:6
-msgid "Start for free. Scale with confidence."
-msgstr "Commencer gratuitement. Monter avec confiance."
+msgid "Start for free"
+msgstr "Démarrer gratuitement"
 
 #: templates/flows/snippets/plans-digest.html:8
 msgid "Choose the plan that fits better your needs"
@@ -5333,20 +5338,13 @@ msgstr "Choisir"
 #: templates/flows/snippets/plans-digest.html:53
 #: templates/flows/snippets/plans-table-modal.html:37
 #: templates/flows/snippets/plans-table-modal.html:129
-#: templates/flows/snippets/plans-table-modal.html:171
+#: templates/flows/snippets/plans-table-modal.html:146
 msgid "month"
 msgstr "mois"
 
 #: templates/flows/snippets/plans-table-modal.html:8
 msgid "Compare our plans"
 msgstr "Comaprer nos plans"
-
-#: templates/flows/snippets/plans-table-modal.html:37
-#: templates/flows/snippets/plans-table-modal.html:129
-#: templates/flows/snippets/plans-table-modal.html:148
-#: templates/flows/snippets/plans-table-modal.html:171
-msgid "MAD"
-msgstr "DH"
 
 #: templates/flows/snippets/plans-table-modal.html:57
 msgid "Other features"
@@ -5373,22 +5371,18 @@ msgid "Monthly price"
 msgstr "Tarif mensuel"
 
 #: templates/flows/snippets/plans-table-modal.html:137
-msgid "Yearly discount"
-msgstr "Rabais annuel"
-
-#: templates/flows/snippets/plans-table-modal.html:148
-msgid "year"
-msgstr "an"
-
-#: templates/flows/snippets/plans-table-modal.html:162
 msgid "Yearly rate"
 msgstr "Tarif annuel"
 
-#: templates/flows/snippets/plans-table-modal.html:180
+#: templates/flows/snippets/plans-table-modal.html:155
 msgid "Year total"
 msgstr "Total annuel"
 
-#: templates/flows/snippets/plans-table-modal.html:201
+#: templates/flows/snippets/plans-table-modal.html:176
+msgid "year"
+msgstr "an"
+
+#: templates/flows/snippets/plans-table-modal.html:190
 msgid "Choose plan"
 msgstr "Choisir"
 
@@ -5575,11 +5569,11 @@ msgstr "Erreur: Introuvable"
 msgid "Bidders list"
 msgstr "Liste Candidats"
 
-#: templates/insights/bidders-list.html:64
+#: templates/insights/bidders-list.html:63
 msgid "Awards sum"
 msgstr "Somme Attributions"
 
-#: templates/insights/bidders-list.html:79
+#: templates/insights/bidders-list.html:78
 #: templates/insights/snippets/bidders/bidder-item.html:37
 msgid "Latest bid"
 msgstr "Dernière offre"
@@ -7223,6 +7217,21 @@ msgstr "Actuelle"
 #: templates/usersessions/usersession_list.html:72
 msgid "Sign Out Other Sessions"
 msgstr "Déconnecter les autres sessions"
+
+#~ msgid "running tenders"
+#~ msgstr "appels d'offres en cours"
+
+#~ msgid "New Tenders"
+#~ msgstr "Nouveaux appels d'offres"
+
+#~ msgid "Opening minutes"
+#~ msgstr "PV d'ouverture"
+
+#~ msgid "Start for free. Scale with confidence."
+#~ msgstr "Commencer gratuitement. Monter avec confiance."
+
+#~ msgid "Yearly discount"
+#~ msgstr "Rabais annuel"
 
 #~ msgid "Confirmation message"
 #~ msgstr "Message de confirmation"

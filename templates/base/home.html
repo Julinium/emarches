@@ -16,31 +16,39 @@
         <div class="col mx-auto">
             <p class="lead fs-5 mb-4">
                 <span>{% trans "eMarches is your trusted partner in navigating the Moroccan public procurement market. With expertise and dedication, we help businesses succeed." %}</span>
-                {% if art_count and art_amount %}
-                    <span class="fw-bold ">{{ art_count }}</span>
-                    <span class="">{% trans "running tenders" %}:</span>
-                    <span class="fw-bold text-success" data-bs-toggle="tooltip" title="{{ art_amount }} MAD">{{ art_amount|metrify:2 }}</span>
+                {% if digest.amount_on_stake %}
+                    <span class="blink text-primary" data-bs-toggle="tooltip" title="{{ digest.amount_on_stake }} MAD">
+                        <span class="fw-bold">{{ digest.amount_on_stake|metrify:2 }}</span>
+                        <span class="fs-6">{% trans "MAD" %}</span>
+                    </span>
                     <span class="">{% trans "at stake" %}.</span>
                 {% endif %}
             </p>
+            <p class="text-danger d-none">
+                {{ digest }}
+            </p>
             <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-                <a href="{% url 'portal_tender_list' %}" class="btn btn-primary btn-preload btn-lg px-4 gap-3">{% trans "Tenders" %}</a>
-                <a href="{% url 'insights_bidders_list' %}" class="btn btn-outline-secondary btn-preload btn-lg px-4">{% trans "Concurrents" %}</a>
+                <a href="{% url 'portal_tender_list' %}" class="btn btn-primary btn-preload btn-lg px-4 gap-3">
+                    <span>{% trans "Tenders" %}</span>
+                </a>
+                <a href="{% url 'insights_bidders_list' %}" class="btn btn-outline-success btn-preload btn-lg px-4">{% trans "Concurrents" %}</a>
             </div>
         </div>
     </div>
 
-
-    <div class="d-none pb-6">
-        {% include "base/snippets/digests/last-30-days.html" %}
+    <div class="pb-6">
+        {% include "base/snippets/digests/market.html" %}
     </div>
 
+    <div class="{% if not request.user.is_superuser %}d-none {% endif %}pb-6">  
+        {% include "base/snippets/digests/what-we-offer.html" %}      
+    </div>
 
-    <div class="d-none pb-6">  
+    <div class="{% if not request.user.is_superuser %}d-none {% endif %}pb-6">  
         {% include "flows/snippets/plans-digest.html" %}      
     </div>
 
-    <div class="d-none ">  
+    <div class="{% if not request.user.is_superuser %}d-none {% endif %}">  
         {% include "flows/snippets/plans-table-modal.html" %}    
     </div>
     

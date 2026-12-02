@@ -40,69 +40,54 @@
 
     {% if page_obj %}
         <div class="container py-4 px-0">
-                {% for bidder in page_obj %}
-                    <a href="{% url 'insights_bidder_details' bidder.id %}" 
-                       class="btn text-start w-100 p-0 mb-2">
-                        <div class="card shadow py-2 px-3">
-                            <div class="{% if wrap_text == False %}oneline{% endif %}">
-                                <span>{{ bidder.name }}</span>
-                                <span class="small ms-1 float-end text-end"
-                                      style="min-width: 5rem;">
-                                    <span class="small fw-light">{{ bidder.wins_count }}/{{ bidder.deposits.all|length }}</span>
-                                    <i class="small text-success me-1 
-                                        {% if bidder.winners_sum > 0 %}
-                                            {{ bicons.winner }}
-                                        {% else %}
-                                            bi bi-trophy
-                                        {% endif %}">
-                                    </i>
-                                    <span class="small fw-bold">{{ bidder.winners_sum|metrify }}</span>
-
-                                    <!-- <div class="progress bg-warning"
-                                            style="height: 0.2rem;"
-                                            data-bs-toggle="tooltip"
-                                            title="{% trans 'Success rate' %}: {{ bidder.success_rate|default:'0' }}%">
-                                        <div class="progress-bar bg-success" 
-                                                role="progressbar" style="width: {{ bidder.success_rate|unlocalize|default:'0' }}%;" 
-                                                aria-valuenow="{{ bidder.success_rate|unlocalize }}" aria-valuemin="0" 
-                                                aria-valuemax="100">
-                                        </div>
-                                    </div> -->
-
-                                    <!-- <span>/</span>
-                                    <span>{{ bidder.deposits_sum|metrify }}</span> -->
-                                </span>
-                            </div>
-
-                            {% if bidder.succ_rate %}
-                                <div class="progress bg-warning p-0 m-0"
-                                        style="height: 0.25rem;"
-                                        data-bs-toggle="tooltip"
-                                        title="{% trans 'Success rate' %}: {{ bidder.succ_rate }}%">
-                                    <div class="progress-bar bg-success" 
-                                            role="progressbar" style="width: {{ bidder.succ_rate|unlocalize }}%;" 
-                                            aria-valuenow="{{ bidder.succ_rate|unlocalize }}" aria-valuemin="0" 
-                                            aria-valuemax="100">
-                                    </div>
-                                </div>
-                            {% else %}
-                                <div class="progress bg-secondary p-0 m-0"style="height: 0.25rem;">
-                                </div>
-                            {% endif %}
-
-                            <div class="small">
-                                <span class="text-secondary">{% trans 'Bids' %}:</span>
-                                <span>{{ bidder.wins_count }}/{{ bidder.part_count }}</span>
-                                <span class="text-secondary ms-2">{% trans 'Wins' %}:</span>
-                                <span class="">{{ bidder.wins_sum|default:'-' }}/{{ bidder.bids_sum|default:'-' }}</span>
-                                <span class="text-secondary ms-2">{% trans 'Success' %}:</span>
-                                <span class="">{{ bidder.succ_rate|floatformat:2|default:'-' }}%</span>
-                                <!-- <span class="ms-2">-{{ bidder.last_part|default:'-' }} -{{ bidder.last_win|default:'-' }}</span> -->
-                            </div>
-                            
+            {% for bidder in page_obj %}
+                <a href="{% url 'insights_bidder_details' bidder.id %}" 
+                    class="btn text-start w-100 p-0 mb-2">
+                    <div class="card shadow py-2 px-3">
+                        <div class="{% if wrap_text == False %}oneline{% endif %}">
+                            <span>{{ bidder.name }}</span>
+                            <span class="small ms-1 float-end text-end"
+                                    style="min-width: 5rem;">
+                                <span class="small fw-light">{{ bidder.wins_count }}/{{ bidder.deposits.all|length }}</span>
+                                <i class="small text-success me-1 
+                                    {% if bidder.winners_sum > 0 %}
+                                        {{ bicons.winner }}
+                                    {% else %}
+                                        bi bi-trophy
+                                    {% endif %}">
+                                </i>
+                                <span class="small fw-bold">{{ bidder.winners_sum|metrify }}</span>
+                            </span>
                         </div>
-                    </a>
-                {% endfor %}
+
+                        {% if bidder.succ_rate %}
+                            <div class="progress bg-warning p-0 m-0"
+                                    style="height: 0.25rem;"
+                                    data-bs-toggle="tooltip"
+                                    title="{% trans 'Success rate' %}: {{ bidder.succ_rate }}%">
+                                <div class="progress-bar bg-success" 
+                                        role="progressbar" style="width: {{ bidder.succ_rate|unlocalize }}%;" 
+                                        aria-valuenow="{{ bidder.succ_rate|unlocalize }}" aria-valuemin="0" 
+                                        aria-valuemax="100">
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="progress bg-secondary p-0 m-0"style="height: 0.25rem;">
+                            </div>
+                        {% endif %}
+
+                        <div class="small">
+                            <span class="text-secondary">{% trans 'Bids' %}:</span>
+                            <span>{{ bidder.wins_count }}/{{ bidder.part_count }}</span>
+                            <span class="text-secondary ms-2">{% trans 'Wins' %}:</span>
+                            <span class="">{{ bidder.wins_sum|default:'-' }}/{{ bidder.bids_sum|default:'-' }}</span>
+                            <span class="text-secondary ms-2">{% trans 'Success' %}:</span>
+                            <span class="">{{ bidder.succ_rate|floatformat:2|default:'-' }}%</span>
+                        </div>
+                        
+                    </div>
+                </a>
+            {% endfor %}
         </div>
 
         {% include 'base/snippets/paginator.html' %}

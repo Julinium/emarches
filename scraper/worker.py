@@ -24,7 +24,7 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
         unhandled_links += merged_links_crawled
 
     if refresh_existing:
-        links_saved = linker.db2Links(ddl_days) if refresh_existing else []
+        links_saved = linker.db2Links() if refresh_existing else []
         helper.printMessage('INFO', 'w.linkify', f"Found { len(links_saved) } saved links.")
         if links_saved != []:
             unhandled_chronos = [l.chrono for l in unhandled_links]

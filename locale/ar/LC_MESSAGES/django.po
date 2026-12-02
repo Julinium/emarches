@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 22:57+0100\n"
+"POT-Creation-Date: 2026-12-02 13:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "العنوان"
 
 #: base/models.py:295 bdc/models.py:17 bidding/models.py:429
 #: bidding/models.py:538 bidding/models.py:595 bidding/models.py:629
-#: flows/models.py:186 insights/weasy.py:171 templates/bdc/bdc-details.html:82
+#: flows/models.py:190 insights/weasy.py:171 templates/bdc/bdc-details.html:82
 #: templates/bdc/snippets/bdcs/search-form.html:39
 #: templates/bidding/bid-form.html:64
 #: templates/portal/snippets/tenders/search-form.html:40
@@ -51,34 +51,24 @@ msgid "Bidding deadline"
 msgstr "آخر أجل لتقديم العروض"
 
 #: base/models.py:299
-#, fuzzy
-#| msgid "Bids count"
 msgid "Lots count"
-msgstr "عدد العروض"
+msgstr "عدد الحصص"
 
 #: base/models.py:300
-#, fuzzy
-#| msgid "Total Estimate"
 msgid "Total estimate"
-msgstr "إجمالي القيمة التقديرية"
+msgstr "إجمالي التقدير"
 
 #: base/models.py:301
-#, fuzzy
-#| msgid "Total Bids"
 msgid "Total bond"
-msgstr "إجمالي العروض"
+msgstr "مجموع الضمانات"
 
 #: base/models.py:302
-#, fuzzy
-#| msgid "Unit price"
 msgid "Plans price"
-msgstr "سعر الوحدة"
+msgstr "سعر التصاميم"
 
 #: base/models.py:304
-#, fuzzy
-#| msgid "Reserved"
 msgid "Reserved to SMB+"
-msgstr "محجوز"
+msgstr "خاص للمقاولات الصغيرة والمتوسطة +"
 
 #: base/models.py:305 templates/portal/snippets/tenders/tender-legend.html:323
 #: templates/portal/snippets/tenders/tender-summary.html:266
@@ -112,14 +102,10 @@ msgid "Meetings scheduled"
 msgstr "تمت برمجة اجتماعات"
 
 #: base/models.py:311
-#, fuzzy
-#| msgid "Minutes finished"
 msgid "Minutes taken"
-msgstr "محاضر الفتح والانتهاء"
+msgstr "محاضر الفتح"
 
 #: base/models.py:312
-#, fuzzy
-#| msgid "Environmental clauses"
 msgid "Environment clauses"
 msgstr "البنود البيئية"
 
@@ -137,61 +123,43 @@ msgid "Electronic signature"
 msgstr "التوقيع الإلكتروني"
 
 #: base/models.py:317
-#, fuzzy
-#| msgid "Files size"
 msgid "Files read size"
 msgstr "حجم الملفات"
 
 #: base/models.py:318
-#, fuzzy
-#| msgid "Files size"
 msgid "Files bytes"
 msgstr "حجم الملفات"
 
 #: base/models.py:319
-#, fuzzy
-#| msgid "Withdrawal Address"
 msgid "Withdrawal address"
-msgstr "عنوان سحب ملف طلب العروض"
+msgstr "عنوان السحب"
 
 #: base/models.py:320
-#, fuzzy
-#| msgid "Bidding Address"
 msgid "Bidding address"
 msgstr "عنوان إيداع العروض"
 
 #: base/models.py:321
-#, fuzzy
-#| msgid "Awarding Mode"
 msgid "Awarding address"
 msgstr "طريقة إسناد الصفقة"
 
 #: base/models.py:322
-#, fuzzy
-#| msgid "Contract signed"
 msgid "Contact name"
-msgstr "تاريخ توقيع العقد"
+msgstr "اسم جهة الاتصال"
 
 #: base/models.py:323
-#, fuzzy
-#| msgid "Contact Method"
 msgid "Contact phone"
-msgstr "طريقة التواصل"
+msgstr "رقم الهاتف"
 
 #: base/models.py:324
-#, fuzzy
-#| msgid "Contact"
 msgid "Contact email"
-msgstr "جهة الاتصال"
+msgstr "البريد الإلكتروني"
 
 #: base/models.py:325
-#, fuzzy
-#| msgid "Contact"
 msgid "Contact fax"
-msgstr "جهة الاتصال"
+msgstr "رقم الفاكس"
 
 #: base/models.py:326 bdc/models.py:14 bidding/models.py:103
-#: flows/models.py:123 flows/models.py:207 flows/models.py:337
+#: flows/models.py:127 flows/models.py:211 flows/models.py:341
 #: nas/choices.py:17 nas/choices.py:39 nas/choices.py:52 nas/choices.py:58
 #: nas/choices.py:68 templates/bidding/bids-list.html:208
 #: templates/bidding/expenses-list.html:168
@@ -214,8 +182,6 @@ msgid "Category"
 msgstr "الفئة"
 
 #: base/models.py:332
-#, fuzzy
-#| msgid "Awarding Mode"
 msgid "Awarding mode"
 msgstr "طريقة إسناد الصفقة"
 
@@ -304,7 +270,7 @@ msgstr "محتوى مخفي"
 msgid "Log in to view"
 msgstr "سجّل الدخول للاطلاع على المحتوى"
 
-#: base/views.py:79 bdc/views.py:355 bdc/views.py:407 bdc/views.py:425
+#: base/views.py:90 bdc/views.py:355 bdc/views.py:407 bdc/views.py:425
 #: bdc/views.py:447 bdc/views.py:474 bdc/views.py:477 bdc/views.py:616
 #: bdc/views.py:619 bdc/views.py:640 bdc/views.py:647 bidding/views.py:76
 #: bidding/views.py:131 bidding/views.py:195 bidding/views.py:2088
@@ -318,7 +284,7 @@ msgstr "سجّل الدخول للاطلاع على المحتوى"
 msgid "Not found"
 msgstr "غير موجود"
 
-#: base/views.py:84 base/views.py:88 bdc/views.py:60 bdc/views.py:279
+#: base/views.py:95 base/views.py:99 bdc/views.py:60 bdc/views.py:279
 #: bdc/views.py:345 bdc/views.py:394 bdc/views.py:434 bdc/views.py:487
 #: bdc/views.py:613 bdc/views.py:644 bdc/views.py:668 bidding/views.py:68
 #: bidding/views.py:88 bidding/views.py:123 bidding/views.py:143
@@ -341,7 +307,7 @@ msgstr "غير موجود"
 msgid "Permission denied"
 msgstr "تم رفض الإذن"
 
-#: base/views.py:93 bidding/views.py:2131 bidding/views.py:2186
+#: base/views.py:104 bidding/views.py:2131 bidding/views.py:2186
 #: nas/views.py:497 nas/views.py:541
 msgid "File not found"
 msgstr "الملف غير موجود"
@@ -393,8 +359,8 @@ msgstr "أمر الشراء"
 msgid "Rank"
 msgstr "الترتيب"
 
-#: bdc/models.py:90 bdc/weasy.py:72 flows/models.py:127 flows/models.py:220
-#: flows/models.py:341 templates/crm/snippets/customers/customer-item.html:110
+#: bdc/models.py:90 bdc/weasy.py:72 flows/models.py:131 flows/models.py:224
+#: flows/models.py:345 templates/crm/snippets/customers/customer-item.html:110
 msgid "Number"
 msgstr "الرقم"
 
@@ -412,7 +378,7 @@ msgstr "الضمانات"
 msgid "Unit of Measure"
 msgstr "وحدة القياس"
 
-#: bdc/models.py:96 bdc/weasy.py:75 flows/models.py:189
+#: bdc/models.py:96 bdc/weasy.py:75 flows/models.py:193
 #: templates/bdc/bdc-articles-pdf.html:221
 #: templates/bdc/snippets/articles/articles-details-list.html:12
 msgid "Quantity"
@@ -449,7 +415,7 @@ msgstr "تم الإنشاء بواسطة "
 
 #: bdc/weasy.py:74
 msgid "UOM"
-msgstr ""
+msgstr "الوحدة"
 
 #: bdc/weasy.py:76 templates/bdc/bdc-articles-pdf.html:230
 #: templates/bdc/snippets/articles/articles-details-list.html:20
@@ -569,7 +535,7 @@ msgstr "حالة العرض"
 
 #: bidding/models.py:134 bidding/models.py:433 bidding/models.py:478
 #: bidding/models.py:552 bidding/models.py:604 bidding/models.py:643
-#: flows/models.py:188
+#: flows/models.py:192
 #: templates/bidding/snippets/contracts/contract-item.html:40
 #: templates/bidding/snippets/expenses/expense-item.html:44
 #: templates/bidding/snippets/tasks/task-item.html:58
@@ -715,7 +681,7 @@ msgid "Terms file"
 msgstr "ملف الشروط"
 
 #: bidding/models.py:441 bidding/models.py:481 bidding/models.py:553
-#: bidding/models.py:605 bidding/models.py:644 flows/models.py:131
+#: bidding/models.py:605 bidding/models.py:644 flows/models.py:135
 #: templates/bidding/snippets/contracts/contract-item.html:9
 #: templates/bidding/snippets/expenses/expense-item.html:11
 #: templates/bidding/snippets/tasks/task-item.html:15
@@ -1048,29 +1014,29 @@ msgstr "منشئ المصروف ليس عضوًا نشطًا في الفريق"
 
 #: crm/views.py:293
 msgid "Organic"
-msgstr ""
+msgstr "تسجيل مباشر"
 
-#: emarches/settings.py:201
+#: emarches/settings.py:205
 msgid "English"
 msgstr "الإنجليزية"
 
-#: emarches/settings.py:202
+#: emarches/settings.py:206
 msgid "French"
 msgstr "الفرنسية"
 
-#: emarches/settings.py:203
+#: emarches/settings.py:207
 msgid "Arabic"
 msgstr "العربية"
 
-#: emarches/settings.py:204
+#: emarches/settings.py:208
 msgid "Amazigh"
 msgstr "الأمازيغية"
 
-#: emarches/settings.py:205
+#: emarches/settings.py:209
 msgid "Spanish"
 msgstr "الإسبانية"
 
-#: emarches/settings.py:206
+#: emarches/settings.py:210
 msgid "German"
 msgstr "الألمانية"
 
@@ -1134,121 +1100,121 @@ msgstr "الفريق"
 msgid "Processing"
 msgstr "المعالجة"
 
-#: flows/models.py:119 nas/choices.py:13 nas/choices.py:20 nas/choices.py:34
+#: flows/models.py:123 nas/choices.py:13 nas/choices.py:20 nas/choices.py:34
 msgid "Draft"
 msgstr "مسودة"
 
-#: flows/models.py:120 flows/models.py:335 nas/choices.py:57
+#: flows/models.py:124 flows/models.py:339 nas/choices.py:57
 #: templates/bidding/expenses-list.html:128
 msgid "Confirmed"
 msgstr "مؤكد"
 
-#: flows/models.py:121
+#: flows/models.py:125
 msgid "Pending Payment"
 msgstr "في انتظار الدفع"
 
-#: flows/models.py:122
+#: flows/models.py:126
 msgid "Complete"
 msgstr "مكتمل"
 
-#: flows/models.py:128 nas/models.py:208
+#: flows/models.py:132 nas/models.py:208
 msgid "Date"
 msgstr "التاريخ"
 
-#: flows/models.py:132
+#: flows/models.py:136
 msgid "Delivery address"
 msgstr "عنوان التسليم"
 
-#: flows/models.py:133
+#: flows/models.py:137
 msgid "Billing address"
 msgstr "عنوان الفوترة"
 
-#: flows/models.py:187
+#: flows/models.py:191
 msgid "Item"
 msgstr "العنصر"
 
-#: flows/models.py:190
+#: flows/models.py:194
 msgid "Unit"
 msgstr "الوحدة"
 
-#: flows/models.py:191
+#: flows/models.py:195
 msgid "Unit price"
 msgstr "سعر الوحدة"
 
-#: flows/models.py:192
+#: flows/models.py:196
 msgid "Line total"
 msgstr "إجمالي البند"
 
-#: flows/models.py:193
+#: flows/models.py:197
 msgid "Taxes %"
 msgstr "نسبة الضرائب"
 
-#: flows/models.py:194
+#: flows/models.py:198
 msgid "Taxes amount"
 msgstr "مبلغ الضرائب"
 
-#: flows/models.py:195
+#: flows/models.py:199
 msgid "Unit price after taxes"
 msgstr "سعر الوحدة شاملًا الضرائب"
 
-#: flows/models.py:196
+#: flows/models.py:200
 msgid "Line total after taxes"
 msgstr "إجمالي البند شاملًا الضرائب"
 
-#: flows/models.py:204
+#: flows/models.py:208
 msgid "Trial"
 msgstr "فترة تجريبية"
 
-#: flows/models.py:205
+#: flows/models.py:209
 #: templates/crm/snippets/customers/customer-search-form.html:62
 msgid "Active"
 msgstr "نشط"
 
-#: flows/models.py:206
+#: flows/models.py:210
 msgid "Suspended"
 msgstr "معلّق"
 
-#: flows/models.py:208
+#: flows/models.py:212
 msgid "Paused"
 msgstr "متوقف مؤقتًا"
 
-#: flows/models.py:209 templates/bdc/snippets/bdcs/menu-clean.html:53
+#: flows/models.py:213 templates/bdc/snippets/bdcs/menu-clean.html:53
 #: templates/nas/snippets/expirables/expirable-item.html:16
 #: templates/portal/snippets/tenders/menu-fav-clean.html:23
 msgid "Expired"
 msgstr "منتهي الصلاحية"
 
-#: flows/models.py:314
+#: flows/models.py:318
 msgid "US Dollar"
 msgstr "الدولار الأمريكي"
 
-#: flows/models.py:326
+#: flows/models.py:330
 msgid "Cash"
 msgstr "نقدًا"
 
-#: flows/models.py:327
+#: flows/models.py:331
 msgid "Bank Transfer"
 msgstr "تحويل بنكي"
 
-#: flows/models.py:328
+#: flows/models.py:332
 msgid "Wire Transfer"
 msgstr "تحويل مصرفي دولي"
 
-#: flows/models.py:329
+#: flows/models.py:333
 msgid "Check"
 msgstr "شيك"
 
-#: flows/models.py:330
+#: flows/models.py:334
 msgid "Other"
 msgstr "أخرى"
 
-#: flows/models.py:334 nas/choices.py:49 nas/choices.py:55 nas/choices.py:65
+#: flows/models.py:338 nas/choices.py:49 nas/choices.py:55 nas/choices.py:65
 #: templates/bidding/expenses-list.html:48 templates/bidding/tasks-list.html:82
 #: templates/crm/snippets/customers/customer-search-form.html:52
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: flows/models.py:336
+#: flows/models.py:340
 msgid "Failed"
 msgstr "فشل"
 
@@ -1272,6 +1238,7 @@ msgstr "تاريخ النشر"
 #: insights/weasy.py:174 nas/choices.py:81 nas/choices.py:82 nas/choices.py:96
 #: nas/choices.py:97 templates/bdc/bdc-details.html:73
 #: templates/bdc/snippets/bdcs/menu-sort.html:17
+#: templates/insights/bidders-list.html:78
 #: templates/portal/snippets/tenders/menu-sort.html:17
 #: templates/portal/tender-details.html:118
 msgid "Deadline"
@@ -1313,7 +1280,7 @@ msgstr "المبلغ المصحح"
 msgid "Financial Race"
 msgstr "المنافسة المالية"
 
-#: insights/weasy.py:184 templates/base/snippets/digests/last-30-days.html:9
+#: insights/weasy.py:184
 msgid "Awarded Amount"
 msgstr "المبلغ الذي تمت الترسية عليه"
 
@@ -1836,7 +1803,7 @@ msgstr "عدد المحاولات"
 msgid "Max retries"
 msgstr "الحد الأقصى للمحاولات"
 
-#: nas/models.py:350 nas/models.py:372 templates/bidding/contracts-list.html:98
+#: nas/models.py:350 nas/models.py:372 templates/bidding/contracts-list.html:84
 msgid "Success"
 msgstr "نجاح"
 
@@ -2850,7 +2817,7 @@ msgstr "أو المتابعة باستخدام"
 
 #: templates/base/about.html:5
 msgid "About eMarchés"
-msgstr "حول eMarchés"
+msgstr "عن إمارشي"
 
 #: templates/base/about.html:21
 msgid "Public Procurement Intelligence"
@@ -2872,7 +2839,7 @@ msgid ""
 "discover relevant opportunities, understand the market, monitor competitors, "
 "and make better decisions."
 msgstr ""
-"eMarchés هي منصة لذكاء سوق الصفقات العمومية، صُمّمت لفائدة الشركات العاملة في "
+"إمارشي هي منصة لذكاء سوق الصفقات العمومية، صُمّمت لفائدة الشركات العاملة في "
 "المغرب. نحوّل معلومات الصفقات العمومية المعقدة والموزعة على مصادر متعددة إلى "
 "معطيات تجارية قابلة للاستثمار، مما يساعد الشركات على اكتشاف الفرص المناسبة، "
 "وفهم السوق، ومتابعة المنافسين، واتخاذ قرارات أفضل."
@@ -2968,7 +2935,7 @@ msgid ""
 "eMarchés helps you take a broader approach by giving you the tools to "
 "discover, analyze, compare, prioritize, and act on procurement opportunities."
 msgstr ""
-"تتيح لك eMarchés اعتماد نهج أشمل من خلال توفير أدوات لاكتشاف فرص الصفقات "
+"تتيح لكم إمارشي اعتماد نهج أشمل من خلال توفير أدوات لاكتشاف فرص الصفقات "
 "العمومية، وتحليلها، ومقارنتها، وترتيبها حسب الأولوية، واتخاذ الإجراءات "
 "المناسبة بشأنها."
 
@@ -3022,9 +2989,9 @@ msgid ""
 "company managing a large public-sector sales pipeline, eMarchés helps you "
 "turn procurement data into a business-development resource."
 msgstr ""
-"سواء كنت شركة صغيرة تبحث عن عملاء جدد أو شركة راسخة تدير مجموعة واسعة من "
-"الفرص التجارية في القطاع العام، تساعدك eMarchés على تحويل بيانات الصفقات "
-"العمومية إلى مورد يدعم تطوير أعمالك."
+"سواء كنتم شركة صغيرة تبحث عن عملاء جدد أو شركة راسخة تدير مجموعة واسعة من "
+"الفرص التجارية في القطاع العام، تساعدكم إمارشي على تحويل بيانات الصفقات "
+"العمومية إلى مورد يدعم تطوير أعمالكم."
 
 #: templates/base/about.html:231
 msgid "Construction & Infrastructure"
@@ -3073,7 +3040,7 @@ msgstr ""
 
 #: templates/base/about.html:283
 msgid "If the public sector is part of your market, eMarchés is built for you."
-msgstr "إذا كان القطاع العام جزءًا من سوقك، فإن eMarchés صُمّمت لتلبية احتياجاتك."
+msgstr "إذا كان القطاع العام جزءًا من سوقكم، فإن إمارشي صُمّمت لتلبية احتياجاتكم."
 
 #: templates/base/about.html:298
 msgid "Replace Hours of Research With One Platform"
@@ -3086,8 +3053,8 @@ msgid ""
 "intelligence instead of repeatedly searching, collecting, comparing, and "
 "organizing information manually."
 msgstr ""
-"قد يستنزف البحث عن الصفقات العمومية وقتًا وموارد تجارية ثمينة. توفر eMarchés "
-"لفريقك بيئة موحدة لاستكشاف معلومات السوق، بدلًا من تكرار عمليات البحث وجمع "
+"قد يستنزف البحث عن الصفقات العمومية وقتًا وموارد تجارية ثمينة. توفر إمارشي "
+"لفريقكم بيئة موحدة لاستكشاف معلومات السوق، بدلًا من تكرار عمليات البحث وجمع "
 "المعلومات ومقارنتها وتنظيمها يدويًا."
 
 #: templates/base/about.html:315
@@ -3140,7 +3107,7 @@ msgid ""
 "eMarchés is more than a tender database. It is a business intelligence "
 "platform for the Moroccan public procurement market."
 msgstr ""
-"eMarchés أكثر من مجرد قاعدة بيانات للصفقات؛ إنها منصة لذكاء الأعمال مخصصة "
+"إمارشي أكثر من مجرد قاعدة بيانات للصفقات؛ إنها منصة لذكاء الأعمال مخصصة "
 "لسوق الصفقات العمومية المغربي."
 
 #: templates/base/about.html:407
@@ -3200,7 +3167,7 @@ msgstr ""
 msgid ""
 "With eMarchés, procurement information becomes a strategic asset for your "
 "business."
-msgstr "مع eMarchés، تصبح معلومات الصفقات العمومية أصلًا استراتيجيًا لأعمالك."
+msgstr "مع إمارشي، تصبح معلومات الصفقات العمومية أصلًا استراتيجيًا لأعمالكم."
 
 #: templates/base/about.html:482
 msgid "Start Turning Procurement Data Into Opportunities"
@@ -3224,29 +3191,21 @@ msgid ""
 msgstr "اكتشف الفرص. افهم منافسيك. اتخذ قرارات أفضل."
 
 #: templates/base/base.html:11 templates/base/base.html:18
-#, fuzzy
-#| msgid "About eMarchés"
 msgid "eMarchés"
-msgstr "حول eMarchés"
+msgstr "إمارشي"
 
 #: templates/base/base.html:16 templates/base/base.html:18
 #: templates/base/base.html:19
-#, fuzzy
-#| msgid "Your Procurement Intelligence Platform"
 msgid "Morocco public procurement intelligence platform"
-msgstr "منصتك لذكاء سوق الصفقات العمومية"
+msgstr "منصة ذكاء وتحليل المشتريات العمومية بالمغرب"
 
 #: templates/base/base.html:17
-#, fuzzy
-#| msgid ""
-#| "PMMP Morocco Public Procurement Market Purchase Order Tenders Offers Free "
-#| "Listing Files Download"
 msgid ""
 "PMMP Morocco Public Procurement Market Purchase Order Tenders Offers Free "
 "Listing Files Download e-Marchés eMarchés eMarches.com"
 msgstr ""
 "الصفقات العمومية بالمغرب، وسوق المشتريات العمومية، وطلبات العروض، والطلبيات "
-"العمومية، والعروض، والإعلانات المجانية، وتنزيل الملفات."
+" إمارشي العمومية، والعروض، والإعلانات المجانية، وتنزيل الملفات."
 
 #: templates/base/errors/400.html:4
 msgid "Bad Request"
@@ -3371,18 +3330,25 @@ msgid ""
 "procurement market. With expertise and dedication, we help businesses "
 "succeed."
 msgstr ""
-"eMarchés شريكك الموثوق لفهم سوق الصفقات العمومية المغربي واستكشاف فرصه. بفضل "
+"إمارشي شريككم الموثوق لفهم سوق الصفقات العمومية المغربي واستكشاف فرصه. بفضل "
 "خبرتنا والتزامنا، نساعد الشركات على تحقيق النجاح."
 
-#: templates/base/home.html:21
-msgid "running tenders"
-msgstr "طلبات العروض الجارية"
+#: templates/base/home.html:22 templates/base/snippets/digests/market.html:26
+#: templates/base/snippets/digests/market.html:52
+#: templates/base/snippets/digests/market.html:78
+#: templates/base/snippets/digests/market.html:104
+#: templates/flows/snippets/plans-table-modal.html:37
+#: templates/flows/snippets/plans-table-modal.html:129
+#: templates/flows/snippets/plans-table-modal.html:146
+#: templates/flows/snippets/plans-table-modal.html:176
+msgid "MAD"
+msgstr "درهم"
 
-#: templates/base/home.html:23
+#: templates/base/home.html:24
 msgid "at stake"
 msgstr "في المنافسة"
 
-#: templates/base/home.html:27 templates/bidding/contract-details.html:102
+#: templates/base/home.html:32 templates/bidding/contract-details.html:102
 #: templates/insights/bidder-details.html:25
 #: templates/insights/bidder-pdf.html:63 templates/insights/bidder-pdf.html:128
 #: templates/insights/bidder-pdf.html:132
@@ -3391,7 +3357,8 @@ msgstr "في المنافسة"
 msgid "Tenders"
 msgstr "طلبات العروض"
 
-#: templates/base/home.html:28 templates/bidding/snippets/menu-bidding.html:15
+#: templates/base/home.html:34 templates/base/snippets/digests/market.html:37
+#: templates/bidding/snippets/menu-bidding.html:15
 msgid "Concurrents"
 msgstr "المنافسون"
 
@@ -3460,27 +3427,46 @@ msgstr "جميع الحقوق محفوظة."
 
 #: templates/base/includes/knee.html:8 templates/base/snippets/wip-text.html:5
 msgid "Errors and omissions excepted"
-msgstr ""
+msgstr "مع التحفظ بشأن الأخطاء والسهو"
 
-#: templates/base/snippets/digests/last-30-days.html:5
-msgid "New Tenders"
-msgstr "طلبات العروض الجديدة"
+#: templates/base/snippets/digests/market.html:7
+msgid "Market digest"
+msgstr "ملخص السوق"
 
-#: templates/base/snippets/digests/last-30-days.html:7
-msgid "Opening minutes"
-msgstr "محاضر فتح الأظرفة"
+#: templates/base/snippets/digests/market.html:9
+msgid ""
+"Updated visibility into public procurement dynamics. Where is the money?"
+msgstr "رؤية مُحدّثة لديناميكيات الصفقات العمومية. أين الأموال؟"
 
-#: templates/base/snippets/digests/last-30-days.html:11
-#: templates/bidding/contract-details.html:30
-#: templates/bidding/contract-details.html:44
-#: templates/bidding/contracts-list.html:64
-#: templates/bidding/contracts-list.html:81
-#: templates/insights/bidders-list.html:71
-#: templates/insights/bidders-list.html:90
-#: templates/insights/snippets/bidders/bidder-menu-sort.html:46
-#: templates/insights/snippets/bidders/bidder-search-form.html:76
-msgid "Success rate"
-msgstr "نسبة النجاح"
+#: templates/base/snippets/digests/market.html:19
+#, python-format
+msgid "%(latest_days)s days Top winners"
+msgstr "أبرز الفائزين خلال آخر %(latest_days)s يومًا"
+
+#: templates/base/snippets/digests/market.html:47
+msgid "Top Locations"
+msgstr "أبرز المدن"
+
+#: templates/base/snippets/digests/market.html:63
+#: templates/bdc/snippets/menu-bdc.html:71
+#: templates/portal/snippets/menu-tenders.html:78
+msgid "Locations"
+msgstr "المدن"
+
+#: templates/base/snippets/digests/market.html:73
+msgid "Top Clients"
+msgstr "أبرز الزبائن العموميين"
+
+#: templates/base/snippets/digests/market.html:89
+#: templates/bdc/snippets/menu-bdc.html:64
+#: templates/insights/bidder-details.html:186
+#: templates/portal/snippets/menu-tenders.html:71
+msgid "Clients"
+msgstr "الزبائن العموميون"
+
+#: templates/base/snippets/digests/market.html:99
+msgid "By categories"
+msgstr "حسب الفئات"
 
 #: templates/base/snippets/empty-list.html:10
 msgid "Nothing to show here !"
@@ -3488,7 +3474,7 @@ msgstr "لا توجد بيانات لعرضها هنا!"
 
 #: templates/base/snippets/menu-admin.html:9
 msgid "System"
-msgstr ""
+msgstr "النظام"
 
 #: templates/base/snippets/menu-admin.html:13
 msgid "Supervision"
@@ -3597,15 +3583,15 @@ msgstr "هذه الميزة قيد التطوير وستتوفر في الإصد
 #: templates/base/snippets/wip-pmmp-down.html:4
 #: templates/base/snippets/wip-pmmp-down.html:12
 msgid "Portal troubles"
-msgstr ""
+msgstr "مشاكل البوابة"
 
 #: templates/base/snippets/wip-pmmp-down.html:13
 msgid "The official portal has recently experienced down times"
-msgstr ""
+msgstr "تعرضت البوابة الرسمية مؤخرًا لانقطاعات متكررة."
 
 #: templates/base/snippets/wip-pmmp-down.html:14
 msgid "Data on our website may not be updated as soon as usual"
-msgstr ""
+msgstr "قد لا يتم تحديث البيانات على موقعنا بالسرعة المعتادة."
 
 #: templates/bdc/bdc-articles-pdf.html:116
 msgid "Purchase Order Items"
@@ -4250,17 +4236,6 @@ msgstr "التوريدات"
 msgid "Works"
 msgstr "الأشغال"
 
-#: templates/bdc/snippets/menu-bdc.html:64
-#: templates/insights/bidder-details.html:186
-#: templates/portal/snippets/menu-tenders.html:71
-msgid "Clients"
-msgstr "الجهات صاحبة المشروع"
-
-#: templates/bdc/snippets/menu-bdc.html:71
-#: templates/portal/snippets/menu-tenders.html:78
-msgid "Locations"
-msgstr "المواقع"
-
 #: templates/bidding/bid-details.html:6 templates/bidding/bid-details.html:16
 #: templates/bidding/snippets/bids/bid-item.html:203
 #: templates/bidding/snippets/bonds/bond-item.html:97
@@ -4493,6 +4468,16 @@ msgstr "تفاصيل المنافس"
 msgid "Won offers"
 msgstr "العروض التي فاز بها"
 
+#: templates/bidding/contract-details.html:30
+#: templates/bidding/contract-details.html:44
+#: templates/bidding/contracts-list.html:67
+#: templates/insights/bidders-list.html:70
+#: templates/insights/bidders-list.html:89
+#: templates/insights/snippets/bidders/bidder-menu-sort.html:46
+#: templates/insights/snippets/bidders/bidder-search-form.html:76
+msgid "Success rate"
+msgstr "نسبة النجاح"
+
 #: templates/bidding/contract-details.html:60
 #: templates/bidding/contract-details.html:65
 msgid "Wins range"
@@ -4604,7 +4589,7 @@ msgstr "المجالات"
 #: templates/bidding/contract-details.html:498
 #: templates/bidding/contract-details.html:536
 #: templates/bidding/contract-details.html:574
-#: templates/bidding/contracts-list.html:94
+#: templates/bidding/contracts-list.html:80
 #: templates/bidding/snippets/members/member-item.html:165
 #: templates/bidding/snippets/members/member-item.html:167
 #: templates/bidding/snippets/menu-bidding.html:24
@@ -4644,7 +4629,7 @@ msgstr "التراخيص"
 msgid "Concurrents list"
 msgstr "قائمة المنافسين"
 
-#: templates/bidding/contracts-list.html:96
+#: templates/bidding/contracts-list.html:82
 msgid "Wins"
 msgstr "الانتصارات"
 
@@ -5147,10 +5132,8 @@ msgstr "طلبات العروض التي تم العثور عليها"
 
 #: templates/crm/customer_details.html:5 templates/crm/customer_list.html:5
 #: templates/crm/customer_list.html:14
-#, fuzzy
-#| msgid "User Agent"
 msgid "User Management"
-msgstr "وكيل المستخدم"
+msgstr "إدارة العملاء"
 
 #: templates/crm/customer_details.html:14
 #: templates/nas/profile/snippets/user-details.html:7
@@ -5160,66 +5143,52 @@ msgstr "تفاصيل المستخدم"
 #: templates/crm/customer_details.html:74 templates/crm/customer_list.html:74
 #: templates/crm/snippets/customers/customer-search-form.html:71
 msgid "Origin"
-msgstr ""
+msgstr "المصدر"
 
 #: templates/crm/snippets/customers/customer-item.html:45
-#, fuzzy
-#| msgid "Email Addresses"
 msgid "Email addresses"
 msgstr "عناوين البريد الإلكتروني"
 
 #: templates/crm/snippets/customers/customer-item.html:67
-#, fuzzy
-#| msgid "First Name"
 msgid "First name"
 msgstr "الاسم الشخصي"
 
 #: templates/crm/snippets/customers/customer-item.html:71
-#, fuzzy
-#| msgid "Last Name"
 msgid "Last name"
 msgstr "الاسم العائلي"
 
 #: templates/crm/snippets/customers/customer-item.html:93
 #: templates/crm/snippets/customers/customer-search-form.html:83
-#, fuzzy
-#| msgid "Date Finished"
 msgid "Date Joined"
 msgstr "تاريخ الانتهاء"
 
 #: templates/crm/snippets/customers/customer-item.html:112
-#, fuzzy
-#| msgid "Contract"
 msgid "Contracted"
-msgstr "العقد"
+msgstr "تاريخ العقد"
 
 #: templates/crm/snippets/customers/customer-item.html:113
-#, fuzzy
-#| msgid "Comment"
 msgid "Commitment"
-msgstr "تعليق"
+msgstr "الالتزام"
 
 #: templates/crm/snippets/customers/customer-item.html:116
 msgid "From"
-msgstr ""
+msgstr "من"
 
 #: templates/crm/snippets/customers/customer-item.html:118
 msgid "To"
-msgstr ""
+msgstr "إلى"
 
 #: templates/crm/snippets/customers/customer-item.html:123
 msgid "No active cycle"
-msgstr ""
+msgstr "لا يوجد اشتراك نشط"
 
 #: templates/crm/snippets/customers/customer-item.html:126
-#, fuzzy
-#| msgid "Subscription"
 msgid "No active subscription"
-msgstr "الاشتراك"
+msgstr "لا يوجد اشتراك نشط"
 
 #: templates/crm/snippets/customers/customer-item.html:130
 msgid "No active membership"
-msgstr ""
+msgstr "لا توجد عضوية نشطة"
 
 #: templates/crm/snippets/customers/customer-item.html:142
 #: templates/portal/clients-list.html:71 templates/portal/domains-list.html:72
@@ -5239,36 +5208,28 @@ msgid "All Tenders"
 msgstr "جميع طلبات العروض"
 
 #: templates/crm/snippets/customers/customer-menu-sort.html:36
-#, fuzzy
-#| msgid "Unit price"
 msgid "Plan tier"
-msgstr "سعر الوحدة"
+msgstr "فئة الاشتراك"
 
 #: templates/crm/snippets/customers/customer-menu-sort.html:41
-#, fuzzy
-#| msgid "Tender deadline"
 msgid "Renewal deadline"
-msgstr "آخر أجل لتقديم العروض"
+msgstr "آخر أجل للتجديد"
 
 #: templates/crm/snippets/customers/customer-search-form.html:7
-#, fuzzy
-#| msgid "Serach Clients"
 msgid "Serach Customers"
-msgstr "البحث عن الجهات"
+msgstr "البحث عن العملاء"
 
 #: templates/crm/snippets/customers/customer-search-form.html:19
-#, fuzzy
-#| msgid "Clients Search"
 msgid "Customer Search"
-msgstr "البحث عن الجهات"
+msgstr "البحث عن العملاء"
 
 #: templates/crm/snippets/customers/customer-search-form.html:36
 msgid "Staff Role"
-msgstr ""
+msgstr "الدور الوظيفي"
 
 #: templates/flows/snippets/plans-digest.html:6
-msgid "Start for free. Scale with confidence."
-msgstr "ابدأ مجانًا. وطوّر استخدامك بثقة."
+msgid "Start for free"
+msgstr "ابدأ مجانًا"
 
 #: templates/flows/snippets/plans-digest.html:8
 msgid "Choose the plan that fits better your needs"
@@ -5285,20 +5246,13 @@ msgstr "اختيار"
 #: templates/flows/snippets/plans-digest.html:53
 #: templates/flows/snippets/plans-table-modal.html:37
 #: templates/flows/snippets/plans-table-modal.html:129
-#: templates/flows/snippets/plans-table-modal.html:171
+#: templates/flows/snippets/plans-table-modal.html:146
 msgid "month"
 msgstr "شهر"
 
 #: templates/flows/snippets/plans-table-modal.html:8
 msgid "Compare our plans"
 msgstr "قارن بين خططنا"
-
-#: templates/flows/snippets/plans-table-modal.html:37
-#: templates/flows/snippets/plans-table-modal.html:129
-#: templates/flows/snippets/plans-table-modal.html:148
-#: templates/flows/snippets/plans-table-modal.html:171
-msgid "MAD"
-msgstr "درهم مغربي"
 
 #: templates/flows/snippets/plans-table-modal.html:57
 msgid "Other features"
@@ -5325,22 +5279,18 @@ msgid "Monthly price"
 msgstr "السعر الشهري"
 
 #: templates/flows/snippets/plans-table-modal.html:137
-msgid "Yearly discount"
-msgstr "الخصم السنوي"
-
-#: templates/flows/snippets/plans-table-modal.html:148
-msgid "year"
-msgstr "سنة"
-
-#: templates/flows/snippets/plans-table-modal.html:162
 msgid "Yearly rate"
 msgstr "السعر السنوي"
 
-#: templates/flows/snippets/plans-table-modal.html:180
+#: templates/flows/snippets/plans-table-modal.html:155
 msgid "Year total"
 msgstr "الإجمالي السنوي"
 
-#: templates/flows/snippets/plans-table-modal.html:201
+#: templates/flows/snippets/plans-table-modal.html:176
+msgid "year"
+msgstr "سنة"
+
+#: templates/flows/snippets/plans-table-modal.html:190
 msgid "Choose plan"
 msgstr "اختيار الخطة"
 
@@ -5524,11 +5474,11 @@ msgstr "خطأ: لم يتم العثور على العنصر."
 msgid "Bidders list"
 msgstr "قائمة المتنافسين"
 
-#: templates/insights/bidders-list.html:64
+#: templates/insights/bidders-list.html:63
 msgid "Awards sum"
 msgstr "مجموع مبالغ الصفقات المسندة"
 
-#: templates/insights/bidders-list.html:79
+#: templates/insights/bidders-list.html:78
 #: templates/insights/snippets/bidders/bidder-item.html:37
 msgid "Latest bid"
 msgstr "أحدث عرض"
@@ -7156,778 +7106,3 @@ msgstr "الحالية"
 msgid "Sign Out Other Sessions"
 msgstr "تسجيل الخروج من الجلسات الأخرى"
 
-#~ msgid "Confirmation message"
-#~ msgstr "رسالة التأكيد"
-
-#~ msgid "About Us"
-#~ msgstr "من نحن"
-
-#~ msgid "Learn more about who we are, what we do, and our journey."
-#~ msgstr "تعرّف أكثر على هويتنا، وخدماتنا، ومسيرتنا."
-
-#~ msgid "Who We Are"
-#~ msgstr "من نحن"
-
-#~ msgid ""
-#~ "eMarches is a growing consultancy specializing in public procurement "
-#~ "services in Morocco. Since our establishment in 2024, we have been "
-#~ "dedicated to helping businesses and organizations unlock opportunities in "
-#~ "the Moroccan public procurement market."
-#~ msgstr ""
-#~ "eMarchés شركة استشارية متنامية متخصصة في خدمات الصفقات العمومية بالمغرب. "
-#~ "منذ تأسيسنا سنة 2024، ونحن نعمل على مساعدة الشركات والمؤسسات على اغتنام "
-#~ "الفرص المتاحة في سوق الصفقات العمومية المغربي."
-
-#~ msgid "The Hedgehog"
-#~ msgstr "القنفذ"
-
-#~ msgid ""
-#~ "The hedgehog symbolizes intelligence, adaptability, and strategic "
-#~ "thinking. It reflects our resourceful approach to overcoming challenges. "
-#~ "Like the hedgehog, we achieve success through clever solutions and "
-#~ "resilience."
-#~ msgstr ""
-#~ "يرمز القنفذ إلى الذكاء والقدرة على التكيف والتفكير الاستراتيجي. وهو يجسد "
-#~ "نهجنا القائم على إيجاد حلول مبتكرة لتجاوز التحديات. ومثل القنفذ، نحقق "
-#~ "النجاح بفضل الحلول الذكية والقدرة على الصمود."
-
-#~ msgid "Our Mission"
-#~ msgstr "مهمتنا"
-
-#~ msgid ""
-#~ "Our mission is to simplify and streamline the public procurement process "
-#~ "for businesses, providing them with the expertise and tools needed to "
-#~ "achieve success. We aim to foster transparency, compliance, and "
-#~ "efficiency, enabling our clients to thrive in this competitive sector."
-#~ msgstr ""
-#~ "تتمثل مهمتنا في تبسيط إجراءات الصفقات العمومية وتيسيرها أمام الشركات، من "
-#~ "خلال توفير الخبرة والأدوات اللازمة لتحقيق النجاح. ونسعى إلى تعزيز "
-#~ "الشفافية والامتثال للقوانين والنجاعة، بما يمكّن عملاءنا من النجاح في هذا "
-#~ "القطاع التنافسي."
-
-#~ msgid "Our Journey"
-#~ msgstr "مسيرتنا"
-
-#~ msgid ""
-#~ "eMarches was founded in 2024 by a team of young talented entrepreneurs , "
-#~ "who recognized the growing need for expert guidance in Morocco’s public "
-#~ "procurement landscape. What started as a small consultancy has evolved "
-#~ "into a aspiring firm, serving clients across diverse industries."
-#~ msgstr ""
-#~ "تأسست eMarchés سنة 2024 على يد فريق من رواد الأعمال الشباب الموهوبين، "
-#~ "الذين أدركوا الحاجة المتزايدة إلى مواكبة متخصصة في مجال الصفقات العمومية "
-#~ "بالمغرب. وما بدأ كشركة استشارية صغيرة يتطور اليوم إلى مؤسسة طموحة تقدم "
-#~ "خدماتها لعملاء من قطاعات متنوعة."
-
-#~ msgid "Our Team"
-#~ msgstr "فريقنا"
-
-#~ msgid "Taheri"
-#~ msgstr "الطاهري"
-
-#~ msgid "W. Taheri"
-#~ msgstr "و. الطاهري"
-
-#~ msgid "CEO"
-#~ msgstr "المدير العام"
-
-#~ msgid ""
-#~ "Strategic approach to leadership and integrate of cutting-edge "
-#~ "technologies."
-#~ msgstr "نهج استراتيجي في القيادة ودمج أحدث التقنيات."
-
-#~ msgid "Bouhou"
-#~ msgstr "بوهو"
-
-#~ msgid "A. Bouhou"
-#~ msgstr "أ. بوهو"
-
-#~ msgid "CRM"
-#~ msgstr "إدارة علاقات العملاء"
-
-#~ msgid "Identifying new opportunities, developing strategic partnerships."
-#~ msgstr "اكتشاف فرص جديدة وتطوير شراكات استراتيجية."
-
-#~ msgid "Sebaai"
-#~ msgstr "السباعي"
-
-#~ msgid "R. Sebaai"
-#~ msgstr "ر. السباعي"
-
-#~ msgid "CTO"
-#~ msgstr "المدير التقني"
-
-#~ msgid ""
-#~ "Ability to efficiently build scalable, secure, and innovative systems."
-#~ msgstr "القدرة على تطوير أنظمة مبتكرة وآمنة وقابلة للتوسع بكفاءة."
-
-#~ msgid ""
-#~ "And a large number of skilled people in several key roles that complement "
-#~ "the leadership team and support the business's growth."
-#~ msgstr ""
-#~ "إلى جانب عدد كبير من الكفاءات التي تشغل مناصب أساسية، وتكمل فريق القيادة "
-#~ "وتساهم في دعم نمو الشركة."
-
-#~ msgid "Our Values"
-#~ msgstr "قيمنا"
-
-#~ msgid "Integrity"
-#~ msgstr "النزاهة"
-
-#~ msgid "Transparency and ethical practices form the foundation of our work."
-#~ msgstr "تشكل الشفافية والممارسات الأخلاقية أساس عملنا."
-
-#~ msgid "Excellence"
-#~ msgstr "التميّز"
-
-#~ msgid "We strive for the highest standards in every project we undertake."
-#~ msgstr "نسعى إلى تحقيق أعلى معايير الجودة في كل مشروع نتولى تنفيذه."
-
-#~ msgid "Collaboration"
-#~ msgstr "التعاون"
-
-#~ msgid "We build long-term partnerships based on trust and shared goals."
-#~ msgstr "نبني شراكات طويلة الأمد قائمة على الثقة والأهداف المشتركة."
-
-#~ msgid "Looking Ahead"
-#~ msgstr "نحو المستقبل"
-
-#~ msgid ""
-#~ "As Morocco’s public procurement sector continues to grow, eMarches is "
-#~ "committed to staying at the forefront of this dynamic market. We aim to "
-#~ "expand our services, embrace new technologies, and support even more "
-#~ "businesses in achieving their goals."
-#~ msgstr ""
-#~ "مع استمرار نمو قطاع الصفقات العمومية في المغرب، تلتزم eMarchés بالحفاظ "
-#~ "على مكانتها في طليعة هذا السوق المتطور. ونسعى إلى توسيع خدماتنا، واعتماد "
-#~ "التقنيات الحديثة، ومساعدة المزيد من الشركات على تحقيق أهدافها."
-
-#~ msgid "Translations status"
-#~ msgstr "حالة الترجمات"
-
-#~ msgid "Translations status not found !"
-#~ msgstr "تعذّر العثور على حالة الترجمات!"
-
-#~ msgid ""
-#~ "You can help us improve translations or add your language if it's not "
-#~ "already supported."
-#~ msgstr ""
-#~ "يمكنك مساعدتنا على تحسين الترجمات أو إضافة لغتك إذا لم تكن مدعومة بعد."
-
-#~ msgid ""
-#~ "Feel free to contact us using contact details on our website. Thank you."
-#~ msgstr ""
-#~ "لا تتردد في التواصل معنا باستخدام بيانات الاتصال المتاحة على موقعنا. شكراً "
-#~ "لك."
-
-#~ msgid "Send Us a Message"
-#~ msgstr "أرسل إلينا رسالة"
-
-#~ msgid ""
-#~ "Feel free to reach out to us for any inquiries or assistance. Our team is "
-#~ "here to help you!"
-#~ msgstr ""
-#~ "لا تتردد في التواصل معنا للاستفسار أو طلب المساعدة. فريقنا هنا لمساعدتك!"
-
-#~ msgid "Your Name"
-#~ msgstr "اسمك"
-
-#~ msgid "Enter your name"
-#~ msgstr "أدخل اسمك"
-
-#~ msgid "Your Email"
-#~ msgstr "بريدك الإلكتروني"
-
-#~ msgid "Enter your email"
-#~ msgstr "أدخل بريدك الإلكتروني"
-
-#~ msgid "Your Phone"
-#~ msgstr "رقم هاتفك"
-
-#~ msgid "Enter your phone number"
-#~ msgstr "أدخل رقم هاتفك"
-
-#~ msgid "Enter the subject"
-#~ msgstr "أدخل الموضوع"
-
-#~ msgid "Write your message"
-#~ msgstr "اكتب رسالتك"
-
-#~ msgid "Remaining charcters"
-#~ msgstr "الأحرف المتبقية"
-
-#~ msgid "Preferred Contact Method"
-#~ msgstr "طريقة التواصل المفضلة"
-
-#~ msgid "Telegram"
-#~ msgstr "تيليغرام"
-
-#~ msgid "Subscribe to our newsletter"
-#~ msgstr "اشترك في نشرتنا الإخبارية"
-
-#~ msgid "Receive promotional offers from us or our partners"
-#~ msgstr "تلقي العروض الترويجية منا أو من شركائنا"
-
-#~ msgid "Send Message"
-#~ msgstr "إرسال الرسالة"
-
-#~ msgid "Message submitted"
-#~ msgstr "تم إرسال الرسالة"
-
-#~ msgid "Message sent"
-#~ msgstr "تم إرسال الرسالة"
-
-#~ msgid "Thank You !"
-#~ msgstr "شكراً لك!"
-
-#~ msgid ""
-#~ "Your message has been successfully submitted. We will get back to you "
-#~ "shortly."
-#~ msgstr "تم إرسال رسالتك بنجاح. سنتواصل معك في أقرب وقت ممكن."
-
-#~ msgid "Frequently Asked Questions"
-#~ msgstr "الأسئلة المتكررة"
-
-#~ msgid ""
-#~ "Have a question? Chances are someone already asked it and we answered it."
-#~ msgstr "هل لديك سؤال؟ ربما سبق أن طرحه أحدهم وأجبنا عنه."
-
-#~ msgid "What is public procurement?"
-#~ msgstr "ما هي الصفقات العمومية؟"
-
-#~ msgid ""
-#~ "Public procurement refers to the process by which government entities and "
-#~ "public organizations acquire goods, services, or works from private "
-#~ "sector businesses, individuals or organizations. This process is "
-#~ "regulated to ensure transparency, fairness, and value for taxpayers."
-#~ msgstr ""
-#~ "تشير الصفقات العمومية إلى الإجراءات التي تقوم من خلالها الجهات الحكومية "
-#~ "والمؤسسات العمومية باقتناء السلع أو الخدمات أو الأشغال من شركات القطاع "
-#~ "الخاص أو الأفراد أو المؤسسات. وتخضع هذه الإجراءات لضوابط تهدف إلى ضمان "
-#~ "الشفافية والإنصاف وحسن استخدام المال العام."
-
-#~ msgid "Are you afficliated to governmental entity?"
-#~ msgstr "هل أنتم تابعون لأي جهة حكومية؟"
-
-#~ msgid ""
-#~ "No. We are not affiliated in any way to any public or governmental entity."
-#~ msgstr "لا. ليست لدينا أي تبعية أو علاقة مؤسساتية بأي جهة عمومية أو حكومية."
-
-#~ msgid "Where do you get your data from?"
-#~ msgstr "من أين تحصلون على بياناتكم؟"
-
-#~ msgid ""
-#~ "We collect data from the portal dedicated to public tenders. We debloat, "
-#~ "aggregate and reorganize data and store it in our database."
-#~ msgstr ""
-#~ "نجمع البيانات من البوابة المخصصة للصفقات العمومية، ثم ننقحها من المعلومات "
-#~ "غير الضرورية، ونجمعها ونعيد تنظيمها ونخزنها في قاعدة بياناتنا."
-
-#~ msgid ""
-#~ "Then we use tdata from our database to provide our services in a better, "
-#~ "more ergonomic, and more meaningful way. "
-#~ msgstr ""
-#~ "بعد ذلك، نستخدم البيانات المخزنة في قاعدة بياناتنا لتقديم خدماتنا بطريقة "
-#~ "أفضل وأكثر سهولة في الاستخدام وأكثر فائدة."
-
-#~ msgid ""
-#~ "To measure a bit of the difference that it makes, you can visit the "
-#~ "official portal preferably using a mobile. Here is the link, good luck:"
-#~ msgstr ""
-#~ "للتعرف على الفرق الذي تحدثه خدماتنا، يمكنك زيارة البوابة الرسمية، ويُفضّل "
-#~ "استخدام هاتف محمول. إليك الرابط، ونتمنى لك التوفيق:"
-
-#~ msgid "How often do you update the data ?"
-#~ msgstr "كم مرة تقومون بتحديث البيانات؟"
-
-#~ msgid ""
-#~ "We are trying to be as up-to-date as we can. Our teams work hard to bring "
-#~ "any available data update as soon as it is published."
-#~ msgstr ""
-#~ "نسعى إلى إبقاء بياناتنا محدّثة قدر الإمكان. ويعمل فريقنا بجد لإتاحة أي "
-#~ "تحديث للبيانات بمجرد نشره."
-
-#~ msgid ""
-#~ "For now, we update the list of available Tenders every 3 hours. If the "
-#~ "need araises in the future, we may narrow down the gap to 1 hour or less."
-#~ msgstr ""
-#~ "حاليًا، نحدّث قائمة الصفقات المتاحة كل 3 ساعات. وإذا دعت الحاجة مستقبلًا، "
-#~ "فقد نقلّص هذه المدة إلى ساعة واحدة أو أقل."
-
-#~ msgid "How accurate is the information on your website about Tenders?"
-#~ msgstr "ما مدى دقة المعلومات المتعلقة بالصفقات المنشورة على موقعكم؟"
-
-#~ msgid ""
-#~ "We get information on Tenders from the official public website as fidelly "
-#~ "as possible."
-#~ msgstr ""
-#~ "نحرص على نقل المعلومات المتعلقة بالصفقات من البوابة العمومية الرسمية "
-#~ "بأعلى درجة ممكنة من الدقة والأمانة."
-
-#~ msgid ""
-#~ "If information on our website is wrong or inaccurate, it most probably "
-#~ "comes from the public portal."
-#~ msgstr ""
-#~ "إذا كانت هناك معلومات خاطئة أو غير دقيقة على موقعنا، فمن المرجح أن يكون "
-#~ "مصدر الخطأ هو البوابة العمومية الرسمية."
-
-#~ msgid "How can your consultancy help my business?"
-#~ msgstr "كيف يمكن لخدماتكم الاستشارية مساعدة شركتي؟"
-
-#~ msgid ""
-#~ "Our consultancy specializes in guiding businesses through the "
-#~ "complexities of public procurement in Morocco. We provide services such "
-#~ "as market research, bid preparation, compliance support, and training to "
-#~ "ensure your success in this competitive sector."
-#~ msgstr ""
-#~ "نتخصص في توجيه الشركات ومواكبتها لفهم تعقيدات الصفقات العمومية في المغرب. "
-#~ "ونقدم خدمات تشمل أبحاث السوق، وإعداد عروض المناقصات، والمواكبة لضمان "
-#~ "الامتثال للمتطلبات التنظيمية، والتدريب، بهدف تعزيز فرص نجاحكم في هذا "
-#~ "القطاع التنافسي."
-
-#~ msgid "What industries do you work with?"
-#~ msgstr "ما القطاعات التي تعملون معها؟"
-
-#~ msgid ""
-#~ "We work with a wide range of industries, including construction, "
-#~ "technology, healthcare, manufacturing, and more. Our tailored approach "
-#~ "ensures that our services meet the unique needs of each industry."
-#~ msgstr ""
-#~ "نعمل مع مجموعة واسعة من القطاعات، بما في ذلك البناء والتكنولوجيا والرعاية "
-#~ "الصحية والصناعة وغيرها. ونحرص على تكييف خدماتنا لتلبية الاحتياجات الخاصة "
-#~ "بكل قطاع."
-
-#~ msgid "Do you provide training for public procurement?"
-#~ msgstr "هل تقدمون تدريبًا في مجال الصفقات العمومية؟"
-
-#~ msgid ""
-#~ "Yes, we offer training and workshops designed to build your team’s "
-#~ "expertise in public procurement processes, ensuring compliance and "
-#~ "increasing your chances of success in bidding."
-#~ msgstr ""
-#~ "نعم، نقدم دورات تدريبية وورش عمل تهدف إلى تطوير خبرات فريقكم في إجراءات "
-#~ "الصفقات العمومية، وتعزيز الامتثال للمتطلبات التنظيمية وزيادة فرص نجاحكم "
-#~ "في المناقصات."
-
-#~ msgid "How much does your services cost?"
-#~ msgstr "ما تكلفة خدماتكم؟"
-
-#~ msgid "Our pricing model has three tiers."
-#~ msgstr "يعتمد نموذج التسعير لدينا على ثلاث باقات."
-
-#~ msgid "Public"
-#~ msgstr "عمومي"
-
-#~ msgid ""
-#~ "Access to search and limited tenders information without even an account."
-#~ msgstr ""
-#~ "إمكانية البحث والاطلاع على معلومات محدودة حول الصفقات دون الحاجة إلى "
-#~ "إنشاء حساب."
-
-#~ msgid "Startup"
-#~ msgstr "الشركات الناشئة"
-
-#~ msgid ""
-#~ "Access to advanced search, unlimited tenders information, limited files "
-#~ "downloads, favourites, ... with a free account."
-#~ msgstr ""
-#~ "إمكانية الوصول إلى البحث المتقدم، والاطلاع غير المحدود على معلومات "
-#~ "الصفقات، وتنزيل عدد محدود من الملفات، وحفظ الصفقات في المفضلة، وغيرها، من "
-#~ "خلال حساب مجاني."
-
-#~ msgid "Pro"
-#~ msgstr "احترافي"
-
-#~ msgid ""
-#~ "Like Startup, with free unlimited files downloads, favourites, customized "
-#~ "notifications, ... with a paid account."
-#~ msgstr ""
-#~ "تتضمن هذه الباقة جميع مزايا باقة الشركات الناشئة، بالإضافة إلى تنزيل "
-#~ "الملفات دون قيود، وحفظ الصفقات في المفضلة، والإشعارات المخصصة، وغيرها، من "
-#~ "خلال حساب مدفوع."
-
-#~ msgid ""
-#~ "You can also purchase extra services like Technical and Regulatory "
-#~ "support, Bidding preparation, ..."
-#~ msgstr ""
-#~ "يمكنكم أيضًا الاستفادة من خدمات إضافية، مثل الدعم التقني والتنظيمي وإعداد "
-#~ "عروض المناقصات وغيرها."
-
-#~ msgid ""
-#~ "As every business is unique, we calculate the price to charge for our "
-#~ "services based on your business needs and goals."
-#~ msgstr ""
-#~ "نظرًا لاختلاف احتياجات كل شركة وأهدافها، نحدد أسعار خدماتنا بناءً على "
-#~ "متطلبات أعمالكم والأهداف التي تسعون إلى تحقيقها."
-
-#~ msgid "How do I get started with your services?"
-#~ msgstr "كيف يمكنني البدء في الاستفادة من خدماتكم؟"
-
-#~ msgid ""
-#~ "Getting started is simple! Contact us through our website or give us a "
-#~ "call. We’ll schedule an initial consultation to understand your needs and "
-#~ "discuss how our services can help you achieve your goals."
-#~ msgstr ""
-#~ "البدء سهل! تواصلوا معنا عبر موقعنا الإلكتروني أو اتصلوا بنا هاتفيًا. سنحدد "
-#~ "موعدًا لاستشارة أولية لفهم احتياجاتكم ومناقشة كيفية مساعدتكم على تحقيق "
-#~ "أهدافكم من خلال خدماتنا."
-
-#~ msgid "Question still unanswered ?"
-#~ msgstr "هل لا يزال لديك سؤال دون إجابة؟"
-
-#~ msgid "Contact Us"
-#~ msgstr "اتصل بنا"
-
-#~ msgid "Home of Public Procurement Market"
-#~ msgstr "وجهتك إلى سوق الصفقات العمومية"
-
-#~ msgid ""
-#~ "This page provides our essential legal information. Please review it to "
-#~ "understand your rights and our commitments."
-#~ msgstr ""
-#~ "تتضمن هذه الصفحة المعلومات القانونية الأساسية الخاصة بنا. يُرجى الاطلاع "
-#~ "عليها لفهم حقوقكم والتزاماتنا تجاهكم."
-
-#~ msgid "Privacy Policy"
-#~ msgstr "سياسة الخصوصية"
-
-#~ msgid "Terms of Service"
-#~ msgstr "شروط الاستخدام"
-
-#~ msgid ""
-#~ "At eMarches.com, we value your privacy and are committed to safeguarding "
-#~ "your personal information. This Privacy Policy outlines the types of "
-#~ "information we collect, how we use it, and the measures we take to ensure "
-#~ "your data is handled securely and responsibly."
-#~ msgstr ""
-#~ "نولي في eMarchés.com أهمية كبيرة لخصوصيتكم، ونلتزم بحماية معلوماتكم "
-#~ "الشخصية. توضح سياسة الخصوصية هذه أنواع المعلومات التي نجمعها، وكيفية "
-#~ "استخدامها، والتدابير التي نتخذها لضمان التعامل مع بياناتكم بأمان ومسؤولية."
-
-#~ msgid "Information We Collect"
-#~ msgstr "المعلومات التي نجمعها"
-
-#~ msgid ""
-#~ "We only collect personal information explicitly provided by you. Examples "
-#~ "include your name, email address, phone number, and any other details you "
-#~ "submit through our contact forms or other interactions."
-#~ msgstr ""
-#~ "لا نجمع إلا المعلومات الشخصية التي تقدمونها لنا صراحةً. وتشمل هذه "
-#~ "المعلومات، على سبيل المثال، الاسم وعنوان البريد الإلكتروني ورقم الهاتف "
-#~ "وأي بيانات أخرى تقدمونها عبر نماذج الاتصال أو من خلال تفاعلاتكم الأخرى "
-#~ "معنا."
-
-#~ msgid "For security purposes, we may also collect:"
-#~ msgstr "لأغراض أمنية، قد نجمع أيضًا المعلومات التالية:"
-
-#~ msgid ""
-#~ "IP Address: Used to ensure safe access and prevent fraudulent activity."
-#~ msgstr "عنوان IP: يُستخدم لضمان أمان الوصول ومنع الأنشطة الاحتيالية."
-
-#~ msgid ""
-#~ "User-Agent Information: A string sent by your browser or device that "
-#~ "helps identify the type of device, operating system, and browser being "
-#~ "used."
-#~ msgstr ""
-#~ "معلومات وكيل المستخدم (User-Agent): سلسلة من البيانات يرسلها المتصفح أو "
-#~ "الجهاز، وتساعد على تحديد نوع الجهاز ونظام التشغيل والمتصفح المستخدم."
-
-#~ msgid "Use of Collected Data"
-#~ msgstr "كيفية استخدام البيانات المجمعة"
-
-#~ msgid ""
-#~ "The information you provide is used solely for the purposes for which it "
-#~ "was submitted, such as responding to inquiries or providing requested "
-#~ "services. In addition:"
-#~ msgstr ""
-#~ "تُستخدم المعلومات التي تقدمونها حصريًا للأغراض التي جُمعت من أجلها، مثل الرد "
-#~ "على استفساراتكم أو تقديم الخدمات المطلوبة. بالإضافة إلى ذلك:"
-
-#~ msgid ""
-#~ "We may send you commercial offers if, and only if, you have explicitly "
-#~ "consented by checking the relevant box on our forms (this box is "
-#~ "unchecked by default)."
-#~ msgstr ""
-#~ "قد نرسل إليكم عروضًا تجارية إذا وافقتم على ذلك صراحةً، وذلك بتحديد المربع "
-#~ "المخصص لهذا الغرض في نماذجنا، علمًا بأنه غير محدد افتراضيًا."
-
-#~ msgid ""
-#~ "We do not sell, trade, or share your data with third parties for "
-#~ "marketing purposes."
-#~ msgstr ""
-#~ "لا نبيع بياناتكم ولا نتاجر بها ولا نشاركها مع أطراف ثالثة لأغراض تسويقية."
-
-#~ msgid "Data Security"
-#~ msgstr "أمن البيانات"
-
-#~ msgid ""
-#~ "We take every reasonable measure to protect your personal information. "
-#~ "This includes implementing technical and organizational safeguards to "
-#~ "prevent unauthorized access, loss, or misuse of data."
-#~ msgstr ""
-#~ "نتخذ جميع التدابير المعقولة لحماية معلوماتكم الشخصية، بما في ذلك تطبيق "
-#~ "إجراءات حماية تقنية وتنظيمية لمنع الوصول غير المصرح به إلى البيانات أو "
-#~ "فقدانها أو إساءة استخدامها."
-
-#~ msgid "User Rights"
-#~ msgstr "حقوق المستخدم"
-
-#~ msgid ""
-#~ "You have the right to control how your data is used. Specifically, you "
-#~ "may:"
-#~ msgstr "يحق لكم التحكم في كيفية استخدام بياناتكم. وعلى وجه الخصوص، يمكنكم:"
-
-#~ msgid "Opt out of receiving promotional communications at any time."
-#~ msgstr "إلغاء الاشتراك في تلقي الرسائل الترويجية في أي وقت."
-
-#~ msgid ""
-#~ "Request access to, correction of, or deletion of your personal data, "
-#~ "subject to applicable legal obligations."
-#~ msgstr ""
-#~ "طلب الاطلاع على بياناتكم الشخصية أو تصحيحها أو حذفها، مع مراعاة "
-#~ "الالتزامات القانونية المعمول بها."
-
-#~ msgid "Compliance with Laws"
-#~ msgstr "الامتثال للقوانين"
-
-#~ msgid ""
-#~ "We handle all user data in accordance with applicable laws and "
-#~ "regulations in Morocco."
-#~ msgstr ""
-#~ "نتعامل مع جميع بيانات المستخدمين وفقًا للقوانين واللوائح المعمول بها في "
-#~ "المغرب."
-
-#~ msgid "Changes to this Policy"
-#~ msgstr "التعديلات على هذه السياسة"
-
-#~ msgid ""
-#~ "We reserve the right to update this Privacy Policy to reflect changes in "
-#~ "our practices or legal requirements. Updates will be communicated clearly "
-#~ "and will take effect immediately upon publication."
-#~ msgstr ""
-#~ "نحتفظ بحق تحديث سياسة الخصوصية هذه بما يعكس التغييرات في ممارساتنا أو "
-#~ "المتطلبات القانونية. وسيتم الإعلان عن التحديثات بوضوح، وتدخل حيز التنفيذ "
-#~ "فور نشرها."
-
-#~ msgid ""
-#~ "If you have any questions or concerns about this Privacy Policy or how we "
-#~ "handle your data, please contact us at"
-#~ msgstr ""
-#~ "إذا كانت لديكم أي أسئلة أو مخاوف بشأن سياسة الخصوصية هذه أو كيفية تعاملنا "
-#~ "مع بياناتكم، يُرجى التواصل معنا عبر:"
-
-#~ msgid "Effective Date:"
-#~ msgstr "تاريخ السريان:"
-
-#~ msgid ""
-#~ "These Terms of Service ('Terms') govern your use of our website and "
-#~ "services. By accessing or using our website, you agree to these Terms. "
-#~ "Please read them carefully."
-#~ msgstr ""
-#~ "تنظم شروط الاستخدام هذه («الشروط») استخدامكم لموقعنا الإلكتروني وخدماتنا. "
-#~ "وبمجرد دخولكم إلى الموقع أو استخدامه، فإنكم توافقون على هذه الشروط. يُرجى "
-#~ "قراءتها بعناية."
-
-#~ msgid "Use of the Website"
-#~ msgstr "استخدام الموقع الإلكتروني"
-
-#~ msgid ""
-#~ "Our website and its content are provided for informational and personal "
-#~ "use only. You agree to use the website in compliance with all applicable "
-#~ "laws and regulations. You must not:"
-#~ msgstr ""
-#~ "يُقدَّم موقعنا الإلكتروني ومحتواه لأغراض المعلومات والاستخدام الشخصي فقط. "
-#~ "وتتعهدون باستخدام الموقع وفقًا لجميع القوانين واللوائح المعمول بها. ويُحظر "
-#~ "عليكم ما يلي:"
-
-#~ msgid "Engage in any unlawful or fraudulent activity."
-#~ msgstr "القيام بأي نشاط غير قانوني أو احتيالي."
-
-#~ msgid ""
-#~ "Disrupt or attempt to interfere with the website’s functionality or "
-#~ "security."
-#~ msgstr "تعطيل وظائف الموقع أو أمنه، أو محاولة التدخل فيهما."
-
-#~ msgid ""
-#~ "Copy, reproduce, or distribute any content without our explicit consent."
-#~ msgstr "نسخ أي محتوى أو إعادة إنتاجه أو توزيعه دون موافقتنا الصريحة."
-
-#~ msgid "Intellectual Property"
-#~ msgstr "الملكية الفكرية"
-
-#~ msgid ""
-#~ "All content on this website, including text, images, graphics, logos, and "
-#~ "code, is our property or licensed to us. Unauthorized use of this content "
-#~ "is strictly prohibited."
-#~ msgstr ""
-#~ "جميع محتويات هذا الموقع، بما في ذلك النصوص والصور والرسومات والشعارات "
-#~ "والشيفرات البرمجية، مملوكة لنا أو مرخصة لصالحنا. ويُحظر منعًا باتًا استخدام "
-#~ "هذه المحتويات دون تصريح."
-
-#~ msgid "Third-Party Links"
-#~ msgstr "روابط الجهات الخارجية"
-
-#~ msgid ""
-#~ "Our website may contain links to third-party websites. These links are "
-#~ "provided for convenience only. We are not responsible for the content, "
-#~ "policies, or practices of third-party websites, and your use of those "
-#~ "websites is at your own risk."
-#~ msgstr ""
-#~ "قد يحتوي موقعنا على روابط لمواقع إلكترونية تابعة لجهات خارجية، وتُدرج هذه "
-#~ "الروابط لتسهيل الوصول إليها فقط. ولا نتحمل مسؤولية محتوى تلك المواقع أو "
-#~ "سياساتها أو ممارساتها، ويكون استخدامكم لها على مسؤوليتكم الخاصة."
-
-#~ msgid "Disclaimer of Warranties"
-#~ msgstr "إخلاء المسؤولية عن الضمانات"
-
-#~ msgid ""
-#~ "We provide this website on an 'as is' and 'as available' basis. We do not "
-#~ "guarantee that the website will be error-free, secure, or uninterrupted. "
-#~ "To the fullest extent permitted by law, we disclaim all warranties, "
-#~ "express or implied."
-#~ msgstr ""
-#~ "نقدم هذا الموقع «كما هو» و«حسب توفره»، ولا نضمن خلوه من الأخطاء أو ضمان "
-#~ "أمنه أو استمرارية عمله دون انقطاع. وإلى أقصى حد يسمح به القانون، نخلي "
-#~ "مسؤوليتنا عن جميع الضمانات، الصريحة منها والضمنية."
-
-#~ msgid "Limitation of Liability"
-#~ msgstr "حدود المسؤولية"
-
-#~ msgid ""
-#~ "We are not liable for any direct, indirect, incidental, or consequential "
-#~ "damages arising from your use of our website or services, even if we have "
-#~ "been advised of the possibility of such damages."
-#~ msgstr ""
-#~ "لا نتحمل المسؤولية عن أي أضرار مباشرة أو غير مباشرة أو عرضية أو تبعية "
-#~ "ناجمة عن استخدامكم لموقعنا الإلكتروني أو خدماتنا، حتى لو أُبلغنا باحتمال "
-#~ "وقوع مثل هذه الأضرار."
-
-#~ msgid "Termination"
-#~ msgstr "إنهاء الاستخدام"
-
-#~ msgid ""
-#~ "We reserve the right to terminate your access to our website at any time, "
-#~ "without notice, for any reason, including breach of these Terms."
-#~ msgstr ""
-#~ "نحتفظ بالحق في إنهاء إمكانية وصولكم إلى موقعنا الإلكتروني في أي وقت ودون "
-#~ "إشعار مسبق، لأي سبب كان، بما في ذلك مخالفة هذه الشروط."
-
-#~ msgid "Governing Law"
-#~ msgstr "القانون الواجب التطبيق"
-
-#~ msgid ""
-#~ "These Terms are governed by the laws of Morocco. Any disputes related to "
-#~ "these Terms will be resolved exclusively in the courts of Morocco."
-#~ msgstr ""
-#~ "تخضع هذه الشروط للقوانين المعمول بها في المغرب. وتُحال أي نزاعات متعلقة "
-#~ "بهذه الشروط حصريًا إلى المحاكم المغربية للفصل فيها."
-
-#~ msgid "Changes to the Terms"
-#~ msgstr "تعديلات الشروط"
-
-#~ msgid ""
-#~ "We may update these Terms from time to time. If we make significant "
-#~ "changes, we will notify you by posting the updated Terms on this page. "
-#~ "Continued use of the website after changes constitutes your acceptance of "
-#~ "the revised Terms."
-#~ msgstr ""
-#~ "قد نقوم بتحديث هذه الشروط من حين لآخر. وفي حال إجراء تعديلات جوهرية، "
-#~ "سنُعلمكم بذلك من خلال نشر النسخة المحدّثة من الشروط على هذه الصفحة. ويُعد "
-#~ "استمراركم في استخدام الموقع بعد نشر التعديلات موافقةً منكم على الشروط "
-#~ "المعدّلة."
-
-#~ msgid ""
-#~ "If you have any questions or concerns about these Terms, please contact "
-#~ "us at"
-#~ msgstr ""
-#~ "إذا كانت لديكم أي أسئلة أو استفسارات بشأن هذه الشروط، يُرجى التواصل معنا "
-#~ "عبر:"
-
-#~ msgid ""
-#~ "We are committed to providing high-quality services and ensuring customer "
-#~ "satisfaction. Our guarantee policy outlines the terms under which we "
-#~ "stand by our commitments."
-#~ msgstr ""
-#~ "نلتزم بتقديم خدمات عالية الجودة وضمان رضا العملاء. وتوضح سياسة الضمان "
-#~ "لدينا الشروط التي نلتزم بموجبها بتعهداتنا."
-
-#~ msgid "Service Quality"
-#~ msgstr "جودة الخدمات"
-
-#~ msgid ""
-#~ "We guarantee that all services provided are delivered with "
-#~ "professionalism, care, and accuracy to the best of our ability."
-#~ msgstr ""
-#~ "نلتزم بتقديم جميع خدماتنا بأعلى مستوى ممكن من الاحترافية والعناية والدقة."
-
-#~ msgid "User Satisfaction"
-#~ msgstr "رضا المستخدم"
-
-#~ msgid ""
-#~ "If you are dissatisfied with any aspect of our services, please contact "
-#~ "us promptly. We will make every reasonable effort to address your "
-#~ "concerns and rectify any issues."
-#~ msgstr ""
-#~ "إذا لم تكونوا راضين عن أي جانب من خدماتنا، يُرجى التواصل معنا في أقرب وقت. "
-#~ "وسنبذل كل جهد معقول لمعالجة مخاوفكم وتصحيح أي مشكلات."
-
-#~ msgid "Limitations of Guarantee"
-#~ msgstr "حدود الضمان"
-
-#~ msgid "This guarantee does not cover issues arising from:"
-#~ msgstr "لا يشمل هذا الضمان المشكلات الناجمة عن:"
-
-#~ msgid "User-provided errors or misinformation."
-#~ msgstr "الأخطاء أو المعلومات غير الصحيحة المقدمة من المستخدم."
-
-#~ msgid ""
-#~ "Technical issues beyond our control, such as internet outages or third-"
-#~ "party service failures."
-#~ msgstr ""
-#~ "المشكلات التقنية الخارجة عن سيطرتنا، مثل انقطاع الإنترنت أو تعطل خدمات "
-#~ "الجهات الخارجية."
-
-#~ msgid "Unauthorized use or modification of our services."
-#~ msgstr "الاستخدام غير المصرح به لخدماتنا أو إجراء تعديلات عليها دون إذن."
-
-#~ msgid "Requesting Support"
-#~ msgstr "طلب الدعم"
-
-#~ msgid ""
-#~ "To report a problem or request support, please contact us through the "
-#~ "provided channels. Include detailed information about the issue to help "
-#~ "us resolve it efficiently."
-#~ msgstr ""
-#~ "للإبلاغ عن مشكلة أو طلب الدعم، يُرجى التواصل معنا عبر قنوات الاتصال "
-#~ "المتاحة. يرجى تقديم معلومات مفصلة عن المشكلة لمساعدتنا على معالجتها "
-#~ "بكفاءة."
-
-#~ msgid "No Financial Liability"
-#~ msgstr "عدم تحمل المسؤولية المالية عن الأضرار"
-
-#~ msgid ""
-#~ "Our guarantee is limited to addressing issues within the scope of our "
-#~ "services. We are not liable for any indirect or consequential damages "
-#~ "resulting from the use or unavailability of our services."
-#~ msgstr ""
-#~ "يقتصر ضماننا على معالجة المشكلات التي تدخل ضمن نطاق خدماتنا. ولا نتحمل "
-#~ "المسؤولية عن أي أضرار غير مباشرة أو تبعية ناجمة عن استخدام خدماتنا أو عدم "
-#~ "توفرها."
-
-#~ msgid "Clear current"
-#~ msgstr "مسح الملف الحالي"
-
-#~ msgid ""
-#~ "eMarches portal. Morocco Public Procurement Market. Access to public "
-#~ "Tenders and Puchase orders. Paperless dematerialized procedure"
-#~ msgstr ""
-#~ "بوابة eMarchés لسوق الصفقات العمومية في المغرب. اطّلع على طلبات العروض "
-#~ "والطلبيات العمومية. إجراءات رقمية دون ورق."
-
-#, fuzzy
-#~| msgid "Official link"
-#~ msgid "Official portal down"
-#~ msgstr "الرابط الرسمي"
-
-#~ msgid "Database"
-#~ msgstr "قاعدة البيانات"

@@ -51,7 +51,6 @@
     {% if page_obj %}
         <div class="container py-4 px-0">
             {% for bidder in page_obj %}
-
                 <a data-bs-toggle="collapse" href="#bidder-{{ bidder.id }}-collapse"
                 role="button" aria-expanded="false" aria-controls="bidder-{{ bidder.id }}-collapse"
                 class="text-decoration-none text-reset">
@@ -76,7 +75,7 @@
                                 
                                 <div><i class="{{ bicons.vertical }} small text-secondary px-1"></i></div>
 
-                                <div data-bs-toggle="tooltip" title="{% trans 'Latest bid' %}">
+                                <div data-bs-toggle="tooltip" title="{% trans 'Latest bid' %} ({% trans 'Deadline' %})">
                                     <span class="small"><i class="{{ bicons.published }}"></i></span>
                                     <span class="small">{{ bidder.last_part|date:"SHORT_DATE_FORMAT"|default:'--' }}</span>
                                 </div>

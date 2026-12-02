@@ -88,6 +88,10 @@ class Plan(TranslatableModel):
     def year_total(self):
         return self.year_months * self.monthly_price
 
+    @property
+    def year_total_undiscounted(self):
+        return 12 * self.monthly_price if self.year_months < 12 else None
+
     def __str__(self):
         return self.name
 

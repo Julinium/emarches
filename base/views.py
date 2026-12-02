@@ -1,5 +1,6 @@
 import logging
 import os
+import json
 
 from django.shortcuts import render
 from django.conf import settings
@@ -9,6 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import cache_control
 from django.http import HttpResponse
 from django.db.models import Sum
+from pathlib import Path
 
 from django.contrib.sitemaps.views import index as sitemap_index_view
 from django.contrib.sitemaps.views import sitemap as sitemap_view
@@ -19,6 +21,7 @@ from flows.helper import comparify, planify
 
 logger_portal = logging.getLogger("portal")
 
+CACHE_FILE = Path(os.path.join(settings.BASE_DIR, "base/cache/digest.json"))
 
 def home(request):
     logger_portal.info(f"Home page view", extra={"request": request})
@@ -26,17 +29,25 @@ def home(request):
     plans = planify()
     compared_plans, rows = comparify()
 
-    wassa = timezone.now()
-    active_running_tenders = Tender.objects.filter(deadline__gte=wassa).exclude(cancelled=True)
-    art_count = active_running_tenders.count()
-    art_amount = active_running_tenders.aggregate(prize=Sum("estimate")).get("prize") or 0
-  
+    digest = {}
+
+    if os.path.exists(CACHE_FILE):
+        with CACHE_FILE.open(encoding="utf-8") as f:
+            digest = json.load(f)
+
+    # wassa = timezone.now()
+    # active_running_tenders = Tender.objects.filter(deadline__gte=wassa).exclude(cancelled=True)
+    # art_count = active_running_tenders.count()
+    # art_amount = active_running_tenders.aggregate(prize=Sum("estimate")).get("prize") or 0
+
     context = {
-            'art_count': art_count, 
-            'art_amount': art_amount, 
+            'digest': digest, 
+            # 'art_count': art_count, 
+            # 'art_amount': art_amount, 
             'plans': plans, 
             'compared_plans': compared_plans, 
             'rows': rows, 
+            'dump': json.dumps(digest, indent=2), 
         }
     
     

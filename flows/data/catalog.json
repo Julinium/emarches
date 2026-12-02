@@ -1064,6 +1064,76 @@
           }
         },
         "is_binary": true
+      },
+      {
+        "active": 1,
+        "rank": 70,
+        "code": "feature_market_monthly_pdf",
+        "plan_free": 2,
+        "plan_startup": 20,
+        "plan_pro": 200,
+        "translations": {
+          "en": {
+            "name": "Monthly PDF reports",
+            "description": "Number of Concurrents performance PDF reports per month"
+          },
+          "fr": {
+            "name": "Rapports PDF par mois",
+            "description": "Nombre de rapports PDF des performances Concurrent par mois"
+          },
+          "ar": {
+            "name": "Monthly PDF reports",
+            "description": "Number of Concurrents performance PDF reports per month"
+          },
+          "zg": {
+            "name": "Monthly PDF reports",
+            "description": "Number of Concurrents performance PDF reports per month"
+          },
+          "es": {
+            "name": "Monthly PDF reports",
+            "description": "Number of Concurrents performance PDF reports per month"
+          },
+          "de": {
+            "name": "Monthly PDF reports",
+            "description": "Number of Concurrents performance PDF reports per month"
+          }
+        },
+        "is_binary": false
+      },
+      {
+        "active": 1,
+        "rank": 80,
+        "code": "feature_market_monthly_csv",
+        "plan_free": 5,
+        "plan_startup": 50,
+        "plan_pro": 500,
+        "translations": {
+          "en": {
+            "name": "Monthly CSV/Excel exports",
+            "description": "Number of Concurrents performance CSV exports per month"
+          },
+          "fr": {
+            "name": "Exports CSV/Excel par mois",
+            "description": "Nombre d'exports CSV/Excel des performances Concurrent par mois"
+          },
+          "ar": {
+            "name": "Monthly CSV/Excel exports",
+            "description": "Number of Concurrents performance CSV exports per month"
+          },
+          "zg": {
+            "name": "Monthly CSV/Excel exports",
+            "description": "Number of Concurrents performance CSV exports per month"
+          },
+          "es": {
+            "name": "Monthly CSV/Excel exports",
+            "description": "Number of Concurrents performance CSV exports per month"
+          },
+          "de": {
+            "name": "Monthly CSV/Excel exports",
+            "description": "Number of Concurrents performance CSV exports per month"
+          }
+        },
+        "is_binary": false
       }
     ],
     "translations": {
