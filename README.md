@@ -13,7 +13,7 @@ This application uses Chromium web browser and relies on Cron jobs to update dat
 This won't probably work out of the box. Because scraping depends on the target website structure and how it serves content ...
 
 # Required system packages
-The following system packages are needed (install process depends on the OS in use): python, python-pip, Chromium, ChromeDriver, rsync, git, libxml2, libxslt, postgresql, pillow
+The following system packages are needed (install process depends on the OS in use): python, python-pip, rsync, git, libxml2, libxslt, postgresql, pillow
 
 # How to test ?
 This software was successfully tested on Arch Linux and FreeBSD. It should also work on any Linux distribution and any BSD flavor.

@@ -217,25 +217,40 @@ def getLinks(back_days= 30, timeout= 120):
     helper.printMessage('DEBUG', 'l.getLinks', 'Getting the search form ...', 1)
     resp = session.get(base_url, timeout=timeout)
     resp.raise_for_status()
-    helper.printMessage('DEBUG', 'l.getLinks', f'Search form returned code {resp.status_code}')
+    helper.printMessage('TRACE', 'l.getLinks', f'Search form returned code {resp.status_code}')
     
-    helper.printMessage('DEBUG', 'l.getLinks', 'Filling in and posting the search form ...', 1)
     action, payload = extract_form_state(resp.text)
     post_url = urljoin(resp.url, action)
-    dt_start = timezone.now() - timedelta(days=back_days)
-    date_str = dt_start.strftime("%d/%m/%Y")
-    payload["ctl0$CONTENU_PAGE$AdvancedSearch$dateMiseEnLigneStart"] = date_str
+
+    assa = timezone.now().date()
+
+    ddl_dt_start = assa - timedelta(days=back_days)
+    ddl_dt_end   = assa + timedelta(days=500)
+    pub_dt_start = assa - timedelta(days=3650)
+    pub_dt_end   = assa
+
+    ddl_start_str = ddl_dt_start.strftime("%d/%m/%Y")
+    ddl_end_str = ddl_dt_end.strftime("%d/%m/%Y")
+    pub_start_str = pub_dt_start.strftime("%d/%m/%Y")
+    pub_end_str = pub_dt_end.strftime("%d/%m/%Y")
+
+    range_pub = f"\n\t\tPublished:\t{pub_start_str} --> {pub_end_str}"
+    range_ddl = f"\n\t\tDeadline:\t{ddl_start_str} --> {ddl_end_str}"
+
+    helper.printMessage('DEBUG', 'l.getLinks', f'Using date ranges: {range_pub}, {range_ddl}', 1)
+    helper.printMessage('DEBUG', 'l.getLinks', 'Filling in and posting the search form ...', 1)
+
+    payload["ctl0$CONTENU_PAGE$AdvancedSearch$dateMiseEnLigneStart"] = ddl_start_str
+    payload["ctl0$CONTENU_PAGE$AdvancedSearch$dateMiseEnLigneEnd"] = ddl_end_str
+    payload["ctl0$CONTENU_PAGE$AdvancedSearch$dateMiseEnLigneCalculeStart"] = pub_start_str
+    payload["ctl0$CONTENU_PAGE$AdvancedSearch$dateMiseEnLigneCalculeEnd"] = pub_end_str
+
     payload["ctl0$CONTENU_PAGE$AdvancedSearch$lancerRecherche"] = "Lancer la recherche"
     payload["PRADO_POSTBACK_TARGET"] = "ctl0$CONTENU_PAGE$AdvancedSearch$lancerRecherche"
 
-    resp = session.post(
-        post_url,
-        data=payload,
-        headers={"Referer": resp.url},
-        timeout=timeout,
-    )
+    resp = session.post(post_url, data=payload, headers={"Referer": resp.url}, timeout=timeout,)
     resp.raise_for_status()
-    helper.printMessage('DEBUG', 'l.getLinks', f'Form submission returned code {resp.status_code}')
+    helper.printMessage('TRACE', 'l.getLinks', f'Form submission returned code {resp.status_code}')
 
     action, payload = extract_form_state(resp.text)
     post_url = urljoin(resp.url, action)
@@ -245,14 +260,9 @@ def getLinks(back_days= 30, timeout= 120):
 
     if page_size_name in payload:
         payload[page_size_name] = str(C.LINES_PER_PAGE)
-        resp = session.post(
-            post_url,
-            data=payload,
-            headers={"Referer": resp.url},
-            timeout=timeout,
-        )
+        resp = session.post(post_url, data=payload, headers={"Referer": resp.url}, timeout=timeout,)
         resp.raise_for_status()
-        helper.printMessage('DEBUG', 'l.getLinks', f'Page size setting returned code {resp.status_code}')
+        helper.printMessage('TRACE', 'l.getLinks', f'Page size setting returned code {resp.status_code}')
 
     helper.printMessage('DEBUG', 'l.getLinks', 'Reading pages and items count ...', 1)
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -262,7 +272,6 @@ def getLinks(back_days= 30, timeout= 120):
     pages = int(pages_el.get_text(strip=True)) if pages_el else 1
     expected_count = int(count_el.get_text(strip=True)) if count_el else 0
     helper.printMessage('DEBUG', 'l.getLinks', f'Found {expected_count} items in {pages} pages.', 1)
-
 
     links = []
     page_num = 1
@@ -285,12 +294,7 @@ def getLinks(back_days= 30, timeout= 120):
         payload["PRADO_POSTBACK_TARGET"] = "ctl0$CONTENU_PAGE$resultSearch$PagerTop$ctl2"
 
         page_num += 1
-        resp = session.post(
-            post_url,
-            data=payload,
-            headers={"Referer": resp.url},
-            timeout=timeout,
-        )
+        resp = session.post(post_url, data=payload, headers={"Referer": resp.url}, timeout=timeout,)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
 
