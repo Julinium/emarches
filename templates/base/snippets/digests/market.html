@@ -12,98 +12,121 @@
 
     {% if digest.top_winners %}
         <div class="mt-4">
-            <div>
-                <i class="{{ bicons.winner }} me-1 text-success"></i>
-                <span class="text-uppercase">
-                     {% with digest.winning_days as latest_days %}
-                        {% blocktranslate %}{{ latest_days }} days Top winners{% endblocktranslate %}
-                    {% endwith %}
-                </span>
+            <div class="d-flex align-items-center">
+                <div>
+                    <i class="{{ bicons.winner }} me-1 text-success"></i>
+                    <span class="text-uppercase">
+                        {% with digest.winning_days as latest_days %}
+                            {% blocktranslate %}{{ latest_days }} days Top winners{% endblocktranslate %}
+                        {% endwith %}
+                    </span>
+                </div>
+                <hr class="flex-grow-1 mx-2 my-1">
+                <div>
+                    <a  class="btn btn-sm btn-outline-secondary" target="_blank"
+                        href="{% url 'insights_bidders_list' %}">
+                        <span><i class="bi bi-arrow-right"></i></span>
+                        <span class="samll">{% trans "All" %}</span>
+                    </a>
+                </div>
             </div>
             <div class="ms-3 ms-md-5">
                 {% for w in digest.top_winners %}
-                    <a  class="btn btn-outline-success rounded rounded-5 me-2 mt-2" target="_blank"
-                        data-bs-toggle="tooltip" title="{{ w.won_amount }} {% trans 'MAD' %}: {{ w.name }}"
-                        href="{% url 'insights_bidder_details' w.id %}">
-                        <span class="">{{ w.name|truncatechars:24 }}</span>
-                        <span class="small">:</span>
-                        <span class="fw-bold">{{ w.won_amount|metrify:2 }}</span>
-                    </a>
+                    <span class="{% if forloop.counter > mobile_top_count %}d-none d-md-inline{% endif %}">
+                        <a  class="btn btn-outline-success rounded rounded-5 me-2 mt-2" target="_blank"
+                            data-bs-toggle="tooltip" title="{{ w.won_amount }} {% trans 'MAD' %}: {{ w.name }}"
+                            href="{% url 'insights_bidder_details' w.id %}">
+                            <span class="">{{ w.name|truncatechars:truncate_names_at }}</span>
+                            <span class="small">:</span>
+                            <span class="fw-bold">{{ w.won_amount|metrify:2 }}</span>
+                        </a>
+                    </span>
                 {% endfor %}
-                <span class="me-2">...</span>
-                <a  class="btn btn-outline-secondary me-2 mt-2" target="_blank"
-                    href="{% url 'insights_bidders_list' %}">
-                    <span>→</span>
-                    <span class="">{% trans 'Concurrents' %}</span>
-                </a>
             </div>
         </div>
     {% endif %}
 
     {% if digest.top_cities %}
         <div class="mt-4">
-            <div>
-                <i class="{{ bicons.location }} me-1"></i>
-                <span class="text-uppercase">{% trans "Top Locations" %}</span>
+            <div class="d-flex align-items-center">
+                <div>
+                    <i class="{{ bicons.location }} me-1"></i>
+                    <span class="text-uppercase">{% trans "Top Locations" %}</span>
+                </div>
+                <hr class="flex-grow-1 mx-2 my-1">
+                <div>
+                    <a  class="btn btn-sm btn-outline-secondary" target="_blank"
+                        href="{% url 'portal_locations_list' %}">
+                        <span><i class="bi bi-arrow-right"></i></span>
+                        <span class="samll">{% trans "All" %}</span>
+                    </a>
+                </div>
             </div>
             <div class="ms-3 ms-md-5">
                 {% for c in digest.top_cities %}
-                    <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
-                        data-bs-toggle="tooltip" title="{{ c.amount }} {% trans 'MAD' %}"
-                        href="{% url 'portal_tender_list' %}?&q={{ c.city }}&f=location">
-                        <span class="">{{ c.city }}</span>
-                        <span class="small">:</span>
-                        <span class="fw-bold">{{ c.amount|metrify:2 }}</span>
-                    </a>
+                    <span class="{% if forloop.counter > mobile_top_count %}d-none d-md-inline{% endif %}">
+                        <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
+                            data-bs-toggle="tooltip" title="{{ c.amount }} {% trans 'MAD' %}"
+                            href="{% url 'portal_tender_list' %}?&q={{ c.city }}&f=location">
+                            <span class="">{{ c.city|truncatechars:truncate_names_at }}</span>
+                            <span class="small">:</span>
+                            <span class="fw-bold">{{ c.amount|metrify:2 }}</span>
+                        </a>
+                    </span>
                 {% endfor %}
-                <span class="me-2">...</span>
-                <a  class="btn btn-outline-secondary me-2 mt-2" target="_blank"
-                    href="{% url 'portal_locations_list' %}">
-                    <span>→</span>
-                    <span class="">{% trans 'Locations' %}</span>
-                </a>
             </div>
         </div>
     {% endif %}
 
     {% if digest.top_buyers %}
         <div class="mt-4">
-            <div>
-                <i class="{{ bicons.client }} me-1"></i>
-                <span class="text-uppercase">{% trans "Top Clients" %}</span>
+            <div class="d-flex align-items-center">
+                <div>
+                    <i class="{{ bicons.client }} me-1"></i>
+                    <span class="text-uppercase">{% trans "Top Clients" %}</span>
+                </div>
+                <hr class="flex-grow-1 mx-2 my-1">
+                <div>
+                    <a  class="btn btn-sm btn-outline-secondary" target="_blank"
+                        href="{% url 'portal_client_list' %}?&sort=total_estimate">
+                        <span><i class="bi bi-arrow-right"></i></span>
+                        <span class="samll">{% trans "All" %}</span>
+                    </a>
+                </div>
             </div>
             <div class="ms-3 ms-md-5">
                 {% for b in digest.top_buyers %}
-                    <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
-                        data-bs-toggle="tooltip" title="{{ b.total_amount }} {% trans 'MAD' %}: {{ b.name }}"
-                        href="{% url 'portal_tender_list' %}?&q={{ b.name }}&f=client">
-                        <span class="">{{ b.short|default:b.name }}</span>
-                        <span class="small">:</span>
-                        <span class="fw-bold">{{ b.total_amount|metrify:2 }}</span>
-                    </a>
+                    <span class="{% if forloop.counter > mobile_top_count %}d-none d-md-inline{% endif %}">
+                        <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
+                            data-bs-toggle="tooltip" title="{{ b.total_amount }} {% trans 'MAD' %}: {{ b.name }}"
+                            href="{% url 'portal_tender_list' %}?&q={{ b.name }}&f=client">
+                            <span class="">{{ b.short|default:b.name|truncatechars:truncate_names_at }}</span>
+                            <span class="small">:</span>
+                            <span class="fw-bold">{{ b.total_amount|metrify:2 }}</span>
+                        </a>
+                    </span>
                 {% endfor %}
-                <span class="me-2">...</span>
-                <a  class="btn btn-outline-secondary me-2 mt-2" target="_blank"
-                    href="{% url 'portal_client_list' %}">
-                    <span>→</span>
-                    <span class="">{% trans 'Clients' %}</span>
-                </a>
             </div>
         </div>
     {% endif %}
 
     {% if digest.top_categories %}
         <div class="mt-4">
-            <div>
-                <i class="{{ bicons.category }} me-1"></i>
-                <span class="text-uppercase">{% trans "By categories" %}</span>
+            <div class="d-flex align-items-center">
+                <div>
+                    <i class="{{ bicons.category }} me-1"></i>
+                    <span class="text-uppercase">{% trans "By categories" %}</span>
+                </div>
+                <hr class="flex-grow-1 mx-2 my-1">
+                <div>
+                </div>
             </div>
             <div class="ms-3 ms-md-5">
                 {% for cat in digest.top_categories %}
                     <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
                         data-bs-toggle="tooltip" title="{{ cat.total_amount }} {% trans 'MAD' %}"
                         href="{% url 'portal_tender_list' %}?&category={{ cat.id }}">
-                        <span class="">{{ cat.label }}</span>
+                        <span class="">{{ cat.label|truncatechars:truncate_names_at }}</span>
                         <span class="small">:</span>
                         <span class="fw-bold">{{ cat.total_amount|metrify:2 }}</span>
                     </a>

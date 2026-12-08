@@ -13,8 +13,8 @@ load_dotenv(dotenv_path=env_path)
 MACHINE = os.getenv("MACHINE", 'local')
 
 REMOTE_USER = os.getenv("REMOTE_USER", 'insino')
-SSH_PORT = os.getenv("SSH_PORT", 22)
 SSH_HOST = os.getenv("SSH_HOST", 'emarches.com')
+SSH_PORT = os.getenv("SSH_PORT", 22)
 
 DL_PATH_PREFIX = os.getenv("DL_PATH_PREFIX")
 
@@ -24,7 +24,9 @@ VERBOSITY = 2
 BURST_LENGTH = 25
 
 IMPORT_LINKS = False
+# IMPORT_LINKS = True
 REFRESH_EXISTING = True
+# REFRESH_EXISTING = False
 SKIP_DCE = False
 GET_RESULTS = True
 GET_BDCS = True

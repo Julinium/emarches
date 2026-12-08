@@ -23,3 +23,5 @@ scraper/crony/.lock
 
 # bos/
 # templates/bos/
+base/cache/digest.json
+base/cache/digest.json

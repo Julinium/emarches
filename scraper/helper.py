@@ -16,8 +16,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
+# from selenium import webdriver
+# from selenium.webdriver.chrome.service import Service
 from user_agents import parse
 
 from scraper import constants as C
@@ -152,63 +152,6 @@ def getDateTime(datetime_str):
         return rabat_tz.localize(naive_dt)
 
     return None
-
-
-def getDriver(url=''):
-    """
-    # Synopsis:
-        Opens a web browser page, goes to the portal website and submits search form.
-    # Params:
-        url: The address to retrieve before returning. 
-    # Return:
-        None or the opened browser page. That is an instance of webdriver.
-    """
-
-    printMessage('DEBUG', 'h.getDriver', 'Setting up options for Chromium browser ...\n')
-    options = webdriver.ChromeOptions()
-    printMessage('DEBUG', 'h.getDriver', f'\tSetting headless mode to {C.HEADLESS_MODE}')
-
-    # Handle platforms unsupported by Selenium Manager (like FreeBSD)
-    service = None
-    if sys.platform.startswith("freebsd"):
-        chrome_bin = shutil.which("chrome")
-        chromedriver_bin = shutil.which("chromedriver")
-        if chrome_bin:
-            options.binary_location = chrome_bin
-        if chromedriver_bin:
-            service = Service(executable_path=chromedriver_bin)
-    
-    if C.HEADLESS_MODE or not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
-        options.add_argument('--headless')
-
-    options.timeouts = {'pageLoad': C.LOADING_TIMEOUT, 'implicit': 60000}
-    options.add_argument("--window-size=1920,1080")
-    printMessage('DEBUG', 'h.getDriver', 'Launching instance of Chromium browser ...\n')
-
-    if service:
-        driver = webdriver.Chrome(service=service, options=options)
-    else:
-        driver = webdriver.Chrome(options=options)
-        
-    if url == '' or url == None:
-        printMessage('DEBUG', 'h.getDriver', 'Returning a driver with an empty url.\n')
-        return driver
-    printMessage('DEBUG', 'h.getDriver', f'Loading web address to driver ...')
-
-    # Force a random User Agent to avoid 'HeadlessChrome' string in case '--headless' option is used.
-    rua = getUa()
-    driver.execute_cdp_cmd("Network.setUserAgentOverride", {
-        "userAgent": rua
-    })
-    printMessage('DEBUG', 'h.getDriver', f'Selected UA: {humanUA(rua)}')
-
-    try:
-        driver.get(url)
-        printMessage('DEBUG', 'h.getDriver', 'Chromium driver instance is setup and ready.')
-    except:
-        printMessage('ERROR', 'h.getDriver', 'Could not load address to Chromium driver.')
-        traceback.print_exc()
-    return driver
 
 
 def importLinks(file=f'{C.SELENO_DIR}/exports/links.csv'):

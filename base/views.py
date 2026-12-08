@@ -22,6 +22,8 @@ from flows.helper import comparify, planify
 logger_portal = logging.getLogger("portal")
 
 CACHE_FILE = Path(os.path.join(settings.BASE_DIR, "base/cache/digest.json"))
+MOBILE_TOP_COUNT = 3
+TRUNCATE_NAMES_AT = 16
 
 def home(request):
     logger_portal.info(f"Home page view", extra={"request": request})
@@ -35,19 +37,13 @@ def home(request):
         with CACHE_FILE.open(encoding="utf-8") as f:
             digest = json.load(f)
 
-    # wassa = timezone.now()
-    # active_running_tenders = Tender.objects.filter(deadline__gte=wassa).exclude(cancelled=True)
-    # art_count = active_running_tenders.count()
-    # art_amount = active_running_tenders.aggregate(prize=Sum("estimate")).get("prize") or 0
-
     context = {
             'digest': digest, 
-            # 'art_count': art_count, 
-            # 'art_amount': art_amount, 
             'plans': plans, 
             'compared_plans': compared_plans, 
             'rows': rows, 
-            'dump': json.dumps(digest, indent=2), 
+            'mobile_top_count': MOBILE_TOP_COUNT, 
+            'truncate_names_at': TRUNCATE_NAMES_AT, 
         }
     
     

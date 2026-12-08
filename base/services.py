@@ -5,12 +5,13 @@ from pathlib import Path
 from django.conf import settings as C
 from django.utils import timezone
 from datetime import timedelta
+from django.utils.translation import gettext_lazy as _
 
 CACHE_DIR = os.path.join(C.BASE_DIR, "base/cache/")
 CACHE_FILE_STR= os.path.join(CACHE_DIR, "digest.json")
 CACHE_FILE = Path(CACHE_FILE_STR)
 TOP_COUNT = 5
-WINNING_PERIOD = 60
+WINNING_PERIOD = 90
 
 
 def generate_digest_data():
@@ -175,6 +176,7 @@ def generate_digest_data():
         "top_cities": top_cities,
         "generated_at": now.isoformat(),
         "winning_days": WINNING_PERIOD,
+        "top_count": TOP_COUNT,
     }
 
     print("Generated tenders digest.")
@@ -203,3 +205,15 @@ def save_digest_data():
 
     return data
 
+
+def allow_action(feature, user=None):
+    if user is None:
+        return False, "login", _("User not logged in")
+    
+    if +
+    return False
+
+# def add_numbers(number_a, number_b):
+#     return number_a + number_b
+
+# x = add_numbers(7, 15)

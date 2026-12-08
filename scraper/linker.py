@@ -8,13 +8,16 @@ from datetime import timedelta
 from django.utils import timezone
 from datetime import datetime
 
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import Select
+# from selenium.webdriver.common.by import By
+# from selenium.webdriver.common.keys import Keys
+# from selenium.webdriver.support.ui import Select
 
-from selenium.common.exceptions import NoSuchElementException
+# from selenium.common.exceptions import NoSuchElementException
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse, parse_qs
+
+from urllib.parse import urljoin
+import requests
 
 from base.models import Tender, Link, Parkour, Machine
 from scraper import constants as C
@@ -45,58 +48,66 @@ sites = [
 ]
 
 
-def fillForm(driver, back_days=C.PORTAL_DDL_PAST_DAYS):
-    """
-    # Synopsis:
-        Fills in search form.
-    # Params:
-        driver: Instance of Chrome Webdriver object (web browser window).
-        back_days: How many days to look back for deadline.
-    # Return:
-        Nothing. Raises an exception if something goes wrong.
-    """
+def build_session():
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": helper.getUa(),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+    })
+    return session
 
-    try:
-        assa = timezone.now()
-        dt_ddl_start = assa - timedelta(days=back_days)
-        date_ddl_start = dt_ddl_start.strftime("%d/%m/%Y")
+def extract_form_state(html, form_selector = "form"):    
+    soup = BeautifulSoup(html, "html.parser")
+    form = soup.select_one(form_selector) or soup.find("form")
+    if not form:
+        raise ValueError("No <form> element found in response HTML.")
 
-        helper.printMessage('INFO', 'l.fillForm', 'Submitting search form ...')
-        helper.printMessage('INFO', 'l.fillForm', f'Deadline backward days set to {C.PORTAL_DDL_PAST_DAYS} days.', 2)
-        # ctl0_CONTENU_PAGE_AdvancedSearch_dateMiseEnLigneStart
-        # ctl0_CONTENU_PAGE_AdvancedSearch_dateMiseEnLigneEnd
-        # ctl0_CONTENU_PAGE_AdvancedSearch_dateMiseEnLigneCalculeStart
-        # ctl0_CONTENU_PAGE_AdvancedSearch_dateMiseEnLigneCalculeEnd
-        el_ddl_start = driver.find_element("id", "ctl0_CONTENU_PAGE_AdvancedSearch_dateMiseEnLigneStart")
-        el_ddl_start.clear()
-        el_ddl_start.send_keys(date_ddl_start)
+    data: dict[str, str] = {}
+    for inp in form.find_all(["input", "select", "textarea"]):
+        name = inp.get("name")
+        if not name:
+            continue
+        if inp.get("disabled"):
+            continue
 
-    except Exception:
-        helper.printMessage('ERROR', 'l.fillForm', 'Could not fill in search form.')
-        traceback.print_exc()
+        tag = inp.name
+        inp_type = (inp.get("type") or "").lower()
 
+        if tag == "select":
+            selected = inp.find("option", selected=True) or inp.find("option")
+            if selected:
+                data[name] = selected.get("value", selected.get_text(strip=True))
+        elif inp_type in ("checkbox", "radio"):
+            if inp.has_attr("checked"):
+                data[name] = inp.get("value", "on")
+        elif inp_type not in ("submit", "button", "image", "reset"):
+            data[name] = inp.get("value", "")
 
-def pg2Links(driver, page_number, pages):
-    helper.printMessage('DEBUG', 'l.pg2Links', f'### Looking at page {page_number:02}/{pages}...')
+    action = form.get("action") or ""
+    return action, data
+
+def parse_links_from_soup(soup, page_num, pages):
+    helper.printMessage('DEBUG', 'l.pg2Links', f'### Looking at page {page_num:02}/{pages}...')
     links = []
     try:
         i = 0
-        list_body_xpath = "/html/body/form/div[3]/div[1]/div[1]/div[6]/div[1]"
-        list_body = driver.find_element(By.XPATH, list_body_xpath)
+        # list_body_xpath = "/html/body/form/div[3]/div[1]/div[1]/div[6]/div[1]"
+        # list_body = driver.find_element(By.XPATH, list_body_xpath)
 
-        list_body_html = list_body.get_attribute("innerHTML")
-        soup = BeautifulSoup(list_body_html, "html.parser")
+        # list_body_html = list_body.get_attribute("innerHTML")
+        # soup = BeautifulSoup(list_body_html, "html.parser")
 
         rows = [
             div for div in soup.find_all('div', class_='contentColumn') 
             if len(div.get('class', [])) == 1
         ]
         rows_count = len(rows)
-        helper.printMessage('DEBUG', 'l.pg2Links', f'Found {rows_count} items on page {page_number:02}.')
+        helper.printMessage('DEBUG', 'l.pg2Links', f'Found {rows_count} items on page {page_num:02}.')
 
         for row in rows:
             i += 1
-            helper.printMessage('TRACE', 'l.pg2Links', f'\tLooking at row #{i:03}/{rows_count:03} in page {page_number:02}...')
+            helper.printMessage('TRACE', 'l.pg2Links', f'\tLooking at row #{i:03}/{rows_count:03} in page {page_num:02}...')
             try:
                 chrono = None
                 acronym = None
@@ -120,18 +131,25 @@ def pg2Links(driver, page_number, pages):
                     "has_enviro": has_enviro,
                 }
                 links.append(link)
-                helper.printMessage('DEBUG', 'l.pg2Links', f'\tGot link {i:02}@{page_number:02}/{pages} = {chrono}.')
+                helper.printMessage('TRACE', 'l.pg2Links', f'\tGot link {i:02}@{page_num:02}/{pages} = {chrono}.')
                 helper.printMessage('TRACE', 'l.pg2Links', f'\tLink data: {link}.')
 
             except Exception as xc:
-                helper.printMessage('ERROR', 'l.pg2Links', f'Could not get link for {page_number:02}.{i:02}', 1, 2)
+                helper.printMessage('ERROR', 'l.pg2Links', f'Could not get link for {page_num:02}.{i:02}', 1, 2)
                 traceback.print_exc()
 
     except Exception:
-        helper.printMessage('ERROR', 'l.pg2Links', f'Exception while getting links from page {page_number:02}/{pages}', 1, 2)
+        helper.printMessage('ERROR', 'l.pg2Links', f'Exception while getting links from page {page_num:02}/{pages}', 1, 2)
         traceback.print_exc()
 
-    helper.printMessage('INFO', 'l.pg2Links', f'=== Got {len(links)} links from page {page_number:02}/{pages}')
+    lll = '' 
+    for l in links:
+        lll += l.get('chrono') + ', '
+    # print(12*"+")
+    # print(lll)
+    # print(12*"+")
+
+    helper.printMessage('INFO', 'l.pg2Links', f'=== Got {len(links)} links from page {page_num:02}/{pages}')
     
     return links
 
@@ -172,95 +190,95 @@ def db2Links(back_days=1):
     return links
 
 
-def getLinks(back_days=30):
-
+def getLinks(back_days= 30, timeout= 120):
     started = timezone.now()
-    url = f"{C.SITE_INDEX}?page=entreprise.EntrepriseAdvancedSearch&searchAnnCons#2"
-    driver = helper.getDriver(url)
+
+    base_url = f"{C.SITE_INDEX}?page=entreprise.EntrepriseAdvancedSearch&searchAnnCons"
+    session = build_session()
+
+    helper.printMessage('DEBUG', 'l.getLinks', 'Getting the search form ...', 1)
+    resp = session.get(base_url, timeout=timeout)
+    resp.raise_for_status()
+    helper.printMessage('DEBUG', 'l.getLinks', f'Search form returned code {resp.status_code}')
     
+    helper.printMessage('DEBUG', 'l.getLinks', 'Filling in and posting the search form ...', 1)
+    action, payload = extract_form_state(resp.text)
+    post_url = urljoin(resp.url, action)
+    dt_start = timezone.now() - timedelta(days=back_days)
+    date_str = dt_start.strftime("%d/%m/%Y")
+    payload["ctl0$CONTENU_PAGE$AdvancedSearch$dateMiseEnLigneStart"] = date_str
+    payload["ctl0$CONTENU_PAGE$AdvancedSearch$lancerRecherche"] = "Lancer la recherche"
+    payload["PRADO_POSTBACK_TARGET"] = "ctl0$CONTENU_PAGE$AdvancedSearch$lancerRecherche"
+
+    resp = session.post(
+        post_url,
+        data=payload,
+        headers={"Referer": resp.url},
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    helper.printMessage('DEBUG', 'l.getLinks', f'Form submission returned code {resp.status_code}')
+
+    action, payload = extract_form_state(resp.text)
+    post_url = urljoin(resp.url, action)
+
+    helper.printMessage('DEBUG', 'l.getLinks', f'Setting page size to {C.LINES_PER_PAGE} ...', 1)
+    page_size_name = "ctl0$CONTENU_PAGE$resultSearch$listePageSizeTop"
+
+    if page_size_name in payload:
+        payload[page_size_name] = str(C.LINES_PER_PAGE)
+        resp = session.post(
+            post_url,
+            data=payload,
+            headers={"Referer": resp.url},
+            timeout=timeout,
+        )
+        resp.raise_for_status()
+        helper.printMessage('DEBUG', 'l.getLinks', f'Page size setting returned code {resp.status_code}')
+
+    helper.printMessage('DEBUG', 'l.getLinks', 'Reading pages and items count ...', 1)
+    soup = BeautifulSoup(resp.text, "html.parser")
+    pages_el = soup.find(id="ctl0_CONTENU_PAGE_resultSearch_nombrePageTop")
+    count_el = soup.find(id="ctl0_CONTENU_PAGE_resultSearch_nombreElement")
+
+    pages = int(pages_el.get_text(strip=True)) if pages_el else 1
+    expected_count = int(count_el.get_text(strip=True)) if count_el else 0
+    helper.printMessage('DEBUG', 'l.getLinks', f'Found {expected_count} items in {pages} pages.', 1)
+
+
     links = []
-    pages = 0
-    count = 0
-    if driver == None: return links
+    page_num = 1
 
-    try:
-        helper.printMessage('TRACE', 'l.getLinks', 'Filling in search form ...', 1)
-        fillForm(driver, back_days)
-    except Exception as e :
-        helper.printMessage('ERROR', 'l.getLinks', f'Something went wrong while filling in search form.', 1, 1)
-        traceback.print_exc()
-    
-    try:
-        helper.printMessage('TRACE', 'l.getLinks', 'Submitting search form ...', 1)
-        org_search_field = driver.find_element("id", "ctl0_CONTENU_PAGE_AdvancedSearch_orgName")
-        org_search_field.send_keys(Keys.ENTER)
-    except Exception as e :
-        helper.printMessage('ERROR', 'l.getLinks', f'Something went wrong while submitting search form.', 1, 1)
-        traceback.print_exc()
+    while True:
+        helper.printMessage('DEBUG', 'l.getLinks', f'Looking at page {page_num:02}/{pages} ...', 1)
+        links.extend(parse_links_from_soup(soup, page_num, pages))
+        page_input = soup.find(id="ctl0_CONTENU_PAGE_resultSearch_numPageTop")
+        next_btn = soup.find(id="ctl0_CONTENU_PAGE_resultSearch_PagerTop_ctl2")
 
-    try:
-        helper.printMessage('DEBUG', 'l.getLinks', 'Finding page size element ...')
-        page_size = Select(driver.find_element("id", "ctl0_CONTENU_PAGE_resultSearch_listePageSizeTop"))
-        helper.printMessage('DEBUG', 'l.getLinks', f'Selecting page size { C.LINES_PER_PAGE }')
-        page_size.select_by_visible_text(C.LINES_PER_PAGE)
-        helper.printMessage('DEBUG', 'l.getLinks', f'Page size set to { C.LINES_PER_PAGE }.')
-    except Exception as e :
-        helper.printMessage('ERROR', 'l.getLinks', f'Something went wrong while changing page size: {str(e)}', 1, 1)
-        # if driver: driver.quit()
-        traceback.print_exc()
-        # return links
-    
-    try:
-        helper.printMessage('DEBUG', 'l.getLinks', 'Reading page count and number of results ...', 0, 1)
-        pages_field = driver.find_element("id", "ctl0_CONTENU_PAGE_resultSearch_nombrePageTop")
-        pages = int(pages_field.get_attribute("innerText").strip())
-        count_field = driver.find_element("id", "ctl0_CONTENU_PAGE_resultSearch_nombreElement")
-        count = count_field.get_attribute("innerText").strip()
-        helper.printMessage('INFO', 'l.getLinks', f'Number of items: {count:04}. Number of pages: {pages}', 0, 1)
-    except :
-        helper.printMessage('ERROR', 'l.getLinks', f'Something went wrong while getting links and pages counts', 1, 1)
-        traceback.print_exc()
-        if driver: driver.quit()
-        return links
+        if not next_btn:
+            break
 
-    i = 1
-    try:
-        links = pg2Links(driver, i, pages)
-    except:
-        helper.printMessage('ERROR', 'l.getLinks', f'Exception raised while getting links from page {i:02}/{pages}')
-        traceback.print_exc()
-        
-    try:
-        next_page_button = driver.find_element(By.ID, "ctl0_CONTENU_PAGE_resultSearch_PagerTop_ctl2")
-    except: 
-        next_page_button = None
-        traceback.print_exc()
-    
-    while next_page_button != None:
-        next_page_button.click()
-        i += 1
-        links += pg2Links(driver, i, pages)
-        helper.printMessage('TRACE', 'l.getLinks', f'### Looking for next page {i+1:02}/{pages} ... ')
+        action, payload = extract_form_state(resp.text)
+        post_url = urljoin(resp.url, action)
 
-        try :
-            next_page_button = driver.find_element(By.ID, "ctl0_CONTENU_PAGE_resultSearch_PagerTop_ctl2")
-            helper.printMessage('TRACE', 'l.getLinks', f'+++ Next page found {i+1:02}/{pages}')
-        except NoSuchElementException: 
-            next_page_button = None
-            helper.printMessage('TRACE', 'l.getLinks', f'--- Next page {i+1:02}/{pages} not found', 0, 2)
-        except TimeoutError: 
-            traceback.print_exc()
-            helper.sleepRandom(60, 90, f"Backing off after a Timeout exception.", "ERROR")
-        except: 
-            next_page_button = None
-            helper.printMessage('ERROR', 'l.pg2Links', f'Exception while looking for page {i+1:02}/{pages}', 1, 2)
-            traceback.print_exc()
+        btn_name = next_btn.get("name")
+        payload[btn_name] = next_btn.get("value") or next_btn.get_text(strip=True) or "Next"
 
-    if driver: driver.quit()
+        payload["PRADO_POSTBACK_TARGET"] = "ctl0$CONTENU_PAGE$resultSearch$PagerTop$ctl2"
+
+        page_num += 1
+        resp = session.post(
+            post_url,
+            data=payload,
+            headers={"Referer": resp.url},
+            timeout=timeout,
+        )
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+
+    if expected_count and len(links) != expected_count: print(f"Discrepancy: got {len(links)} links, expected {expected_count}")
     
-    if len(links) != int(count):
-        helper.printMessage('ERROR', 'l.getLinks', f'Discrepancy between links count {len(links):04} and items number {count:04}.', 2, 2)
-    
+
     try:
         machine_info = helper.get_system_info()
         machine, created = Machine.objects.get_or_create(
@@ -275,27 +293,13 @@ def getLinks(back_days=30):
                 "python_version": machine_info['python_version'],
             }
         )
-        if created:
-            helper.printMessage('INFO', 'l.getLinks', f'Created Machine info: {machine_info['hostname']}')
-        else:
-            helper.printMessage('INFO', 'l.getLinks', f'Machine info already exists: {machine_info['hostname']}')
+        if created: helper.printMessage('INFO', 'l.getLinks', f'Created Machine info: {machine_info['hostname']}')
+        else: helper.printMessage('INFO', 'l.getLinks', f'Machine info already exists: {machine_info['hostname']}', 1)
 
-        parkour = Parkour.objects.create(
-                started       = started,
-                finished      = timezone.now(),
-                machine       = machine,
-                page_length   = C.LINES_PER_PAGE,
-            )
+        parkour = Parkour.objects.create(started       = started, finished      = timezone.now(), machine       = machine, page_length   = C.LINES_PER_PAGE,)
+        if parkour: helper.printMessage('DEBUG', 'l.getLinks', 'Created Parkour record.')
+        else: helper.printMessage('ERROR', 'l.getLinks', 'Errors occurred while creating Parkour record.')
 
-        if parkour:
-            helper.printMessage('DEBUG', 'l.getLinks', 'Created Parkour record.')
-        else:
-            helper.printMessage('ERROR', 'l.getLinks', 'Errors occurred while creating Parkour record.')
+    except Exception as e: helper.printMessage('ERROR', 'l.getLinks', f'Error while handling Machine info: {str(e)}', 2,2)
 
-    except Exception as e:
-        helper.printMessage('ERROR', 'l.getLinks', f'Error while handling Machine info: {str(e)}', 2,2)
-
-    if driver: driver.quit()
     return links
-
-

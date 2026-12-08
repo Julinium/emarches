@@ -13,7 +13,9 @@ from scraper import downer, getter, helper, linker, merger
 
 
 def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
-    unhandled_links = list(Link.objects.filter(handled=False) | Link.objects.filter(tender__isnull=True))
+    unhandled_links = list(
+        Link.objects.filter(tender__isnull=True).order_by("-created") | Link.objects.filter(handled=False).order_by("-created")
+        )
     helper.printMessage('INFO', 'w.linkify', f"Found { len(unhandled_links) } leftover links.")
 
     if not import_links:
@@ -89,7 +91,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
         if created:
             helper.printMessage('INFO', 'l.getLinks', f'Created Machine info: {machine_info['hostname']}')
         else:
-            helper.printMessage('INFO', 'l.getLinks', f'Machine info already exists: {machine_info['hostname']}')
+            helper.printMessage('INFO', 'l.getLinks', f'Machine info already exists: {machine_info['hostname']}', 1)
 
         harvest = Harvest.objects.create(
                 started         = started,

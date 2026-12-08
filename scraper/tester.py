@@ -10,10 +10,12 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'emarches.settings')
 django.setup()
 
 def main():
-    from worker import linkify, dceify, bdcify
-    linkify()
-    dceify()
-    bdcify()
+    # from worker import linkify, dceify, bdcify
+    # linkify()
+    # dceify()
+    # bdcify()
+    import linker
+    linker.get_links_requests()
     pass
 
 
