@@ -73,7 +73,6 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
         saving_errors = True
         helper.printMessage('ERROR', 'w.tenderify', "◆◆◆◆◆◆◆◆◆◆ Links list was empty ◆◆◆◆◆◆◆◆◆◆", 2)
 
-    ############
     try:
         machine_info = helper.get_system_info()
         machine, created = Machine.objects.get_or_create(
@@ -110,8 +109,6 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
 
     except Exception as e:
         helper.printMessage('ERROR', 'l.getLinks', f'Error while handling Machine info: {str(e)}', 2,2)
-
-    ############
     
     return tenders_created, tenders_updated, saving_errors
 

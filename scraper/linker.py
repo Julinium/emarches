@@ -8,11 +8,6 @@ from datetime import timedelta
 from django.utils import timezone
 from datetime import datetime
 
-# from selenium.webdriver.common.by import By
-# from selenium.webdriver.common.keys import Keys
-# from selenium.webdriver.support.ui import Select
-
-# from selenium.common.exceptions import NoSuchElementException
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse, parse_qs
 
@@ -153,6 +148,31 @@ def parse_links_from_soup(soup, page_num, pages):
     
     return links
 
+def parkourify(started):
+    try:
+        machine_info = helper.get_system_info()
+        machine, created = Machine.objects.get_or_create(
+            hostname=machine_info['hostname'],
+            os_family=machine_info['os_family'],
+            processor=machine_info['processor'],
+            defaults={
+                "ip_address": machine_info['ip_address'],
+                "os_version": machine_info['os_version'],
+                "os_release": machine_info['os_release'],
+                "architecture": machine_info['architecture'],
+                "python_version": machine_info['python_version'],
+            }
+        )
+        if created: helper.printMessage('INFO', 'l.park', f'Created Machine info: {machine_info['hostname']}')
+        else: helper.printMessage('INFO', 'l.park', f'Machine info already exists: {machine_info['hostname']}', 1)
+
+        parkour = Parkour.objects.create(started       = started, finished      = timezone.now(), machine       = machine, page_length   = C.LINES_PER_PAGE,)
+        if parkour: helper.printMessage('DEBUG', 'l.park', 'Created Parkour record.')
+        else: helper.printMessage('ERROR', 'l.park', 'Errors occurred while creating Parkour record.')
+
+    except Exception as e: helper.printMessage('ERROR', 'l.park', f'Error while handling Machine info: {str(e)}', 2,2)
+
+
 
 def mergeLinks(links=[], parkour=None):
     ll = len(links)
@@ -168,7 +188,6 @@ def mergeLinks(links=[], parkour=None):
         )
     helper.printMessage('TRACE', 'l.mergeLinks', f'+++ Created/updated Links: { len(clinked) }.')
     return clinked
-
 
 def db2Links(back_days=1):
     helper.printMessage('INFO', 'l.db2Links', f'Getting links for saved items, deadline from { back_days } days back ...', 1)
@@ -188,7 +207,6 @@ def db2Links(back_days=1):
     helper.printMessage('DEBUG', 'l.db2Links', f'Constructed { len(links) } link items', 1)
 
     return links
-
 
 def getLinks(back_days= 30, timeout= 120):
     started = timezone.now()
@@ -277,29 +295,7 @@ def getLinks(back_days= 30, timeout= 120):
         soup = BeautifulSoup(resp.text, "html.parser")
 
     if expected_count and len(links) != expected_count: print(f"Discrepancy: got {len(links)} links, expected {expected_count}")
-    
 
-    try:
-        machine_info = helper.get_system_info()
-        machine, created = Machine.objects.get_or_create(
-            hostname=machine_info['hostname'],
-            os_family=machine_info['os_family'],
-            processor=machine_info['processor'],
-            defaults={
-                "ip_address": machine_info['ip_address'],
-                "os_version": machine_info['os_version'],
-                "os_release": machine_info['os_release'],
-                "architecture": machine_info['architecture'],
-                "python_version": machine_info['python_version'],
-            }
-        )
-        if created: helper.printMessage('INFO', 'l.getLinks', f'Created Machine info: {machine_info['hostname']}')
-        else: helper.printMessage('INFO', 'l.getLinks', f'Machine info already exists: {machine_info['hostname']}', 1)
-
-        parkour = Parkour.objects.create(started       = started, finished      = timezone.now(), machine       = machine, page_length   = C.LINES_PER_PAGE,)
-        if parkour: helper.printMessage('DEBUG', 'l.getLinks', 'Created Parkour record.')
-        else: helper.printMessage('ERROR', 'l.getLinks', 'Errors occurred while creating Parkour record.')
-
-    except Exception as e: helper.printMessage('ERROR', 'l.getLinks', f'Error while handling Machine info: {str(e)}', 2,2)
+    parkourify(started)
 
     return links
