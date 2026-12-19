@@ -1,4 +1,4 @@
-import argparse
+# import argparse
 import json
 import os
 from pathlib import Path
@@ -21,15 +21,16 @@ DL_PATH_PREFIX = os.getenv("DL_PATH_PREFIX")
 LOGS_LEVELS = {"TRACE" : 1, "DEBUG" : 2, "INFO"  : 3, "WARN"  : 4, "ERROR" : 5, "FATAL" : 6,}
 
 VERBOSITY = 2
-BURST_LENGTH = 25
+BURST_LENGTH = 50
 
 IMPORT_LINKS = False
-# IMPORT_LINKS = True
 REFRESH_EXISTING = True
-# REFRESH_EXISTING = False
 SKIP_DCE = False
 GET_RESULTS = True
 GET_BDCS = True
+
+# IMPORT_LINKS = True
+# REFRESH_EXISTING = False
 
 # parser = argparse.ArgumentParser()
 # parser.add_argument('--level', type=str, required=False, help='debug or trace for more verbose output.')
@@ -48,7 +49,7 @@ GET_BDCS = True
 # if args.links: IMPORT_LINKS = args.links.lower() == "import"
 # if args.found: REFRESH_EXISTING = args.found.lower() == "refresh"
 # if args.dce: SKIP_DCE = args.dce.lower() != "download"
-# if args.results: GET_RESULTS = args.results.lower() != "ignore"
+# if args.results: GET_RESULTS = args.results.lower() == "get"
 # if args.bdcs: GET_BDCS = args.bdcs.lower() == "get"
 
 
@@ -77,8 +78,15 @@ REMOTE_MEDIA_ROOT = os.getenv("REMOTE_MEDIA_ROOT")
 
 FILE_PREFIX   = 'eMarches.com' # Prefix before DCE files names
 # When a 4XX error is returned sleep a random time between SLEEP_4XX_MIN and SLEEP_4XX_MAX seconds
+
+SLEEP_OFF_MIN = 5
+SLEEP_OFF_MAX = 10
+
 SLEEP_4XX_MIN = 377
 SLEEP_4XX_MAX = 777
+
+SLEEP_5XX_MIN = 377
+SLEEP_5XX_MAX = 777
 
 # Read User Agents list from file
 ua_json = f'{ SELENO_DIR }/.env.ua.json'

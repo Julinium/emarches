@@ -210,7 +210,7 @@ def allow_action(feature, user=None):
     if user is None:
         return False, "login", _("User not logged in")
     
-    if +
+    # if +
     return False
 
 # def add_numbers(number_a, number_b):

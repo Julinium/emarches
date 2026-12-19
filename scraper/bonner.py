@@ -20,10 +20,9 @@ from scraper.helper import getUa, printMessage, getDateTime, getAmount, humanUA
 
 BDC_DETAILS_HOST = C.BDC_DETAILS_HOST
 LISTING_BASE_URL = C.BDC_LISTING_BASE_URL
-LISTING_PAGE_PARAM = "?page"
 RESULTS_BASE_URL = C.BDC_RESULTS_BASE_URL
+LISTING_PAGE_PARAM = "?page"
 
-BDC_UPDATE_MODE = False
 
 rabat_tz = pytz.timezone("Africa/Casablanca")
 
@@ -67,7 +66,7 @@ def get_bdc(card):
     Extracts data from a single item card
     """
     
-    printMessage("DEBUG", "b.get_bdc", "Getting BDC digest ...")
+    printMessage("TRACE", "b.get_bdc", "Getting BDC digest ...")
 
     reference = safe_text(card.select_one(".bdc-card__ref"))
         
@@ -183,8 +182,8 @@ def get_bdc(card):
     else:
         return {}
     
-    printMessage("DEBUG", "b.get_bdc", f"Finished getting BDC digest for {reference}.")
-    printMessage("TRACE", "b.get_bdc", f"BDC digest: { bdc }")
+    # printMessage("DEBUG", "b.get_bdc", f"Finished getting BDC digest for {reference}.")
+    printMessage("TRACE", "b.get_bdc", f"Finished getting BDC digest: { bdc }")
     return bdc
     
 
@@ -233,10 +232,10 @@ def next_page_link(soup):
     return soup.find("a", string=lambda x: x and ("Suivant" in x))
 
 
-def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
+def save_bdcs(since_days=7, update_mode=False):
     
-    printMessage('INFO', 'b.save_bdcs', f"Started browsing running POs. Update mode: { update_mode }. ...", 2)
-    # printMessage('INFO', 'b.save_bdcs', f"Since days: {since_days}. Update mode: {update_mode}.")
+    printMessage('INFO', 'b.save_bdcs', f"Started browsing running POs...", 1)
+    printMessage('DEBUG', 'b.save_bdcs', f"Since days: {since_days}. Update mode: {update_mode}.", 1, 1)
 
     truncater = 32
     errors_happened = False
@@ -247,20 +246,20 @@ def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
     articles_created = 0
     attachements_created = 0
 
+    assa = datetime.now()
+    assnna = assa - timedelta(days=since_days)
+    assnna_str = assnna.strftime('%Y-%m-%d')
+
     page = 1
     while True:
         url = f"{LISTING_BASE_URL}{LISTING_PAGE_PARAM}={page}"
-        # assnna = datetime.now().date() - timedelta(days=since_days)
-        # assnna_str = assnna.strftime('%Y-%m-%d')
-        # assnna_str = ""
 
-        printMessage('TRACE', 'b.save_bdcs', f"Fetching URL {url} ...", 2)
-
+        printMessage('TRACE', 'b.save_bdcs', f"Fetching URL {LISTING_PAGE_PARAM}={page} ...", 2)
         params = {
             "search_consultation_entreprise[keyword]": "",
             "search_consultation_entreprise[reference]": "",
             "search_consultation_entreprise[objet]": "",
-            "search_consultation_entreprise[dateLimiteStart] ": "",
+            "search_consultation_entreprise[dateLimiteStart] ": assnna_str,
             "search_consultation_entreprise[dateLimiteEnd] ": "",
             "search_consultation_entreprise[dateMiseEnLigneStart]": "",
             "search_consultation_entreprise[dateMiseEnLigneEnd]": "",
@@ -296,8 +295,8 @@ def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
             print('Items count exception: \n', xc)
             items_count = None
 
-        printMessage('INFO', 'b.save_bdcs', f"Fetching items from page { page } ...", 1)
-        printMessage('INFO', 'b.save_bdcs', f"Found POs count: { items_count }")
+        printMessage('INFO', 'b.save_bdcs', f"Fetching items from page { page } ...")
+        printMessage('INFO', 'b.save_bdcs', f"Found POs count: { items_count }", 1)
 
         cards = container.select(".bdc-card.bdc-card--lien")
         i = 0
@@ -308,6 +307,9 @@ def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
                 item = get_bdc(card)
                 if item != {} :
                     chrono = item['chrono']
+                    if not chrono or len(chrono) < 3:
+                        printMessage('ERROR', 'b.save_bdcs', "Got an invalid chrono.")
+                        continue
 
                     if update_mode == False and PurchaseOrder.objects.filter(chrono=chrono).exists():
                         printMessage('DEBUG', 'b.save_bdcs', f"Item exists. Skipping { chrono }.")
@@ -334,14 +336,11 @@ def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
 
                         bdc, created = PurchaseOrder.objects.update_or_create(
                             chrono = item['chrono'],
-                            # title = item['title'],
-                            # client = client,
                             defaults = {
                                 'category'  : category,
                                 'client'    : client,
                                 'title'     : item['title'],
                                 'reference' : item['reference'],
-                                # 'chrono'    : item['chrono'],
                                 'published' : item['published'],
                                 'cancelled' : item['cancelled'],
                                 'deadline'  : item['deadline'],
@@ -428,7 +427,7 @@ def save_bdcs(since_days=7, update_mode=BDC_UPDATE_MODE):
             handled_items += 1
 
         if not next_page_link(soup):
-            printMessage('INFO', 'b.save_bdcs', "[✔✔✔✔✔] Reached last POs page.")
+            printMessage('INFO', 'b.save_bdcs', "[✔✔✔✔✔] Reached last POs page.", 1)
             printMessage('INFO', 'b.save_bdcs', f"Handled items: { handled_items }: \n\t+ P. Orders: { bdc_created } \n\t+ Clients: { clients_created } \n\t+ Categories: { categorys_created } \n\t+ Articles: { articles_created }")
 
             break
@@ -452,7 +451,7 @@ def save_results(since_days=15):
     page = 1
     url_res = f"{RESULTS_BASE_URL}"
     while True:
-        printMessage('DEBUG', 'b.save_results', f"Fetching URL for page {page} ...", 2)
+        # printMessage('DEBUG', 'b.save_results', f"Fetching URL for page {page} ...", 2)
         params_res = {
             "search_consultation_resultats[keyword]": "",
             "search_consultation_resultats[reference]": "",
@@ -470,7 +469,7 @@ def save_results(since_days=15):
             "page": str(page)
         }
         
-        printMessage('INFO', 'b.save_results', f"Fetching Results page: { page }")
+        printMessage('INFO', 'b.save_results', f"Fetching Results page: { page }", 1)
 
         html = fetch_page(url_res, params=params_res)
         if not html:
@@ -511,24 +510,27 @@ def save_results(since_days=15):
                 client, created_client = Client.objects.update_or_create(name=item['client'])
                 if created_client: clients_created += 1
 
-                itex, created_bdc = PurchaseOrder.objects.update_or_create(
-                    reference = item['reference'],
-                    client = client,
-                    # title = item['title'],
-                    defaults = {
-                        'title'         : item['title'],
-                        'unsuccessful'  : item['unsuccessful'],
-                        'bids_count'    : item['bids_count'],
-                        'winner_entity' : item['winner_entity'],
-                        "winner_amount" : item['winner_amount'],
-                        "deliberated"   : item['deliberated'],
-                    }
-                )
-                if created_bdc:
+                found_bdc = PurchaseOrder.objects.filter(
+                    reference=item['reference'],
+                    client__id=client.id,
+                    title=item['title'],
+                ).first()
+
+                if found_bdc is None:
+                    printMessage('WARN', 'b.save_results', f"Found orphan results: { item['reference'] } / {client.name}: { item['title'] }")
+                else:
+                    printMessage('TRACE', 'b.save_results', f"Found results item: { item['reference'] } / {client.name}: { item['title'] }")
+                    
+                    found_bdc.unsuccessful  = item['unsuccessful']
+                    found_bdc.bids_count    = item['bids_count']
+                    found_bdc.winner_entity = item['winner_entity']
+                    found_bdc.winner_amount = item['winner_amount']
+                    found_bdc.deliberated   = item['deliberated']
+
+                    found_bdc.save()
+
                     bdc_created += 1
                     printMessage('DEBUG', 'b.save_results', f"Created result for: { item['reference'] }")
-                else:
-                    printMessage('DEBUG', 'b.save_results', f"Updated result for: { item['reference'] }")
 
             except Exception as xc:
                 printMessage('ERROR', 'b.save_results', f"[xxxxx] Exception raised while getting data: { xc }")

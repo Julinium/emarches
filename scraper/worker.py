@@ -1,5 +1,7 @@
 import os, sys, traceback, django
-from datetime import datetime, timedelta
+# from datetime import datetime
+from datetime import timedelta
+from django.utils import timezone
 
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.append(project_root)
@@ -19,7 +21,7 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
     helper.printMessage('INFO', 'w.linkify', f"Found { len(unhandled_links) } leftover links.")
 
     if not import_links:
-        back_days = ddl_days if refresh_existing else 1
+        back_days = ddl_days # if refresh_existing else 1
         links_crawled = linker.getLinks(back_days)
         helper.printMessage('INFO', 'w.linkify', f"Crawled { len(links_crawled) } live links.")
         merged_links_crawled = linker.mergeLinks(links_crawled)
@@ -41,7 +43,7 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
     return unhandled_links
 
 def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=False):
-    started = datetime.now()        
+    started = timezone.now()
     saving_errors = False
     tenders_created, tenders_updated = 0 , 0
     links_length = len(links)
@@ -67,7 +69,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
             if handled > 0:
                 if handled % C.BURST_LENGTH == 0:
                     helper.printMessage('DEBUG', 'w.tenderify', f"Burst { C.BURST_LENGTH } hit at {i:03}. Handled { tenders_created + tenders_updated } = { tenders_created }C + {tenders_updated }U.", 1)
-                    helper.sleepRandom(20, 45, f"Backing off after a burst")
+                    helper.sleepRandom(C.SLEEP_OFF_MIN, C.SLEEP_OFF_MAX, f"Backing off after a burst")
                     handled = 0
     else:
         saving_errors = True
@@ -94,7 +96,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
 
         harvest = Harvest.objects.create(
                 started         = started,
-                finished        = datetime.now(),
+                finished        = timezone.now(),
                 machine         = machine,
                 links_handled   = links_length,
                 tenders_created = tenders_created,
@@ -115,8 +117,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
 def bdcify(pub_days=10, refresh_existing=False, get_results=True):
     helper.printMessage('===', 'w.bdcify', f"▶▶▶▶▶ Started Purchase orders ◀◀◀◀◀", 3, 1)
     bonner.save_bdcs(pub_days, refresh_existing)
-    if get_results is True :
-        bonner.save_results()
+    if get_results is True : bonner.save_results(pub_days)
 
 def dceify():
     i = 0
@@ -142,7 +143,7 @@ def dceify():
                 if hceed % C.BURST_LENGTH == 0:
                     helper.printMessage('DEBUG', 'w.dceify', f"Sleeping << DCE: { files_downloaded } success + { files_failed } fails = { hceed }. Burst is { C.BURST_LENGTH }.", 1)
                     helper.printMessage('INFO', 'w.dceify', "⧎⧎⧎ Sleeping for a while ⧎⧎⧎", 1)
-                    helper.sleepRandom(10, 30, f"Pausing after a {C.BURST_LENGTH} burst")
+                    helper.sleepRandom(C.SLEEP_OFF_MIN, C.SLEEP_OFF_MAX, f"Pausing after a {C.BURST_LENGTH} burst")
     except Exception as xc:
         helper.printMessage('ERROR', 'w.dceify', f"⬢⬢⬢ Exception while handling DCE files: { xc } ", 1)
         traceback.print_exc()
@@ -152,8 +153,8 @@ def dceify():
 def resultify(back_days=C.PORTAL_RES_PAST_DAYS):
 
     results_saved, results_searched = 0, 0
-    helper.printMessage('INFO', 'w.resultify', f"▶▶▶▶▶ Started handling Tenders Results ◀◀◀◀◀", 2, 0)
-    assa = datetime.now().date()
+    helper.printMessage('INFO', 'w.resultify', f"▶▶▶▶▶ Started handling Tenders Results ...", 2, 0)
+    assa = timezone.now().date()
     assenn = assa - timedelta(days=back_days)
 
     tenders = Tender.objects.filter(
@@ -161,37 +162,43 @@ def resultify(back_days=C.PORTAL_RES_PAST_DAYS):
         deadline__date__gte=assenn,
         openings__isnull=True,
         has_minutes=False,
-        ).order_by('deadline')
+        ).order_by(
+            'chrono',
+            'deadline',
+        )
     count = tenders.count()
 
     i = 0
     for tender in tenders:
         i += 1
-        if i % C.BURST_LENGTH == 0: 
-            helper.sleepRandom(30, 35, f"Pausing after a { C.BURST_LENGTH } burst")
             
         helper.printMessage('INFO', 'w.resultify', f"▷▷▷ Getting results for item { i }/{ count }", 1)
         result = getter.getMinutes(tender.chrono, tender.acronym)
         if result and result != {}:
-            helper.printMessage('INFO', 'w.resultify', f"◁◁◁ Minutes found for item { i }/{ count }")
+            helper.printMessage('INFO', 'w.resultify', f"◀◀◀ Minutes found for item { i }/{ count }")
             try:
                 if merger.mergeResults(result) == 0:
                     results_saved += 1
-                    helper.printMessage('DEBUG', 'w.resultify', f"\tSaved Minutes for item { i }/{ count }")
+                    bc = len(result.get("bidders", []))
+                    helper.printMessage('INFO', 'w.resultify', f"\tSaved Minutes (bidders: { bc }) for item { i }/{ count }")
             except Exception as xc : 
                 helper.printMessage('ERROR', 'w.resultify', f"\tError saving Minutes for item { i }/{ count }")
                 helper.printMessage('DEBUG', 'w.resultify', f"Received object: \n{ result }\n")
                 helper.printMessage('DEBUG', 'w.resultify', f"Raised Exception: \n{ xc }\n")
                 traceback.print_exc()
         else:
-            helper.printMessage('INFO', 'w.resultify', f"◀◀◀ No Minutes found for item { i }/{ count }")
+            helper.printMessage('INFO', 'w.resultify', f"◁◁◁ No Minutes found for item { i }/{ count }")
 
+        if i % C.BURST_LENGTH == 0: 
+            helper.sleepRandom(C.SLEEP_OFF_MIN, C.SLEEP_OFF_MAX, f"Pausing after a { C.BURST_LENGTH } burst")
+
+    helper.printMessage('INFO', 'w.resultify', f"◀◀◀◀◀ Saved Results for {results_saved} Tenders.", 2, 0)
     return results_saved, i
 
 
 def do_the_work():
 
-    started_time = datetime.now()
+    started_time = timezone.now()
 
     ##### Proudly let the magic happen
     helper.printBanner()
@@ -218,9 +225,6 @@ def do_the_work():
     arg_dce = f"\n\t\tFiles: { files_action  }"
     arg_res = f"\n\t\tResults: { results_action  }"
     arg_bdc = f"\n\t\tP.Orders: { crawl_bdcs  }"
-
-    # s = f"Arguments: {arg_log}, {arg_src}, {arg_fnd}, {arg_dce}, {arg_res}, {arg_bdc}"    
-    # s = f"Arguments: \n\t\tLogging: { logging_level }, \n\t\tLinks source: { links_source }, \n\t\tFiles: { files_action  }, \n\t\tResults: { results_action  }, \n\t\tP.Orders: { crawl_bdcs  }"
 
     helper.printMessage('INFO', 'worker', f"Arguments: {arg_log}, {arg_src}, {arg_fnd}, {arg_dce}, {arg_res}, {arg_bdc}", 0, 0)
 
@@ -250,7 +254,7 @@ def do_the_work():
         results_saved, results_searched = resultify()
 
     ##### Keep track of update times
-    finished_time = datetime.now()
+    finished_time = timezone.now()
 
     ##### Show a digest
     work_duration = finished_time - started_time

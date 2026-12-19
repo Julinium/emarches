@@ -19,6 +19,8 @@
                         {% if opening.tender.lots_count > 1 %}
                             <span class="fw-light small">{% trans 'Lot' %} {{ depo.lot_number }}: </span>
                         {% endif %}
+                        <span class="badge small text-bg-secondary">E{% if depo.offset >= 0 %}+{% endif %}{{ depo.offset|default:'0'|floatformat:1 }}%</span>
+                        <span>=</span>
                         <span class="fw-bold">{{ depo.amount_w }}</span>
                     </div>
                 {% endfor %}

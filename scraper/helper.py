@@ -204,7 +204,7 @@ def sleepRandom(Fm=35, To=65, reason=None, level='DEBUG'):
     rint = random.randint(Fm, To)
     s = f'Sleeping for {rint}s.'
     if reason: s += f' {reason}'
-    printMessage(level, 'h.sleepRandom', s)
+    printMessage(level, 'h.sleepRandom', s, 1)
     # time.sleep(1)
     time.sleep(rint)
     return 0

@@ -326,6 +326,7 @@ def saveTender(tender_data, link=None, skip_dce=False, get_results=False):
     return tender, tender_create, len(changes) > 0
 
 
+@transaction.atomic
 def mergeResults(digest: dict) -> int:
     """Merges processed tender results into the database via Django ORM.
 
@@ -488,9 +489,9 @@ def mergeResults(digest: dict) -> int:
                 )
 
                 if created_d:
-                    helper.printMessage('DEBUG', 'm.mergeResults', f"\t==Created Deposit, Lot { lot}, for { name }")
+                    helper.printMessage('DEBUG', 'm.mergeResults', f"  ==Created Deposit, Lot { lot}, for { name }")
                 else:
-                    helper.printMessage('DEBUG', 'm.mergeResults', f"\t==Updated existing Deposit, Lot { lot}, for { name }")
+                    helper.printMessage('DEBUG', 'm.mergeResults', f"  ==Updated existing Deposit, Lot { lot}, for { name }")
       
     return 0
 
@@ -1171,11 +1172,11 @@ def lotsChanged(lots_data, tender):
 
 
 def setDomains(input_data, tender):
-    helper.printMessage('TRACE', 'm.setDomains', "### Handling Domains ... ")    
+    helper.printMessage('DEBUG', 'm.setDomains', "### Handling Domains ... ")    
     valid_data = [d for d in input_data if d.get('name')]
     if not valid_data:
         tender.domains.clear()
-        helper.printMessage('TRACE', 'm.setDomains', ">>> Domains: Created 0, skipped 0.")
+        helper.printMessage('TRACE', 'm.setDomains', "--- Received invalid Domains data.")
         return 0
 
     names = [d['name'] for d in valid_data]
@@ -1191,9 +1192,9 @@ def setDomains(input_data, tender):
         if name in existing_domains:
             domain = existing_domains[name]
             skipped_domains += 1
-            helper.printMessage('DEBUG', 'm.setDomains', f"--- Domain already exists. Skipping: {name[:C.TRUNCA]}...")
+            helper.printMessage('TRACE', 'm.setDomains', f"--- Domain already exists. Skipping...")
         else:
-            helper.printMessage('DEBUG', 'm.setDomains', f"+++ Domain of Activiry to be created: {name[:C.TRUNCA]}...")
+            helper.printMessage('TRACE', 'm.setDomains', f"+++ Domain of Activiry to be created...")
             domain_serializer = DomainSerializer(data=domain_data)
             domain_serializer.is_valid(raise_exception=True)
             domain = domain_serializer.save()
@@ -1203,7 +1204,7 @@ def setDomains(input_data, tender):
 
         domains.append(domain)
 
-    helper.printMessage('TRACE', 'm.setDomains', f">>> Domains: Created {created_domains}, skipped {skipped_domains}.")
+    helper.printMessage('DEBUG', 'm.setDomains', f">>> Domains: Created {created_domains}, skipped {skipped_domains}.")
 
     tender.domains.set(domains)
     return len(domains)

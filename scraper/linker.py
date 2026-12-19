@@ -87,11 +87,6 @@ def parse_links_from_soup(soup, page_num, pages):
     links = []
     try:
         i = 0
-        # list_body_xpath = "/html/body/form/div[3]/div[1]/div[1]/div[6]/div[1]"
-        # list_body = driver.find_element(By.XPATH, list_body_xpath)
-
-        # list_body_html = list_body.get_attribute("innerHTML")
-        # soup = BeautifulSoup(list_body_html, "html.parser")
 
         rows = [
             div for div in soup.find_all('div', class_='contentColumn') 
@@ -137,12 +132,6 @@ def parse_links_from_soup(soup, page_num, pages):
         helper.printMessage('ERROR', 'l.pg2Links', f'Exception while getting links from page {page_num:02}/{pages}', 1, 2)
         traceback.print_exc()
 
-    lll = '' 
-    for l in links:
-        lll += l.get('chrono') + ', '
-    # print(12*"+")
-    # print(lll)
-    # print(12*"+")
 
     helper.printMessage('INFO', 'l.pg2Links', f'=== Got {len(links)} links from page {page_num:02}/{pages}')
     
@@ -193,14 +182,13 @@ def db2Links(back_days=1):
     helper.printMessage('INFO', 'l.db2Links', f'Getting links for saved items, deadline from { back_days } days back ...', 1)
     assa = timezone.now()
     dt_ddl_start = assa - timedelta(days=back_days)
-    saved_tenders = Tender.objects.filter(deadline__gte=dt_ddl_start).order_by('deadline')
+    saved_tenders = Tender.objects.filter(deadline__gte=dt_ddl_start).order_by('updated', 'deadline')
     helper.printMessage('DEBUG', 'l.db2Links', f'Found { saved_tenders.count() } eligible saved items', 1)
     links = []
     for tender in saved_tenders:
         links.append({
             "chrono": tender.chrono,
             "acronym": tender.acronym,
-            # "published": tender.published.strftime('%d/%m/%Y'),
             "published": tender.published,
             "has_enviro": tender.has_enviro,
         })
@@ -250,6 +238,7 @@ def getLinks(back_days= 30, timeout= 120):
 
     resp = session.post(post_url, data=payload, headers={"Referer": resp.url}, timeout=timeout,)
     resp.raise_for_status()
+
     helper.printMessage('TRACE', 'l.getLinks', f'Form submission returned code {resp.status_code}')
 
     action, payload = extract_form_state(resp.text)
@@ -303,3 +292,4 @@ def getLinks(back_days= 30, timeout= 120):
     parkourify(started)
 
     return links
+

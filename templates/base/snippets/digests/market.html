@@ -33,7 +33,7 @@
             <div class="ms-3 ms-md-5">
                 {% for w in digest.top_winners %}
                     <span class="{% if forloop.counter > mobile_top_count %}d-none d-md-inline{% endif %}">
-                        <a  class="btn btn-outline-success rounded rounded-5 me-2 mt-2" target="_blank"
+                        <a  class="btn btn-outline-success rounded rounded-5 me-2 mt-2 py-1" target="_blank"
                             data-bs-toggle="tooltip" title="{{ w.won_amount }} {% trans 'MAD' %}: {{ w.name }}"
                             href="{% url 'insights_bidder_details' w.id %}">
                             <span class="">{{ w.name|truncatechars:truncate_names_at }}</span>
@@ -65,7 +65,7 @@
             <div class="ms-3 ms-md-5">
                 {% for c in digest.top_cities %}
                     <span class="{% if forloop.counter > mobile_top_count %}d-none d-md-inline{% endif %}">
-                        <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
+                        <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2 py-1" target="_blank"
                             data-bs-toggle="tooltip" title="{{ c.amount }} {% trans 'MAD' %}"
                             href="{% url 'portal_tender_list' %}?&q={{ c.city }}&f=location">
                             <span class="">{{ c.city|truncatechars:truncate_names_at }}</span>
@@ -97,7 +97,7 @@
             <div class="ms-3 ms-md-5">
                 {% for b in digest.top_buyers %}
                     <span class="{% if forloop.counter > mobile_top_count %}d-none d-md-inline{% endif %}">
-                        <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
+                        <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2 py-1" target="_blank"
                             data-bs-toggle="tooltip" title="{{ b.total_amount }} {% trans 'MAD' %}: {{ b.name }}"
                             href="{% url 'portal_tender_list' %}?&q={{ b.name }}&f=client">
                             <span class="">{{ b.short|default:b.name|truncatechars:truncate_names_at }}</span>
@@ -123,7 +123,7 @@
             </div>
             <div class="ms-3 ms-md-5">
                 {% for cat in digest.top_categories %}
-                    <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2" target="_blank"
+                    <a  class="btn btn-outline-secondary rounded rounded-5 me-2 mt-2 py-1" target="_blank"
                         data-bs-toggle="tooltip" title="{{ cat.total_amount }} {% trans 'MAD' %}"
                         href="{% url 'portal_tender_list' %}?&category={{ cat.id }}">
                         <span class="">{{ cat.label|truncatechars:truncate_names_at }}</span>

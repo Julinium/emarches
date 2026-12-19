@@ -80,10 +80,6 @@ def getJson(link, skipExisting=False):
     bowl = BeautifulSoup(request_cons.text, 'html.parser')
     soup = bowl.find(class_='card-body')
 
-    # lp = "\n\t============================================\n"
-    # helper.printMessage('TRACE', 'g.getJson', f'Status code: {lp}{request_cons.status_code}{lp}', 5, 5)
-    # helper.printMessage('TRACE', 'g.getJson', f'Response text: {lp}{request_cons.text}{lp}', 5, 5)
-    # helper.printMessage('TRACE', 'g.getJson', f'soup = bowl.find(class_="card-body"): {lp}{soup}{lp}', 5, 5)
 
     try:
         published_span = soup.find('span', id='ctl0_CONTENU_PAGE_idEntrepriseConsultationSummary_dateMiseEnLigne')
