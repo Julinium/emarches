@@ -1,4 +1,4 @@
-import os, sys, traceback, django
+import os, sys, traceback, django, argparse
 # from datetime import datetime
 from datetime import timedelta
 from django.utils import timezone
@@ -14,7 +14,7 @@ from scraper import constants as C
 from scraper import downer, getter, helper, linker, merger
 
 
-def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
+def linkify(import_links=False, refresh_existing=False, ddl_days=10):
     unhandled_links = list(
         Link.objects.filter(tender__isnull=True).order_by("-created") | Link.objects.filter(handled=False).order_by("-created")
         )
@@ -28,7 +28,7 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
         unhandled_links += merged_links_crawled
 
     if refresh_existing:
-        links_saved = linker.db2Links() if refresh_existing else []
+        links_saved = linker.db2Links(ddl_days) if refresh_existing else []
         helper.printMessage('INFO', 'w.linkify', f"Found { len(links_saved) } saved links.")
         if links_saved != []:
             unhandled_chronos = [l.chrono for l in unhandled_links]
@@ -42,7 +42,7 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=30, ):
 
     return unhandled_links
 
-def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=False):
+def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=True):
     started = timezone.now()
     saving_errors = False
     tenders_created, tenders_updated = 0 , 0
@@ -57,7 +57,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=Fals
             jsono = getter.getJson(l, not refresh_existing)            
             if jsono:
                 handled += 1
-                tender, creation_mode, changes_found = merger.saveTender(jsono, l, skip_dce=False, get_results=False)
+                tender, creation_mode, changes_found = merger.saveTender(jsono, l, skip_dce, get_results)
                 if creation_mode == True:
                     tenders_created += 1
                     helper.printMessage('INFO', 'w.tenderify', f"◁◁ Created Tender {tender.chrono}")
@@ -204,13 +204,27 @@ def do_the_work():
     helper.printBanner()
     helper.printMessage('INFO', 'worker', "▶▷▶▷ The unlazy worker started working ◁◀◁◀", 0, 0)
     
+    ###################################
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--level', type=str, required=False, help='debug or trace for more verbose output.')
+    parser.add_argument('--links', type=str, required=False, help='import to use already saved links.')
+    parser.add_argument('--found', type=str, required=False, help='refresh to refresh existing items.')
+    parser.add_argument('--dce',   type=str, required=False, help='DCE files download.')
+    parser.add_argument('--results', type=str, required=False, help='Get Awarding results. Skipped if set to `ignore`, scraped otherwise.')
+    parser.add_argument('--bdcs',   type=str, required=False, help='Crawl Purchase orders. Set to `get` to crawl.')
 
-    # IMPORT_LINKS = False
-    # REFRESH_EXISTING = True
-    # SKIP_DCE = False
-    # GET_RESULTS = True
-    # GET_BDCS = True
+    args = parser.parse_args()
+    if args.level: 
+        level = args.level.upper()
+        if level in LOGS_LEVELS:
+            VERBOSITY = LOGS_LEVELS[level]
 
+    if args.links: IMPORT_LINKS = args.links.lower() == "import"
+    if args.found: REFRESH_EXISTING = args.found.lower() == "refresh"
+    if args.dce: SKIP_DCE = args.dce.lower() != "download"
+    if args.results: GET_RESULTS = args.results.lower() == "get"
+    if args.bdcs: GET_BDCS = args.bdcs.lower() == "get"
+    ###################################
 
     logging_level = next((key for key, val in C.LOGS_LEVELS.items() if val == C.VERBOSITY), "None")
     links_source  = 'Import' if C.IMPORT_LINKS else 'Crawl'
@@ -229,26 +243,26 @@ def do_the_work():
     helper.printMessage('INFO', 'worker', f"Arguments: {arg_log}, {arg_src}, {arg_fnd}, {arg_dce}, {arg_res}, {arg_bdc}", 0, 0)
 
     ##### Collect the list of links to handle
-    links = linkify(C.IMPORT_LINKS, C.REFRESH_EXISTING, C.PORTAL_DDL_PAST_DAYS)
+    links = linkify(links_source=='Import', found_items=='Refresh', C.PORTAL_DDL_PAST_DAYS)
     helper.printMessage('INFO', 'worker', f"◀◀◀ Finished getting {len(links)} links.", 0)
 
     ##### Get the Tenders data
-    tenders_created, tenders_updated, saving_errors = tenderify(links, C.REFRESH_EXISTING, C.SKIP_DCE, C.GET_RESULTS)
+    tenders_created, tenders_updated, saving_errors = tenderify(links, found_items=='Refresh', files_action=='Skip', results_action=='Get')
     helper.printMessage('INFO', 'worker', f"◀◀◀ Finished saving tenders data.", 0)
 
     ##### Handle Purchase Orders
     if crawl_bdcs == 'Get':
-        bdcify(C.PORTAL_PUB_PAST_DAYS, C.REFRESH_EXISTING, C.GET_RESULTS)
+        bdcify(C.PORTAL_PUB_PAST_DAYS, found_items=='Refresh', results_action=='Get')
         helper.printMessage('INFO', 'worker', f"◀◀◀ Finished saving PO's data.", 0)
 
     ##### Take care of DCE files
     files_downloaded, files_failed = 0, 0
-    if C.SKIP_DCE: helper.printMessage('INFO', 'worker', "◆◆◆◆◆ SKIP_DCE set. Skipping DCE files ◆◆◆◆◆", 1)
+    if files_action=='Skip': helper.printMessage('INFO', 'worker', "◆◆◆◆◆ SKIP_DCE set. Skipping DCE files ◆◆◆◆◆", 1)
     else: files_downloaded, files_failed = dceify()
 
     ##### Get Tenders results:
     results_saved, results_searched = 0, 0
-    if C.GET_RESULTS == False: 
+    if results_action != 'Get': 
         helper.printMessage('INFO', 'worker', "◆◆◆◆◆ SKIP_RESULTS set. Skipping Results digests ◆◆◆◆◆", 1)
     else:
         results_saved, results_searched = resultify()

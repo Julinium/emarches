@@ -222,7 +222,7 @@ def get_results_bdc(card):
         "winner_amount" : amount_ttc
     }
 
-    printMessage("DEBUG", "b.get_rsults_bdc", f"Finished getting BDC result digest for {reference}.")
+    printMessage("DEBUG", "b.get_rsults_bdc", f"Got result digest for {reference}.")
     printMessage("TRACE", "b.get_rsults_bdc", f"BDC result digest: { bdc_result }")
 
     return bdc_result

@@ -362,7 +362,7 @@ def mergeResults(digest: dict) -> int:
     chro = digest.get('chrono', '?')
     acro = digest.get('acronym', '?')    
     helper.printMessage('DEBUG', 'm.mergeResults', f"### Started merging results for {chro}")
-    helper.printMessage('TRACE', 'm.mergeResults', f"\tReceived result digest {digest}")
+    helper.printMessage('TRACE', 'm.mergeResults', f"  Received result digest {digest}")
     tender = Tender.objects.filter(chrono=chro, acronym=acro).first()
     if not tender: 
         helper.printMessage('ERROR', 'm.mergeResults', f"### Error: Tender not found for {chro}. No result saved", 1)
@@ -374,10 +374,10 @@ def mergeResults(digest: dict) -> int:
         date = datetime.strptime(date_str, "%d/%m/%Y").date()
     except Exception as xc:
         # date = None
-        helper.printMessage('WARN', 'm.mergeResults', f"\tCould not extract date from [{date_str}]")
+        helper.printMessage('WARN', 'm.mergeResults', f"  Could not extract date from [{date_str}]")
         date = tender.deadline.date()
-        helper.printMessage('INFO', 'm.mergeResults', f"\tResults date fell back to Tender deadline: [{date}]")
-        helper.printMessage('DEBUG', 'm.mergeResults', f"\tRaised exception: {xc}")
+        helper.printMessage('INFO', 'm.mergeResults', f"  Results date fell back to Tender deadline: [{date}]")
+        helper.printMessage('DEBUG', 'm.mergeResults', f"  Raised exception: {xc}")
 
     has_tech = digest.get('has_tech', None)
     
@@ -417,14 +417,14 @@ def mergeResults(digest: dict) -> int:
 
     for cand in candidates:
         name    = cand.get('name', '-')
-        helper.printMessage('DEBUG', 'm.mergeResults', f"\t##Handling Candidate: { name }")
+        helper.printMessage('DEBUG', 'm.mergeResults', f"  ##Handling Candidate: { name }")
         concurrent, created_c = Concurrent.objects.get_or_create(
             name = name,
         )
         if created_c:
-            helper.printMessage('DEBUG', 'm.mergeResults', f"\t==Created Concurrent { name }")
+            helper.printMessage('DEBUG', 'm.mergeResults', f"  ==Created Concurrent { name }")
         else:
-            helper.printMessage('DEBUG', 'm.mergeResults', f"\t==Found existing Concurrent { name }")
+            helper.printMessage('DEBUG', 'm.mergeResults', f"  ==Found existing Concurrent { name }")
 
         for lot in tender_lots:
             found_depots = 0

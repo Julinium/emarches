@@ -17,16 +17,23 @@ def main():
     # from nas.duu import purify
     # purify(10, False)
 
-    from worker import linkify, dceify, bdcify, tenderify, resultify
-    # linkify()
-    # tenderify(linkify(False, False, 15), False, False, True)
-    # dceify()
-    # bdcify(30)
-    resultify(90)
+    refex = True    # Refresh existing
+    impli = False   # Import links
+    nodce = False   # Skip DCE
+    getre = True    # Get results
+    ddllk = 30      # Deadline for Tenders links
+    bdclk = 30      # Deadline for BDCs links
+    ddlrs = 60      # Deadline for Tenders results
+    bdcrs = 30      # Deadline for BDCs results
 
+    from worker import linkify, dceify, bdcify, tenderify, resultify
+    # dceify()
+    tenderify(linkify(impli, refex, ddllk), refex, nodce, getre)
+    bdcify(bdclk)
+    resultify(ddlrs)
 
     # from bonner import save_results
-    # save_results(30)
+    # save_results(bdcrs)
 
     pass
 

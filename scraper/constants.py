@@ -1,4 +1,4 @@
-# import argparse
+import argparse
 import json
 import os
 from pathlib import Path
@@ -29,32 +29,6 @@ SKIP_DCE = False
 GET_RESULTS = True
 GET_BDCS = True
 
-# IMPORT_LINKS = True
-# REFRESH_EXISTING = False
-
-# parser = argparse.ArgumentParser()
-# parser.add_argument('--level', type=str, required=False, help='debug or trace for more verbose output.')
-# parser.add_argument('--links', type=str, required=False, help='import to use already saved links.')
-# parser.add_argument('--found', type=str, required=False, help='refresh to refresh existing items.')
-# parser.add_argument('--dce',   type=str, required=False, help='DCE files download.')
-# parser.add_argument('--results', type=str, required=False, help='Get Awarding results. Skipped if set to `ignore`, scraped otherwise.')
-# parser.add_argument('--bdcs',   type=str, required=False, help='Crawl Purchase orders. Set to `get` to crawl.')
-
-# args = parser.parse_args()
-# if args.level: 
-#     level = args.level.upper()
-#     if level in LOGS_LEVELS:
-#         VERBOSITY = LOGS_LEVELS[level]
-
-# if args.links: IMPORT_LINKS = args.links.lower() == "import"
-# if args.found: REFRESH_EXISTING = args.found.lower() == "refresh"
-# if args.dce: SKIP_DCE = args.dce.lower() != "download"
-# if args.results: GET_RESULTS = args.results.lower() == "get"
-# if args.bdcs: GET_BDCS = args.bdcs.lower() == "get"
-
-
-HEADLESS_MODE = True # Set true if operating on a system without GUI.
-# HEADLESS_MODE = False
 
 SITE_ROOT = os.getenv("SITE_ROOT")
 SITE_INDEX = os.getenv("SITE_INDEX")
