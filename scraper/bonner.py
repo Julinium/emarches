@@ -250,6 +250,7 @@ def save_bdcs(since_days=7, update_mode=False):
     assnna = assa - timedelta(days=since_days)
     assnna_str = assnna.strftime('%Y-%m-%d')
 
+    handled = 0
     page = 1
     while True:
         url = f"{LISTING_BASE_URL}{LISTING_PAGE_PARAM}={page}"
@@ -425,6 +426,14 @@ def save_bdcs(since_days=7, update_mode=False):
                 errors_happened = True
 
             handled_items += 1
+
+            if handled > 0:
+                if handled % C.BURST_LENGTH == 0:
+                    helper.printMessage('DEBUG', 'w.save_bdcs', f"Burst { C.BURST_LENGTH } hit. Handled { handled_items } items.", 1)
+                    helper.sleepRandom(C.SLEEP_BUR_MIN, C.SLEEP_BUR_MAX, f"Backing off after a burst")
+                    handled = 0
+
+        handled = 0
 
         if not next_page_link(soup):
             printMessage('INFO', 'b.save_bdcs', "[✔✔✔✔✔] Reached last POs page.", 1)

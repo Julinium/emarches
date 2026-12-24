@@ -16,12 +16,12 @@ REMOTE_USER = os.getenv("REMOTE_USER", 'insino')
 SSH_HOST = os.getenv("SSH_HOST", 'emarches.com')
 SSH_PORT = os.getenv("SSH_PORT", 22)
 
-DL_PATH_PREFIX = os.getenv("DL_PATH_PREFIX")
+DL_PATH_PREFIX = os.getenv("DL_PATH_PREFIX", '')
 
 LOGS_LEVELS = {"TRACE" : 1, "DEBUG" : 2, "INFO"  : 3, "WARN"  : 4, "ERROR" : 5, "FATAL" : 6,}
 
 VERBOSITY = 2
-BURST_LENGTH = 50
+BURST_LENGTH = 25
 
 IMPORT_LINKS = False
 REFRESH_EXISTING = True
@@ -30,37 +30,36 @@ GET_RESULTS = True
 GET_BDCS = True
 
 
-SITE_ROOT = os.getenv("SITE_ROOT")
-SITE_INDEX = os.getenv("SITE_INDEX")
-LINK_PREFIX = os.getenv("LINK_PREFIX")
-LINK_STITCH = os.getenv("LINK_STITCH")
+SITE_ROOT = os.getenv("SITE_ROOT", '')
+SITE_INDEX = os.getenv("SITE_INDEX", '')
+LINK_PREFIX = os.getenv("LINK_PREFIX", '')
+LINK_STITCH = os.getenv("LINK_STITCH", '')
 
-BDC_RESULTS_BASE_URL = os.getenv("BDC_RESULTS_BASE_URL")
-BDC_LISTING_BASE_URL = os.getenv("BDC_LISTING_BASE_URL")
-BDC_DETAILS_HOST = os.getenv("BDC_DETAILS_HOST")
+BDC_RESULTS_BASE_URL = os.getenv("BDC_RESULTS_BASE_URL", '')
+BDC_LISTING_BASE_URL = os.getenv("BDC_LISTING_BASE_URL", '')
+BDC_DETAILS_HOST = os.getenv("BDC_DETAILS_HOST", '')
 
 
-DB_SERVER = os.getenv("DB_SERVER")
-DB_PORT = os.getenv("DB_PORT")
-DB_NAME = os.getenv("DB_NAME")
-DB_USER = os.getenv("DB_USER")
-DB_PASS = os.getenv("DB_PASS")
+DB_SERVER = os.getenv("DB_SERVER", '')
+DB_PORT = os.getenv("DB_PORT", '')
+DB_NAME = os.getenv("DB_NAME", '')
+DB_USER = os.getenv("DB_USER", '')
+DB_PASS = os.getenv("DB_PASS", '')
 
-FILES_MEDIA_ROOT = os.getenv("FILES_MEDIA_ROOT")
-TENDERS_FILES_ROOT = os.getenv("TENDERS_FILES_ROOT")
-REMOTE_MEDIA_ROOT = os.getenv("REMOTE_MEDIA_ROOT")
+FILES_MEDIA_ROOT = os.getenv("FILES_MEDIA_ROOT", '')
+TENDERS_FILES_ROOT = os.getenv("TENDERS_FILES_ROOT", '')
+REMOTE_MEDIA_ROOT = os.getenv("REMOTE_MEDIA_ROOT", '')
 
 FILE_PREFIX   = 'eMarches.com' # Prefix before DCE files names
-# When a 4XX error is returned sleep a random time between SLEEP_4XX_MIN and SLEEP_4XX_MAX seconds
 
-SLEEP_OFF_MIN = 5
-SLEEP_OFF_MAX = 10
+# When a 4XX error is returned sleep a random time between SLEEP_ERR_MIN and SLEEP_ERR_MAX seconds
+SLEEP_ERR_MIN = 377
+SLEEP_ERR_MAX = 777
 
-SLEEP_4XX_MIN = 377
-SLEEP_4XX_MAX = 777
+# When a burst is reached sleep a random time between SLEEP_BUR_MIN and SLEEP_BUR_MAX seconds
+SLEEP_BUR_MIN = 5
+SLEEP_BUR_MAX = 10
 
-SLEEP_5XX_MIN = 377
-SLEEP_5XX_MAX = 777
 
 # Read User Agents list from file
 ua_json = f'{ SELENO_DIR }/.env.ua.json'

@@ -18,10 +18,10 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=10):
     unhandled_links = list(
         Link.objects.filter(tender__isnull=True).order_by("-created") | Link.objects.filter(handled=False).order_by("-created")
         )
-    helper.printMessage('INFO', 'w.linkify', f"Found { len(unhandled_links) } leftover links.")
+    helper.printMessage('INFO', 'w.linkify', f"Found { len(unhandled_links) } unhandled links.")
 
     if not import_links:
-        back_days = ddl_days # if refresh_existing else 1
+        back_days = ddl_days
         links_crawled = linker.getLinks(back_days)
         helper.printMessage('INFO', 'w.linkify', f"Crawled { len(links_crawled) } live links.")
         merged_links_crawled = linker.mergeLinks(links_crawled)
@@ -69,7 +69,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=True
             if handled > 0:
                 if handled % C.BURST_LENGTH == 0:
                     helper.printMessage('DEBUG', 'w.tenderify', f"Burst { C.BURST_LENGTH } hit at {i:03}. Handled { tenders_created + tenders_updated } = { tenders_created }C + {tenders_updated }U.", 1)
-                    helper.sleepRandom(C.SLEEP_OFF_MIN, C.SLEEP_OFF_MAX, f"Backing off after a burst")
+                    helper.sleepRandom(C.SLEEP_BUR_MIN, C.SLEEP_BUR_MAX, f"Backing off after a burst")
                     handled = 0
     else:
         saving_errors = True
@@ -143,7 +143,7 @@ def dceify():
                 if hceed % C.BURST_LENGTH == 0:
                     helper.printMessage('DEBUG', 'w.dceify', f"Sleeping << DCE: { files_downloaded } success + { files_failed } fails = { hceed }. Burst is { C.BURST_LENGTH }.", 1)
                     helper.printMessage('INFO', 'w.dceify', "⧎⧎⧎ Sleeping for a while ⧎⧎⧎", 1)
-                    helper.sleepRandom(C.SLEEP_OFF_MIN, C.SLEEP_OFF_MAX, f"Pausing after a {C.BURST_LENGTH} burst")
+                    helper.sleepRandom(C.SLEEP_BUR_MIN, C.SLEEP_BUR_MAX, f"Pausing after a {C.BURST_LENGTH} burst")
     except Exception as xc:
         helper.printMessage('ERROR', 'w.dceify', f"⬢⬢⬢ Exception while handling DCE files: { xc } ", 1)
         traceback.print_exc()
@@ -190,7 +190,7 @@ def resultify(back_days=C.PORTAL_RES_PAST_DAYS):
             helper.printMessage('INFO', 'w.resultify', f"◁◁◁ No Minutes found for item { i }/{ count }")
 
         if i % C.BURST_LENGTH == 0: 
-            helper.sleepRandom(C.SLEEP_OFF_MIN, C.SLEEP_OFF_MAX, f"Pausing after a { C.BURST_LENGTH } burst")
+            helper.sleepRandom(C.SLEEP_BUR_MIN, C.SLEEP_BUR_MAX, f"Pausing after a { C.BURST_LENGTH } burst")
 
     helper.printMessage('INFO', 'w.resultify', f"◀◀◀◀◀ Saved Results for {results_saved} Tenders.", 2, 0)
     return results_saved, i
@@ -205,6 +205,14 @@ def do_the_work():
     helper.printMessage('INFO', 'worker', "▶▷▶▷ The unlazy worker started working ◁◀◁◀", 0, 0)
     
     ###################################
+
+    # VERBOSITY = 2
+    IMPORT_LINKS = False
+    REFRESH_EXISTING = True
+    SKIP_DCE = False
+    GET_RESULTS = True
+    GET_BDCS = True
+    
     parser = argparse.ArgumentParser()
     parser.add_argument('--level', type=str, required=False, help='debug or trace for more verbose output.')
     parser.add_argument('--links', type=str, required=False, help='import to use already saved links.')
@@ -214,10 +222,10 @@ def do_the_work():
     parser.add_argument('--bdcs',   type=str, required=False, help='Crawl Purchase orders. Set to `get` to crawl.')
 
     args = parser.parse_args()
-    if args.level: 
-        level = args.level.upper()
-        if level in LOGS_LEVELS:
-            VERBOSITY = LOGS_LEVELS[level]
+    # if args.level: 
+    #     level = args.level.upper()
+    #     if level in C.LOGS_LEVELS:
+    #         VERBOSITY = C.LOGS_LEVELS[level]
 
     if args.links: IMPORT_LINKS = args.links.lower() == "import"
     if args.found: REFRESH_EXISTING = args.found.lower() == "refresh"
@@ -227,11 +235,11 @@ def do_the_work():
     ###################################
 
     logging_level = next((key for key, val in C.LOGS_LEVELS.items() if val == C.VERBOSITY), "None")
-    links_source  = 'Import' if C.IMPORT_LINKS else 'Crawl'
-    found_items  = 'Refresh' if C.REFRESH_EXISTING else 'Skip'
-    files_action  = 'Skip' if C.SKIP_DCE else 'Download'
-    results_action = 'Get' if C.GET_RESULTS else 'Skip'
-    crawl_bdcs = 'Get' if C.GET_BDCS else 'Skip'
+    links_source  = 'Import' if IMPORT_LINKS else 'Crawl'
+    found_items  = 'Refresh' if REFRESH_EXISTING else 'Skip'
+    files_action  = 'Skip' if SKIP_DCE else 'Download'
+    results_action = 'Get' if GET_RESULTS else 'Skip'
+    crawl_bdcs = 'Get' if GET_BDCS else 'Skip'
 
     arg_log = f"\n\t\tLogging: { logging_level }"
     arg_fnd = f"\n\t\tFound items: { found_items }"
@@ -252,7 +260,7 @@ def do_the_work():
 
     ##### Handle Purchase Orders
     if crawl_bdcs == 'Get':
-        bdcify(C.PORTAL_PUB_PAST_DAYS, found_items=='Refresh', results_action=='Get')
+        bdcify(C.PORTAL_DDL_PAST_DAYS, found_items=='Refresh', results_action=='Get')
         helper.printMessage('INFO', 'worker', f"◀◀◀ Finished saving PO's data.", 0)
 
     ##### Take care of DCE files
