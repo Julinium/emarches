@@ -28,12 +28,12 @@ def main():
 
     from worker import linkify, dceify, bdcify, tenderify, resultify
     # dceify()
-    tenderify(linkify(impli, refex, ddllk), refex, nodce, getre)
-    bdcify(bdclk)
-    resultify(ddlrs)
+    # tenderify(linkify(impli, refex, ddllk), refex, nodce, getre)
+    # bdcify(bdclk)
+    # resultify(ddlrs)
 
     # from bonner import save_results
-    # save_results(bdcrs)
+    save_results(bdcrs)
 
     pass
 
