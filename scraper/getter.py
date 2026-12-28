@@ -36,7 +36,7 @@ def getJson(link, skipExisting=False):
         if e.first():
             helper.printMessage('DEBUG', 'g.getJson', f'Skipped existing Tender {link_chrono}.')
             return None
-    
+
 
     cons_uri = f"{link_chrono}{C.LINK_STITCH}{link_acronym}"
     cons_link = f'{C.LINK_PREFIX}{cons_uri}'
@@ -78,11 +78,11 @@ def getJson(link, skipExisting=False):
         # if request_cons.status_code == 429:
         #     helper.printMessage('ERROR', 'g.getJson', f'Too many Requests, said the server: {request_cons.status_code} !')
         #     helper.sleepRandom(180, 300, f"Backing off after 429", "ERROR")
-        if dce_head.status_code == 429:
-            helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {dce_head.status_code} !')
+        if request_cons.status_code == 429:
+            helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {request_cons.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 429", "ERROR")
-        if dce_head.status_code == 104:
-            helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {dce_head.status_code} !')
+        if request_cons.status_code == 104:
+            helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {request_cons.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 104", "WARN")
         return None
 
@@ -350,11 +350,11 @@ def getLots(lots_href):
         # if request_lots.status_code == 429:
         #     helper.printMessage('ERROR', 'g.getLots', f'Too many Requests, said the server: {request_lots.status_code} !')
         #     helper.sleepRandom(300, 600, "Backing off after a 429", "ERROR")
-        if dce_head.status_code == 429:
-            helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {dce_head.status_code} !')
+        if request_lots.status_code == 429:
+            helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {request_lots.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 429", "ERROR")
-        if dce_head.status_code == 104:
-            helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {dce_head.status_code} !')
+        if request_lots.status_code == 104:
+            helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {request_lots.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 104", "WARN")
         return None
 
@@ -557,11 +557,11 @@ def getMinutes(chro='', acro=''):
         # if request_digest.status_code == 429:
         #     helper.printMessage('ERROR', 'g.getMinutes', f'Too many Requests, said the server: {request_digest.status_code} !')
         #     helper.sleepRandom(300, 600, f"Backing off after {request_digest.status_code}", "ERROR")
-        if dce_head.status_code == 429:
-            helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {dce_head.status_code} !')
+        if request_digest.status_code == 429:
+            helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {request_digest.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 429", "ERROR")
-        if dce_head.status_code == 104:
-            helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {dce_head.status_code} !')
+        if request_digest.status_code == 104:
+            helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {request_digest.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 104", "WARN")
         return None
     else:

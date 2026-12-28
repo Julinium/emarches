@@ -61,12 +61,12 @@ def fetch_page(url, params={}, retries=3, timeout=60):
     return None
 
 
-def get_bdc(card):
+def dictify(card):
     """
     Extracts data from a single item card
     """
     
-    printMessage("TRACE", "b.get_bdc", "Getting BDC digest ...")
+    printMessage("TRACE", "b.dictify", "Getting BDC digest ...")
 
     reference = safe_text(card.select_one(".bdc-card__ref"))
         
@@ -126,7 +126,7 @@ def get_bdc(card):
         # Articles
         articles = []
         articles_accordions = box.select(".accordion-item")
-        printMessage("TRACE", "b.get_bdc", f"Getting {len(articles_accordions)} BDC articles ...")
+        printMessage("TRACE", "b.dictify", f"Getting {len(articles_accordions)} BDC articles ...")
 
         for acc in articles_accordions:
             title_btn = acc.select_one("button")
@@ -153,7 +153,7 @@ def get_bdc(card):
             })
 
         attachements_links = box.select("a.nounderlinelink")
-        printMessage("TRACE", "b.get_bdc", f"Getting {len(attachements_links)} BDC attachements ...")
+        printMessage("TRACE", "b.dictify", f"Getting {len(attachements_links)} BDC attachements ...")
         attachements = [
             {
                 "name": safe_text(a, '--'),
@@ -182,10 +182,67 @@ def get_bdc(card):
     else:
         return {}
     
-    # printMessage("DEBUG", "b.get_bdc", f"Finished getting BDC digest for {reference}.")
-    printMessage("TRACE", "b.get_bdc", f"Finished getting BDC digest: { bdc }")
+    printMessage("TRACE", "b.dictify", f"Finished getting BDC digest: { bdc }")
     return bdc
-    
+
+
+def card2Chrono(card):
+    title_elem = card.select_one(".bdc-card__title")
+    chrono = None
+    if title_elem: 
+        link   = title_elem["href"]
+        chrono = link.rsplit('/', 1)[-1] if len(link) > 3 else None
+    return chrono
+
+
+# def card2PO(card):
+#     pod = dictify(card)
+#     if not pod or pod == {}:
+#         return None
+#     client = Client(name=pod.get('client'))
+#     category = Category(label=pod.get('category'))
+#     attachements = [Attachement(name=t.get('name'), link=t.get('link')) for t in pod.get('attachements')]
+#     articles = [
+#         Article(
+#             r.get('number'),
+#             r.get('title'),
+#             r.get('uom'),
+#             r.get('quantity'),
+#             r.get('vat_percent'),
+#             r.get('specifications'),
+#             r.get('warranties'),
+#         )
+#         for r in pod.get('articles')
+#     ]
+#     po = PurchaseOrder(
+#             chrono = pod.get('chrono'),
+#             reference = pod.get('reference'),
+#             title = pod.get('title'),
+#             published = pod.get('published'),
+#             deadline = pod.get('deadline'),
+#             cancelled = pod.get('cancelled'),
+#             nature = pod.get('nature'),
+#             location = pod.get('location'),
+#             link = pod.get('link'),
+#             client = acheteur,
+#             category = category_name,
+#             articles = articles,
+#             attachements = attachements,
+#     )
+
+
+def get_found(cards):
+    printMessage("DEBUG", "b.get_found", "Checking page items against database ...")
+    chronos = []
+    for card in cards:
+        chrono = card2Chrono(card)
+        if chrono:
+            chronos.append(chrono)
+    found_chronos = PurchaseOrder.objects.filter(chrono__in=chronos).values_list('chrono', flat=True)
+    printMessage("TRACE", "b.get_found", f"Existing POs found in page: {len(found_chronos)}/{len(cards)}.")
+
+    return found_chronos
+
 
 def get_results_bdc(card):
     """
@@ -300,20 +357,25 @@ def save_bdcs(since_days=7, update_mode=False):
         printMessage('INFO', 'b.save_bdcs', f"Found POs count: { items_count }", 1)
 
         cards = container.select(".bdc-card.bdc-card--lien")
+
+        skippable_chronos = get_found(cards) if update_mode == False else []
+        if update_mode == False and len(skippable_chronos) > 0:
+            printMessage('INFO', 'b.save_bdcs', f"Skippable items: { len(skippable_chronos) }/{ len(cards) }.")
         i = 0
         for card in cards:
             i += 1
-            printMessage('DEBUG', 'b.save_bdcs', f"Fetching item: { i } from page { page } ...", 1)
+
+            chrono = card2Chrono(card)
+            if update_mode == False and chrono in skippable_chronos:
+                printMessage('TRACE', 'b.save_bdcs', f"Skipped existing item { i }.")
+                continue
+
+            printMessage('DEBUG', 'b.save_bdcs', f"Reading item: { i } on page { page } ...", 1)
             try:
-                item = get_bdc(card)
+                item = dictify(card)
                 if item != {} :
-                    chrono = item['chrono']
                     if not chrono or len(chrono) < 3:
                         printMessage('ERROR', 'b.save_bdcs', "Got an invalid chrono.")
-                        continue
-
-                    if update_mode == False and PurchaseOrder.objects.filter(chrono=chrono).exists():
-                        printMessage('DEBUG', 'b.save_bdcs', f"Item exists. Skipping { chrono }.")
                         continue
 
                     with transaction.atomic():
@@ -336,7 +398,7 @@ def save_bdcs(since_days=7, update_mode=False):
                                 printMessage('DEBUG', 'b.save_bdcs', f"Found Category: { category_label[:truncater] }")
 
                         bdc, created = PurchaseOrder.objects.update_or_create(
-                            chrono = item['chrono'],
+                            chrono = chrono,
                             defaults = {
                                 'category'  : category,
                                 'client'    : client,
@@ -358,7 +420,7 @@ def save_bdcs(since_days=7, update_mode=False):
                             printMessage('DEBUG', 'b.save_bdcs', f"Updated P. Order: { chrono }: { item['title'][:truncater] }")
 
                         articles_items = item['articles']
-                        if articles_items and articles_items != {}:
+                        if articles_items and articles_items != []:
                             rank = 0
                             for articles_item in articles_items:
                                 rank += 1
@@ -460,7 +522,6 @@ def save_results(since_days=15):
     page = 1
     url_res = f"{RESULTS_BASE_URL}"
     while True:
-        # printMessage('DEBUG', 'b.save_results', f"Fetching URL for page {page} ...", 2)
         params_res = {
             "search_consultation_resultats[keyword]": "",
             "search_consultation_resultats[reference]": "",

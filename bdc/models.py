@@ -12,12 +12,12 @@ from base.texter import normalize_text as nt
 class PurchaseOrder(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     cancelled = models.BooleanField(blank=True, null=True, default=False, verbose_name=_("Cancelled"))
-    chrono = models.CharField(max_length=256, blank=True, null=True, verbose_name=_("Portal Id"))
+    chrono = models.CharField(unique=True, max_length=256, blank=True, null=True, verbose_name=_("Portal Id"))
     title = models.TextField(blank=True, null=True, verbose_name=_("Title"))
     reference = models.CharField(max_length=1024, blank=True, null=True, verbose_name=_("Reference"))
     published = models.DateTimeField(blank=True, null=True, verbose_name=_("Date published"))
     deadline = models.DateTimeField(blank=True, null=True, verbose_name=_("Bid deadline"))
-    location = models.CharField(max_length=2048, blank=True, null=True, verbose_name=_("Works execution location"))
+    location = models.CharField(max_length=4096, blank=True, null=True, verbose_name=_("Works execution location"))
 
     created = models.DateTimeField(blank=True, null=True, auto_now_add=True, verbose_name=_("Date created"))
     updated = models.DateTimeField(blank=True, null=True, verbose_name=_("Date updated"))

@@ -20,18 +20,27 @@ def linkify(import_links=False, refresh_existing=False, ddl_days=10):
         )
     helper.printMessage('INFO', 'w.linkify', f"Found { len(unhandled_links) } unhandled links.")
 
+    unhandled_chronos = [l.chrono for l in unhandled_links]
+
     if not import_links:
         back_days = ddl_days
         links_crawled = linker.getLinks(back_days)
         helper.printMessage('INFO', 'w.linkify', f"Crawled { len(links_crawled) } live links.")
         merged_links_crawled = linker.mergeLinks(links_crawled)
-        unhandled_links += merged_links_crawled
+        unique_crawled_links = [l for l in merged_links_crawled if l.chrono not in unhandled_chronos]
+        # unhandled_links += merged_links_crawled
+        if refresh_existing == False:
+            new_crawled_links = list(
+                Link.objects.filter(chrono__in=unique_crawled_links, tender__isnull=True).order_by("-created")
+            )
+            helper.printMessage('DEBUG', 'w.linkify', f"{ len(new_crawled_links) }/{ len(unique_crawled_links) } crawled links are new.")
+        unhandled_links += unique_crawled_links
 
     if refresh_existing:
-        links_saved = linker.db2Links(ddl_days) if refresh_existing else []
+        links_saved = linker.db2Links(ddl_days) # if refresh_existing else []
         helper.printMessage('INFO', 'w.linkify', f"Found { len(links_saved) } saved links.")
         if links_saved != []:
-            unhandled_chronos = [l.chrono for l in unhandled_links]
+            # unhandled_chronos = [l.chrono for l in unhandled_links]
             unique_saved_links = [l for l in links_saved if l.get("chrono") not in unhandled_chronos]
 
             helper.printMessage('INFO', 'w.linkify', f"Merging { len(unique_saved_links) } unique saved links ...")
@@ -46,6 +55,7 @@ def tenderify(links=[], refresh_existing=False, skip_dce=False, get_results=True
     started = timezone.now()
     saving_errors = False
     tenders_created, tenders_updated = 0 , 0
+
     links_length = len(links)
     if links_length > 0:
         i = 0
