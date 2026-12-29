@@ -62,12 +62,19 @@ def getJson(link, skipExisting=False):
             if dce_head.status_code == 104:
                 helper.printMessage('WARN', 'g.getJson', f'Connection reset by peer, said the server: {dce_head.status_code} !')
                 helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 104", "WARN")
+    except ConnectionResetError:
+        helper.printMessage('WARN', 'g.getJson', f'Exception raised: ConnectionResetError !')
+        helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after ConnectionResetError", "ERROR")
     except Exception as x:
         helper.printMessage('WARN', 'g.getJson', f'Exception getting file size at {str(dce_link.replace(C.SITE_INDEX, '[...]'))}: {str(x)}')
         # return None
 
     try: 
         request_cons = sessiono.get(cons_link, headers=headino, timeout=C.REQ_TIMEOUT)
+    except ConnectionResetError:
+        helper.printMessage('WARN', 'g.getJson', f'Exception raised: ConnectionResetError !')
+        helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after ConnectionResetError", "ERROR")
+        return None
     except Exception as x:
         helper.printMessage('ERROR', 'g.getJson', f'Exception getting Tender at {str(cons_link.replace(C.SITE_INDEX, '[...]'))}: {str(x)}')
         return None
@@ -75,9 +82,6 @@ def getJson(link, skipExisting=False):
     if request_cons.status_code != 200 :
         helper.sleepRandom(30, 90, f"Backing off after {request_cons.status_code}", "ERROR")
         helper.printMessage('ERROR', 'g.getJson', f'Request to Tender page returned a {request_cons.status_code} status code.')
-        # if request_cons.status_code == 429:
-        #     helper.printMessage('ERROR', 'g.getJson', f'Too many Requests, said the server: {request_cons.status_code} !')
-        #     helper.sleepRandom(180, 300, f"Backing off after 429", "ERROR")
         if request_cons.status_code == 429:
             helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {request_cons.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 429", "ERROR")
@@ -340,16 +344,17 @@ def getLots(lots_href):
 
     sessiono = requests.Session()
 
-    try: request_lots = sessiono.get(lots_link, headers=headino, timeout=C.REQ_TIMEOUT)  # driver.get(lots_link)
+    try: 
+        request_lots = sessiono.get(lots_link, headers=headino, timeout=C.REQ_TIMEOUT)  # driver.get(lots_link)
+    except ConnectionResetError:
+        helper.printMessage('WARN', 'g.getLots', f'Exception raised: ConnectionResetError !')
+        helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after ConnectionResetError", "ERROR")
     except Exception as x:
         helper.printMessage('ERROR', 'g.getLots', f'Exception getting lots at {str(lots_link)}: {str(x)}')
         return None
     helper.printMessage('DEBUG', 'g.getLots', f'Getting Lots page : {request_lots}')
     if request_lots.status_code != 200 :
         helper.printMessage('ERROR', 'g.getLots', f'Request to Lots page returned a {request_lots.status_code} status code.')
-        # if request_lots.status_code == 429:
-        #     helper.printMessage('ERROR', 'g.getLots', f'Too many Requests, said the server: {request_lots.status_code} !')
-        #     helper.sleepRandom(300, 600, "Backing off after a 429", "ERROR")
         if request_lots.status_code == 429:
             helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {request_lots.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 429", "ERROR")
@@ -549,14 +554,14 @@ def getMinutes(chro='', acro=''):
     helper.printMessage('DEBUG', 'g.getMinutes', 'Getting Digest page ...')
     try:
         request_digest = sessiono.get(digest_link, headers=headino, timeout=C.REQ_TIMEOUT)
+    except ConnectionResetError:
+        helper.printMessage('WARN', 'g.getMinutes', f'Exception raised: ConnectionResetError !')
+        helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after ConnectionResetError", "ERROR")
     except Exception as x:
         helper.printMessage('ERROR', 'g.getMinutes', f'Exception getting Digest at {str(digest_link.replace(C.SITE_INDEX, '[...]'))}: { x }')
         return None
     if request_digest.status_code != 200 :
         helper.printMessage('ERROR', 'g.getMinutes', f'Request to Digest page returned a {request_digest.status_code} status code.')
-        # if request_digest.status_code == 429:
-        #     helper.printMessage('ERROR', 'g.getMinutes', f'Too many Requests, said the server: {request_digest.status_code} !')
-        #     helper.sleepRandom(300, 600, f"Backing off after {request_digest.status_code}", "ERROR")
         if request_digest.status_code == 429:
             helper.printMessage('WARN', 'g.getJson', f'Too many Requests, said the server: {request_digest.status_code} !')
             helper.sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"Backing off after 429", "ERROR")

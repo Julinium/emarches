@@ -16,7 +16,7 @@ from base.models import Category, Client
 from bdc.models import Article, Attachement, PurchaseOrder
 
 from scraper import constants as C
-from scraper.helper import getUa, printMessage, getDateTime, getAmount, humanUA
+from scraper.helper import getUa, printMessage, getDateTime, getAmount, humanUA, sleepRandom
 
 BDC_DETAILS_HOST = C.BDC_DETAILS_HOST
 LISTING_BASE_URL = C.BDC_LISTING_BASE_URL
@@ -43,17 +43,19 @@ def safe_text(element=None, fallback=None):
 def fetch_page(url, params={}, retries=3, timeout=60):
     for attempt in range(retries):
         try:
-            printMessage('TRACE', 'b.fetch_page', f"Getting page at: {url}", 2)
-            printMessage('TRACE', 'b.fetch_page', f"... Using params: \n{params} ...", 2)
+            # printMessage('TRACE', 'b.fetch_page', f"Getting page at: {url}", 2)
+            # printMessage('TRACE', 'b.fetch_page', f"... Using params: \n{params} ...", 2)
             r = requests.get(url, headers=get_headers(), params=params, timeout=timeout)
             s = r.status_code
-            printMessage('TRACE', 'b.fetch_page', f"Request header: {r.headers}", 2)
+            # printMessage('TRACE', 'b.fetch_page', f"Request header: {r.headers}", 2)
             if s == 200:
                 return r.text
-            else:
+            else:                
                 print("[!!!!!] Error : status code was not 200:", s)
+        except ConnectionResetError:
+            sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, 'Connection Reset by Peer, 104', 'ERROR')
         except Exception as e:
-            print("[!!!!!] Exception:", e)
+            sleepRandom(C.SLEEP_ERR_MIN, C.SLEEP_ERR_MAX, f"[!!!!!] Exception: {e}", 'ERROR')
 
         print(f"[-----] Retrying ({ attempt + 1 }/{ retries }) …")
         time.sleep(random.random())
@@ -230,6 +232,28 @@ def card2Chrono(card):
 #             attachements = attachements,
 #     )
 
+def card2Res(card):
+    if not card: return {}
+    reference = safe_text(card.select_one(".bdc-card__ref"))  
+    client_str = safe_text(card.select_one('.bdc-card__meta'))
+    client = None
+    try:
+        client, created_client = Client.objects.update_or_create(name=client_str)
+        if created_client:
+            printMessage("DEBUG", "b.card2Res", f"Created new client: { client.name }.")
+        else:
+            printMessage("DEBUG", "b.card2Res", f"Found existing client: { client.name }.")
+        client_id = client.id
+    except Exception as e:
+        printMessage("ERROR", "b.card2Res", f"Exception creating new client: { client_str }.")
+        traceback()
+
+    return {
+        'reference': reference,
+        'client_id': client_id,
+        'created_client' : created_client,
+    }
+
 
 def get_found(cards):
     printMessage("DEBUG", "b.get_found", "Checking page items against database ...")
@@ -240,6 +264,19 @@ def get_found(cards):
             chronos.append(chrono)
     found_chronos = PurchaseOrder.objects.filter(chrono__in=chronos).values_list('chrono', flat=True)
     printMessage("TRACE", "b.get_found", f"Existing POs found in page: {len(found_chronos)}/{len(cards)}.")
+
+    return found_chronos
+
+
+def get_results_found(cards):
+    printMessage("DEBUG", "b.get_results_found", "Checking results page items against database ...")
+    chronos = []
+    for card in cards:
+        chrono = card2Chrono(card)
+        if chrono:
+            chronos.append(chrono)
+    found_chronos = PurchaseOrder.objects.filter(chrono__in=chronos).values_list('chrono', flat=True)
+    printMessage("TRACE", "b.get_results_found", f"Existing POs found in page: {len(found_chronos)}/{len(cards)}.")
 
     return found_chronos
 
@@ -262,7 +299,7 @@ def get_results_bdc(card):
     date_pub = getDateTime(date_pub_str) if date_pub_str else None
     
     bids_count_str = safe_text(card.select_one('.bdc-card__facts').select_one('dd'))
-    bids_count = int(bids_count_str) if bids_count_str else 0
+    bids_count = int(bids_count_str) if bids_count_str else None
     
     winner = safe_text(card.select_one('.bdc-card__winner'))
     amount_ttc_str = safe_text(card.select_one('.bdc-card__money'))
@@ -583,7 +620,7 @@ def save_results(since_days=15):
                 found_bdc = PurchaseOrder.objects.filter(
                     reference=item['reference'],
                     client__id=client.id,
-                    title=item['title'],
+                    # title=item['title'],
                 ).first()
 
                 if found_bdc is None:

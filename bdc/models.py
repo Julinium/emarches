@@ -21,15 +21,15 @@ class PurchaseOrder(models.Model):
 
     created = models.DateTimeField(blank=True, null=True, auto_now_add=True, verbose_name=_("Date created"))
     updated = models.DateTimeField(blank=True, null=True, verbose_name=_("Date updated"))
-    unsuccessful = models.BooleanField(blank=True, null=True, default=False, verbose_name=_("Unsuccessful"))
     link = models.CharField(max_length=512, blank=True, null=True, verbose_name=_("Official link"))
     
     category = models.ForeignKey(Category, on_delete=models.DO_NOTHING, related_name="purchase_orders", db_column='category', blank=True, null=True, verbose_name=_("Category"))
     client = models.ForeignKey(Client, on_delete=models.DO_NOTHING, related_name='purchase_orders', db_column='client', blank=True, null=True, verbose_name=_("Public client"))
     nature = models.TextField(blank=True, null=True, verbose_name=_("Nature of prestations"))
     
-    bids_count = models.SmallIntegerField(blank=True, null=True, default=0, verbose_name=_("Bids count"))
-    winner_amount = models.DecimalField(max_digits=16, decimal_places=2, blank=True, null=True, default=0, verbose_name=_("Winner Amount Inc. taxes"))
+    unsuccessful = models.BooleanField(blank=True, null=True, verbose_name=_("Unsuccessful"))
+    bids_count = models.SmallIntegerField(blank=True, null=True, verbose_name=_("Bids count"))
+    winner_amount = models.DecimalField(max_digits=16, decimal_places=2, blank=True, null=True, verbose_name=_("Winner Amount Inc. taxes"))
     winner_entity = models.CharField(max_length=1024, blank=True, null=True, verbose_name=_("Winner entity"))
     deliberated = models.DateTimeField(blank=True, null=True, verbose_name=_("Results published"))
 
